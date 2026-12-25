@@ -1,8 +1,14 @@
 构见 · 分子结构 VSEPR 诊断器
-公网地址：https://stem-xhhy6j8jx6.brewpage.app/
+
+正式网站（长期固定地址）：
+https://anluoyunxing.github.io/vsepr-diagnosis-lab/
+
+托管平台：GitHub Pages
+源码仓库：https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab
 访问方式：无需登录、无需密码，任何电脑或手机浏览器都可直接打开
-可见性：未列出（凭链接访问，未被搜索索引）
-有效期：30 天，至 2027-01-24 06:00（太平洋时间）
+更新方式：push 到 main 分支后，由 GitHub Actions 自动构建并发布
 二维码：docs/public-qr.png
 
-注意：http://127.0.0.1:4173/ 和 http://127.0.0.1:5173/ 只在本机可用，不能发给其他设备。
+注意：
+1. http://127.0.0.1:4173/ 和 http://127.0.0.1:5173/ 只在本机可用，不能发给其他设备。
+2. 早期 BrewPage 地址（https://stem-xhhy6j8jx6.brewpage.app/）为 30 天试用，仅作备用，不是长期入口。

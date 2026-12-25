@@ -2,18 +2,19 @@
 
 面向高中化学「有机化学基础」与「物质结构与性质」的交互式 3D 学习网页。首版为纯前端、无需登录的单页站点，重点解决“空间结构抽象、只能死记构型”的学习痛点。
 
-## 公网访问（手机、其他电脑可直接打开）
+## 正式网站（长期固定地址）
 
-**公网地址：<https://stem-xhhy6j8jx6.brewpage.app/>**
+**正式网址：<https://anluoyunxing.github.io/vsepr-diagnosis-lab/>**
 
 - 无需登录、无需密码，任何电脑或手机浏览器输入这个链接即可打开。
-- 当前为免账号部署的未列出站点，有效期 30 天（至 2027-01-24，太平洋时间 06:00 左右）。到期后需要重新部署或改用长期托管。
+- 这是长期固定地址：网站托管在 **GitHub Pages**，由公开仓库 [ANLUOYUNXING/vsepr-diagnosis-lab](https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab) 自动构建、自动发布。没有 30 天到期限制；只要 GitHub 账号、仓库和 Pages 功能保持启用，网址就会持续有效（GitHub 免费账号的 Pages 要求仓库公开，仓库内不含任何管理令牌）。
+- 更新方式：把修改 push 到 `main` 分支，GitHub Actions 的 “Deploy to GitHub Pages” 会自动重新构建并发布；也可以在仓库的 Actions 页面手动运行该工作流。
 - 手机扫码访问：
 
-  ![公网访问二维码](docs/public-qr.png)
+  ![正式网站二维码](docs/public-qr.png)
 
 - `http://127.0.0.1:4173/` 或 `http://127.0.0.1:5173/` 都只在本机可用，不能发给别人；其他设备上的 `127.0.0.1` 指的是那台设备自己。
-- 本次公网部署的编辑 / 删除凭据保存在本机 `.deploy/brewpage-response.json`（已被 `.gitignore` 忽略），不要公开或提交 `.deploy/`。
+- 早期还有 BrewPage（30 天到 2027-01-24）与 Netlify 匿名部署（认领前临时有效、带密码）；它们只是历史试用/备用，请把上方 **GitHub Pages 正式网址**作为长期入口。
 
 ## 名称与参考资料
 
@@ -52,7 +53,7 @@ pnpm dev
 
 打开终端提示的地址（默认 `http://127.0.0.1:5173/`）。
 
-> 本地地址只用于这台电脑上开发调试。要让手机或其他电脑访问，请使用上方的公网地址，或部署到自己的托管账号。
+> 本地地址只用于这台电脑上开发调试。要让手机或其他电脑访问，请使用上方的正式网址。
 
 生产构建与预览：
 
@@ -63,22 +64,34 @@ pnpm preview
 
 预览地址默认为 `http://127.0.0.1:4173/`。也可以使用 `npm install`、`npm run dev` 和 `npm run build`。
 
-## 长期保留与更新
+## 部署、长期使用与更新
 
-免账号的公网托管有有效期，适合先发给同学 / 老师试用。若希望长期固定保留：
+- **正式站点**：GitHub Pages，地址 <https://anluoyunxing.github.io/vsepr-diagnosis-lab/>；仓库 <https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab>。
+- **自动部署工作流**：`.github/workflows/deploy.yml`。每次 push 到 `main` 或手动触发 `workflow_dispatch` 时，GitHub Actions 会依次执行 `pnpm install --frozen-lockfile`、`pnpm typecheck`、`pnpm build`，然后上传 Pages 构建产物并部署。
+- **日常更新**：
 
-1. **认领本次 Netlify 部署**：已额外生成一个可认领的 Netlify 站点。认领入口、临时密码和部署 ID 保存在本机 `.deploy/netlify-anonymous.json`；需要在部署后 1 小时内登录或注册免费 Netlify 账号并完成认领。未认领的临时站点会在一小时后删除，且认领前有临时密码，不适合直接群发。认领后请在 Netlify 后台确认站点公开可见，并检查是否还需移除临时访问密码。
-2. **使用自己的托管账号**：GitHub Pages、Cloudflare Pages、Netlify 或 Vercel 均可。构建命令为 `pnpm build`，发布目录为 `dist`；接上 Git 仓库即可持续更新。
-3. **自定义域名**：如需正式名称，可购买域名并在托管平台绑定。
+  ```bash
+  # 修改内容后
+  git add -A
+  git commit -m "更新说明"
+  git push origin main
+  ```
 
-> 当前公网快捷版基于 [BrewPage](https://brewpage.app/) 的免注册静态站点托管。任何拿到链接的人都能访问，因此不要把密码、私人资料或 `.deploy/` 目录放进 `dist/` 或公开仓库。
+  等 1–3 分钟，在仓库的 Actions 页面看到 “Deploy to GitHub Pages” 成功即可。
+- **停止或迁移**：在 GitHub 仓库 Settings → Pages 可以关闭/调整 Pages；改名仓库会改变默认网址，届时同步修改 `index.html` 里的 canonical、README、二维码即可。
+- **自定义域名（可选）**：在 GitHub 仓库 Settings → Pages → Custom domain 绑定域名，并按 GitHub 提示配置 DNS 和 HTTPS；同时更新 `index.html` 的 canonical。
+- **早期临时部署**：BrewPage 试用地址（<https://stem-xhhy6j8jx6.brewpage.app/>，至 2027-01-24）与 Netlify 匿名部署（认领信息在 `.deploy/netlify-anonymous.json`）只作历史记录/备用，长期请使用上方 GitHub Pages 地址。
+- `.deploy/` 保存本机部署响应、管理令牌与旧平台凭据，已被 `.gitignore` 忽略，**不要提交到公开仓库**。
 
 ## 项目结构
 
 ```text
 .
 ├─ public/
+│  ├─ .nojekyll
 │  └─ favicon.svg
+├─ .github/workflows/
+│  └─ deploy.yml                 # GitHub Pages 自动构建和部署
 ├─ src/
 │  ├─ components/
 │  │  ├─ Header.tsx / Footer.tsx
@@ -143,7 +156,8 @@ pnpm preview
   - 5 道题作答、解析、跳转 3D 验证、结果页、错题回看和重练；
   - 1440 / 1024 / 768 / 390 / 360 / 320 px 布局无横向溢出。
 - 生产构建在预览服务器上再次通过冒烟检查，无控制台错误。
-- 公网地址已从外部请求验证返回 HTTP 200；并在手机视口（390 px）实际打开，确认分子切换、电子云视图正常，无控制台错误、失败请求或 4xx 资源。
+- GitHub Pages 工作流首次运行成功（build + deploy 两个 job 均 success）；GitHub Actions 已完成 `pnpm install --frozen-lockfile`、`pnpm typecheck`、`pnpm build`、Pages 部署。
+- 正式网址 <https://anluoyunxing.github.io/vsepr-diagnosis-lab/> 已从外部请求验证返回 HTTP 200；并在手机视口（390 px）和桌面视口（1440 px）实际打开，确认 NH₃ 诊断单、电子云、氢键视图和答题正常，无控制台错误、失败请求或 4xx 资源。页面 favicon 与 canonical 均指向正确子路径。
 
 ![手机端模型](docs/preview-mobile.png)
 
