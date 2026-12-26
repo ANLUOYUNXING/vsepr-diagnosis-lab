@@ -10,6 +10,12 @@
 >
 > v1.0.1 曾修正水分子孤对电子空间位置：两对孤对按四面体电子域示意，分别伸向 H—O—H 平面的前后两侧。
 
+## 保存与更新（Git 新手入口）
+
+- 这个项目已经保存在本机 Git 仓库和你的 GitHub 仓库 <https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab>；当前 GitHub 登录、push 权限、GitHub Actions 自动部署和正式网站均已检测正常。
+- **最简单的保存方法**：修改完文件并保存后，双击项目根目录的 `一键保存并发布.cmd`，按提示写一句说明（或直接回车），等窗口显示“保存成功”即可。工具会自动完成 `git add` → `git commit` → `git push origin main`，约 1–3 分钟后网站自动更新。
+- 第一次接触 Git？看这份零基础说明：[Git 使用指南](docs/Git使用指南.md)。它解释 Git 是什么、怎么保存、怎么检查、出问题怎么办，以及哪些操作不要做。
+
 ## 正式网站（长期固定地址）
 
 **正式网址：<https://anluoyunxing.github.io/vsepr-diagnosis-lab/>**
@@ -79,6 +85,8 @@ pnpm preview
 - **自动部署工作流**：`.github/workflows/deploy.yml`。每次 push 到 `main` 或手动触发 `workflow_dispatch` 时，GitHub Actions 会依次执行 `pnpm install --frozen-lockfile`、`pnpm typecheck`、`pnpm build`，然后上传 Pages 构建产物并部署。
 - **日常更新**：
 
+  最省事的方式是双击项目根目录的 `一键保存并发布.cmd`（见 [Git 使用指南](docs/Git使用指南.md)）。等价的命令是：
+
   ```bash
   # 修改内容后
   git add -A
@@ -117,6 +125,10 @@ pnpm preview
 │  ├─ main.tsx
 │  └─ styles.css
 ├─ docs/                        # 预览图、公网二维码、构建全记录与链接
+│  └─ Git使用指南.md             # Git 零基础说明与保存流程
+├─ scripts/
+│  └─ git-publish.ps1           # 一键保存工具的 PowerShell 实现
+├─ 一键保存并发布.cmd             # 改完后双击：add → commit → push
 ├─ .deploy/                     # 本机部署凭据与管理链接（已忽略，勿公开）
 ├─ index.html
 ├─ CHANGELOG.md                  # 版本更新记录
