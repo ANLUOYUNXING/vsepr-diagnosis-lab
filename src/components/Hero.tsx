@@ -153,7 +153,7 @@ export function Hero() {
           <div className="hero-angle-strip" aria-hidden="true">
             <span>孤对越多</span>
             <strong>键角越小</strong>
-            <span className="hero-angle-values">CH₄ 109.5° → NH₃ 107° → H₂O 104.5°</span>
+            <span className="hero-angle-values">CH₄ 109°28′ → NH₃ 107°18′ → H₂O 104°30′</span>
           </div>
         </div>
       </div>

@@ -72,7 +72,7 @@ export function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <span>© 2026 构见 · 分子结构 VSEPR 诊断器 · v1.0.1</span>
+          <span>© 2026 构见 · 分子结构 VSEPR 诊断器 · v1.0.2</span>
           <span>把分子转起来，让理解发生。</span>
         </div>
       </div>

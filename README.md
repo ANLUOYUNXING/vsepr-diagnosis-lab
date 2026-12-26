@@ -2,9 +2,11 @@
 
 面向高中化学「有机化学基础」与「物质结构与性质」的交互式 3D 学习网页。首版为纯前端、无需登录的单页站点，重点解决“空间结构抽象、只能死记构型”的学习痛点。
 
-**当前版本：v1.0.1（水分子孤对电子位置修正）** · [GitHub Release](https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/tag/v1.0.1) · [更新日志](CHANGELOG.md)
+**当前版本：v1.0.2（键角度分精度升级）** · [GitHub Release](https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/tag/v1.0.2) · [更新日志](CHANGELOG.md)
 
-> v1.0.1 修正了水分子模型：两对孤对电子不再与两根 O—H 键画在同一平面上，而是按四面体电子域示意，分别伸向 H—O—H 平面的前后两侧；同时调整了默认视角与偶极矩标注位置。
+> v1.0.2 将键角统一改为更精细的度分表示：CH₄ 109°28′、NH₃ 107°18′、H₂O 104°30′、SO₂ 119°30′；乙烯标为“理想 120°”并补充实测偏差 H—C—H 约 117°24′、C—C—H 约 121°18′。同时同步 3D 标签、诊断单、首屏角度趋势、三步诊断法和题库。
+>
+> v1.0.1 曾修正水分子孤对电子空间位置：两对孤对按四面体电子域示意，分别伸向 H—O—H 平面的前后两侧。
 
 ## 正式网站（长期固定地址）
 
@@ -71,7 +73,7 @@ pnpm preview
 ## 部署、长期使用与更新
 
 - **正式站点**：GitHub Pages，地址 <https://anluoyunxing.github.io/vsepr-diagnosis-lab/>；仓库 <https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab>。
-- **当前版本**：`v1.0.1`。Git 标签、Release、网站页脚与 `package.json` 版本号保持一致；查看 [Release v1.0.1](https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/tag/v1.0.1) 和 [CHANGELOG.md](CHANGELOG.md)。
+- **当前版本**：`v1.0.2`。Git 标签、Release、网站页脚与 `package.json` 版本号保持一致；查看 [Release v1.0.2](https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/tag/v1.0.2) 和 [CHANGELOG.md](CHANGELOG.md)。
 - **自动部署工作流**：`.github/workflows/deploy.yml`。每次 push 到 `main` 或手动触发 `workflow_dispatch` 时，GitHub Actions 会依次执行 `pnpm install --frozen-lockfile`、`pnpm typecheck`、`pnpm build`，然后上传 Pages 构建产物并部署。
 - **日常更新**：
 
@@ -165,6 +167,7 @@ pnpm preview
 - GitHub Pages 工作流首次运行成功（build + deploy 两个 job 均 success）；GitHub Actions 已完成 `pnpm install --frozen-lockfile`、`pnpm typecheck`、`pnpm build`、Pages 部署。
 - 正式网址 <https://anluoyunxing.github.io/vsepr-diagnosis-lab/> 已从外部请求验证返回 HTTP 200；并在手机视口（390 px）和桌面视口（1440 px）实际打开，确认 NH₃ 诊断单、电子云、氢键视图和答题正常，无控制台错误、失败请求或 4xx 资源。页面 favicon 与 canonical 均指向正确子路径。
 - v1.0.1 水分子几何校验：H—O—H = 104.5°，孤对—孤对约 114.0°，孤对—O—H 约 109.5°；两对孤对均位于 H—O—H 平面之外（`z = ±0.8388`）。球棍、电子云与分子间视图均已重新截图检查，两个孤对标注正常显示，关闭孤对图层后失效状态正确。
+- v1.0.2 键角校验：10 个分子的 3D 标签、诊断单特征键角、首屏角度趋势条、三步诊断法和题库选项均已逐项核对；CH₄ 109°28′、H₂O 104°30′、NH₃ 107°18′、SO₂ 119°30′ 正常显示。NH₃ 与 H₂O 的坐标已按新角度重新计算；几何核算得 H—N—H = 107.30°、H—O—H = 104.50°。
 
 ![手机端模型](docs/preview-mobile.png)
 

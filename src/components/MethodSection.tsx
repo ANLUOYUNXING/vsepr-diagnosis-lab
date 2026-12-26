@@ -90,17 +90,17 @@ export function MethodSection() {
             </p>
             <div className="angle-ladder" aria-label="孤对电子数增加时键角的变化">
               <span className="angle-step">
-                <strong>109.5°</strong>
+                <strong>109°28′</strong>
                 <small>CH₄ · 0 对</small>
               </span>
               <i aria-hidden="true">→</i>
               <span className="angle-step">
-                <strong>107°</strong>
+                <strong>107°18′</strong>
                 <small>NH₃ · 1 对</small>
               </span>
               <i aria-hidden="true">→</i>
               <span className="angle-step is-accent">
-                <strong>104.5°</strong>
+                <strong>104°30′</strong>
                 <small>H₂O · 2 对</small>
               </span>
             </div>

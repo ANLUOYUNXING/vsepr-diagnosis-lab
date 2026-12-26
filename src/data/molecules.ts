@@ -219,7 +219,7 @@ export const MOLECULES: MoleculeData[] = [
     electronGeometry: '正四面体形',
     shape: '正四面体形',
     hybridization: 'sp³',
-    angle: '109.5°',
+    angle: '109°28′',
     polarity: '非极性分子',
     atoms: [
       { element: 'C', position: [0, 0, 0] },
@@ -235,10 +235,10 @@ export const MOLECULES: MoleculeData[] = [
       { a: 0, b: 4, order: 1 },
     ],
     lonePairs: [],
-    angles: [{ a: 1, b: 0, c: 2, value: '109.5°', radius: 0.62 }],
+    angles: [{ a: 1, b: 0, c: 2, value: '109°28′', radius: 0.62 }],
     domainNote: 'C 有 4 个 C—H σ 成键域，没有孤电子对，共 4 个电子域。',
     shapeNote: '4 个电子域全是成键域，分子构型与电子对构型一致：正四面体形。',
-    takeaway: '没有孤对“捣乱”，4 个电子域均匀排布，就是 109.5° 的正四面体。',
+    takeaway: '没有孤对“捣乱”，4 个电子域均匀排布，就是 109°28′ 的正四面体。',
     imf: {
       type: 'dispersion',
       short: '色散力',
@@ -263,7 +263,7 @@ export const MOLECULES: MoleculeData[] = [
     shape: '平面三角形',
     shapeAlias: '分子整体共平面',
     hybridization: 'sp²',
-    angle: '约 120°',
+    angle: '理想 120°',
     polarity: '非极性分子',
     atoms: [
       { element: 'C', position: [-0.67, 0, 0] },
@@ -285,7 +285,8 @@ export const MOLECULES: MoleculeData[] = [
     domainNote:
       '以 C₁ 为中心：2 个 C—H σ 键 + 1 个 C=C 双键（按 1 个成键域计），共 3 个电子域。',
     shapeNote: '每个 C 都是平面三角形，两个碳及 4 个 H 共平面。',
-    takeaway: '双键只算 1 个成键域。C₁ 周围 3 个电子域，sp² 杂化，键角约 120°。',
+    takeaway:
+      '双键只算 1 个成键域。C₁ 周围 3 个电子域，sp² 杂化；理想键角 120°（实测 H—C—H 约 117°24′，C—C—H 约 121°18′）。',
     imf: {
       type: 'dispersion',
       short: '色散力',
@@ -418,12 +419,12 @@ export const MOLECULES: MoleculeData[] = [
     shape: 'V 形',
     shapeAlias: '角形',
     hybridization: 'sp³',
-    angle: '104.5°',
+    angle: '104°30′',
     polarity: '极性分子',
     atoms: [
       { element: 'O', position: [0, 0.3, 0] },
-      { element: 'H', position: [-0.759, -0.288, 0] },
-      { element: 'H', position: [0.759, -0.288, 0] },
+      { element: 'H', position: [-0.7591, -0.2877, 0] },
+      { element: 'H', position: [0.7591, -0.2877, 0] },
     ],
     bonds: [
       { a: 0, b: 1, order: 1 },
@@ -435,14 +436,14 @@ export const MOLECULES: MoleculeData[] = [
       { direction: [0, 0.5445, 0.8388] },
       { direction: [0, 0.5445, -0.8388] },
     ],
-    angles: [{ a: 1, b: 0, c: 2, value: '104.5°', radius: 0.54, normal: [0, 0, 1] }],
+    angles: [{ a: 1, b: 0, c: 2, value: '104°30′', radius: 0.54, normal: [0, 0, 1] }],
     dipole: { from: [0.86, -0.45, -1.04], to: [0.86, 1.28, -1.04] },
     cameraDirection: [0.85, 0.42, 0.7],
     domainNote:
       'O 有 2 个 O—H σ 成键域，另有 2 对孤电子对；两对孤对分别伸向 H—O—H 平面的前后两侧，共 4 个电子域。',
     shapeNote: '隐去 2 对孤对，只剩 O 和 2 个 H，所以是 V 形，而不是直线形。',
     takeaway:
-      '4 个电子域、2 对孤对。两对孤对分别伸向 H—O—H 平面的前后两侧，把键角压到约 104.5°。',
+      '4 个电子域、2 对孤对。两对孤对分别伸向 H—O—H 平面的前后两侧，把键角压到约 104°30′。',
     imf: {
       type: 'hydrogen',
       short: '氢键 · 色散力',
@@ -466,13 +467,13 @@ export const MOLECULES: MoleculeData[] = [
     electronGeometry: '四面体形',
     shape: '三角锥形',
     hybridization: 'sp³',
-    angle: '107°',
+    angle: '107°18′',
     polarity: '极性分子',
     atoms: [
       { element: 'N', position: [0, 0.25, 0] },
-      { element: 'H', position: [0.9394, -0.1265, 0] },
-      { element: 'H', position: [-0.4697, -0.1265, 0.8135] },
-      { element: 'H', position: [-0.4697, -0.1265, -0.8135] },
+      { element: 'H', position: [0.9412, -0.1219, 0] },
+      { element: 'H', position: [-0.4706, -0.1219, 0.8151] },
+      { element: 'H', position: [-0.4706, -0.1219, -0.8151] },
     ],
     bonds: [
       { a: 0, b: 1, order: 1 },
@@ -480,7 +481,7 @@ export const MOLECULES: MoleculeData[] = [
       { a: 0, b: 3, order: 1 },
     ],
     lonePairs: [{ direction: [0, 1, 0] }],
-    angles: [{ a: 1, b: 0, c: 2, value: '107°', radius: 0.56 }],
+    angles: [{ a: 1, b: 0, c: 2, value: '107°18′', radius: 0.56 }],
     dipole: { from: [1.32, -0.48, 0.26], to: [1.32, 1.3, 0.26] },
     cameraDirection: [0.42, -0.22, 1],
     domainNote: 'N 有 3 个 N—H σ 成键域，另有 1 对孤电子对，共 4 个电子域。',
@@ -550,7 +551,7 @@ export const MOLECULES: MoleculeData[] = [
     shape: 'V 形',
     shapeAlias: '角形',
     hybridization: 'sp²',
-    angle: '119.5°',
+    angle: '119°30′',
     polarity: '极性分子',
     atoms: [
       { element: 'S', position: [0, 0.22, 0] },
@@ -562,7 +563,7 @@ export const MOLECULES: MoleculeData[] = [
       { a: 0, b: 2, order: 2 },
     ],
     lonePairs: [{ direction: [0, 1, 0] }],
-    angles: [{ a: 1, b: 0, c: 2, value: '119.5°', radius: 0.66, normal: [0, 0, 1] }],
+    angles: [{ a: 1, b: 0, c: 2, value: '119°30′', radius: 0.66, normal: [0, 0, 1] }],
     dipole: { from: [1.97, 0.82, 0.26], to: [1.97, -0.95, 0.26] },
     domainNote: '每个 S=O 双键按 1 个成键域计；S 另有 1 对孤电子对，共 3 个电子域。',
     shapeNote: '隐去 1 对孤对，只剩 S 和 2 个 O，所以是 V 形；孤对把键角压到 120° 以下。',

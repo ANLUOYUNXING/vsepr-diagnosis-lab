@@ -29,11 +29,11 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
       '2 个成键域、0 对孤对，直线形',
       '2 个成键域、1 对孤对，V 形',
       '3 个成键域、1 对孤对，三角锥形',
-      'sp³ 杂化，键角 109.5°',
+      'sp³ 杂化，键角 109°28′',
     ],
     correctIndex: 1,
     explanation:
-      '每个 S=O 双键只算 1 个成键域，S 上还有 1 对孤对，所以共有 3 个电子域，VSEPR 记号为 AX₂E。电子对构型是平面三角形，略去孤对后为 V 形；S 为 sp² 杂化，O—S—O 约为 119.5°。',
+      '每个 S=O 双键只算 1 个成键域，S 上还有 1 对孤对，所以共有 3 个电子域，VSEPR 记号为 AX₂E。电子对构型是平面三角形，略去孤对后为 V 形；S 为 sp² 杂化，O—S—O 约为 119°30′。',
     moleculeId: 'so2',
   },
   {
@@ -50,7 +50,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     id: 'q4',
     topic: '苯环的杂化与键角',
     prompt: '苯分子中，每个碳原子的杂化方式及相邻 C—C—H 键角约为（　）',
-    options: ['sp，180°', 'sp²，120°', 'sp³，109.5°', 'sp³，107°'],
+    options: ['sp，180°', 'sp²，120°', 'sp³，109°28′', 'sp³，107°18′'],
     correctIndex: 1,
     explanation:
       '苯中每个 C 形成 3 个 σ 键，属于 3 个成键电子域，为 sp² 杂化、平面三角形；相邻 C—C—H 约为 120°。每个 C 剩余的一个 p 电子参与形成离域大 π 键。',
