@@ -141,6 +141,9 @@ export function ViewerCaption({
   } else if (molecule.id === 'h2o' && showLonePairs) {
     note = '两对孤对分别伸向 H—O—H 平面的前后两侧，与两根 O—H 键构成四面体电子域';
   }
+  if (molecule.viewLimits && viewMode !== 'intermolecular') {
+    note = `${note}；俯仰视角已锁定，可左右拖动旋转`;
+  }
 
   return (
     <div className="viewer-caption">

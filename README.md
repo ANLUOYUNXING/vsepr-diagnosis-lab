@@ -2,7 +2,9 @@
 
 面向高中化学「有机化学基础」与「物质结构与性质」的交互式 3D 学习网页。首版为纯前端、无需登录的单页站点，重点解决“空间结构抽象、只能死记构型”的学习痛点。
 
-**当前版本：v1.0.2（键角度分精度升级）** · [GitHub Release](https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/tag/v1.0.2) · [更新日志](CHANGELOG.md)
+**当前版本：v1.0.3（NH₃ 观察视角修正）** · [GitHub Release](https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/tag/v1.0.3) · [更新日志](CHANGELOG.md)
+
+> v1.0.3 保持 NH₃ 的真实三角锥坐标与 107°18′ 键角不变；针对“旋转到分子上方时后方 H 投影到 N 上方”的误读，把 NH₃ 的俯仰视角限制在标准观察区内，同时保留水平 360° 旋转、缩放、复位，并增加“俯仰视角已锁定”的提示。
 
 > v1.0.2 将键角统一改为更精细的度分表示：CH₄ 109°28′、NH₃ 107°18′、H₂O 104°30′、SO₂ 119°30′；乙烯标为“理想 120°”并补充实测偏差 H—C—H 约 117°24′、C—C—H 约 121°18′。同时同步 3D 标签、诊断单、首屏角度趋势、三步诊断法和题库。
 >
@@ -40,7 +42,7 @@
   - 电子云模型：原子电子云、成键骨架、孤对电子云（教学示意）。
   - 分子间作用力：相邻分子的氢键、取向力或色散力示意。
 - **结构诊断单**：随所选分子同步给出 VSEPR 记号、成键域 / 孤电子对 / 电子域计数、电子对构型、分子构型、杂化方式、特征键角、分子极性、分子间作用力与推理过程。
-- **3D 操作**：拖动旋转、滚轮缩放、双击复位、全屏查看；聚焦模型后可用方向键旋转、`+` / `-` 缩放、`R` 复位。
+- **3D 操作**：拖动旋转、滚轮缩放、双击复位、全屏查看；聚焦模型后可用方向键旋转、`+` / `-` 缩放、`R` 复位。NH₃ 为防后方 H 被 N 遮挡造成误读，上下俯仰限制在标准观察区，仍可左右 360° 旋转与缩放。
 - **三步诊断法**：数电子域 → 定电子对构型 → 去掉孤对看外形，并总结“孤对越多，键角越小”。
 - **5 道即时诊断题**：选择后立刻显示正误、解析和答题抓手；可回看错题、重练，或一键跳回 3D 工坊验证对应分子。
 - **响应式布局**：桌面、平板与手机均可使用；在 320 px 宽度下也没有横向溢出。
@@ -73,7 +75,7 @@ pnpm preview
 ## 部署、长期使用与更新
 
 - **正式站点**：GitHub Pages，地址 <https://anluoyunxing.github.io/vsepr-diagnosis-lab/>；仓库 <https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab>。
-- **当前版本**：`v1.0.2`。Git 标签、Release、网站页脚与 `package.json` 版本号保持一致；查看 [Release v1.0.2](https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/tag/v1.0.2) 和 [CHANGELOG.md](CHANGELOG.md)。
+- **当前版本**：`v1.0.3`。Git 标签、Release、网站页脚与 `package.json` 版本号保持一致；查看 [Release v1.0.3](https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/tag/v1.0.3) 和 [CHANGELOG.md](CHANGELOG.md)。
 - **自动部署工作流**：`.github/workflows/deploy.yml`。每次 push 到 `main` 或手动触发 `workflow_dispatch` 时，GitHub Actions 会依次执行 `pnpm install --frozen-lockfile`、`pnpm typecheck`、`pnpm build`，然后上传 Pages 构建产物并部署。
 - **日常更新**：
 
@@ -168,6 +170,7 @@ pnpm preview
 - 正式网址 <https://anluoyunxing.github.io/vsepr-diagnosis-lab/> 已从外部请求验证返回 HTTP 200；并在手机视口（390 px）和桌面视口（1440 px）实际打开，确认 NH₃ 诊断单、电子云、氢键视图和答题正常，无控制台错误、失败请求或 4xx 资源。页面 favicon 与 canonical 均指向正确子路径。
 - v1.0.1 水分子几何校验：H—O—H = 104.5°，孤对—孤对约 114.0°，孤对—O—H 约 109.5°；两对孤对均位于 H—O—H 平面之外（`z = ±0.8388`）。球棍、电子云与分子间视图均已重新截图检查，两个孤对标注正常显示，关闭孤对图层后失效状态正确。
 - v1.0.2 键角校验：10 个分子的 3D 标签、诊断单特征键角、首屏角度趋势条、三步诊断法和题库选项均已逐项核对；CH₄ 109°28′、H₂O 104°30′、NH₃ 107°18′、SO₂ 119°30′ 正常显示。NH₃ 与 H₂O 的坐标已按新角度重新计算；几何核算得 H—N—H = 107.30°、H—O—H = 104.50°。
+- v1.0.3 NH₃ 视角校验：默认视角及俯仰上下限处，3 个 H 均位于 N 下方；水平旋转 360°、缩放、复位、键盘旋转与图层开关正常。NH₃ 的 H—N—H = 107.30°，3 个 N—H 键长均为 1.012 Å，孤对方向沿 C₃ 轴指向三个 H 所在平面的反侧；坐标未改变，只收紧了俯仰观察范围。
 
 ![手机端模型](docs/preview-mobile.png)
 

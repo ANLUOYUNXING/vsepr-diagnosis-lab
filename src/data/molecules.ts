@@ -130,6 +130,12 @@ export interface IntermolecularForce {
   sceneNote: string;
 }
 
+export interface ViewLimits {
+  /** Polar angle from +Y, in radians. Keeps a clear teaching view for pyramidal molecules. */
+  minPolarAngle: number;
+  maxPolarAngle: number;
+}
+
 export interface MoleculeData {
   id: MoleculeId;
   order: string;
@@ -156,6 +162,8 @@ export interface MoleculeData {
   highlight?: Highlight;
   /** Optional camera direction for a clearer default view of a specific geometry. */
   cameraDirection?: Vec3;
+  /** Optional pitch limits so rear atoms cannot visually overlap the lone pair in NH3. */
+  viewLimits?: ViewLimits;
   domainNote: string;
   shapeNote: string;
   takeaway: string;
@@ -484,6 +492,7 @@ export const MOLECULES: MoleculeData[] = [
     angles: [{ a: 1, b: 0, c: 2, value: '107°18′', radius: 0.56 }],
     dipole: { from: [1.32, -0.48, 0.26], to: [1.32, 1.3, 0.26] },
     cameraDirection: [0.42, -0.22, 1],
+    viewLimits: { minPolarAngle: 1.24, maxPolarAngle: 1.91 },
     domainNote: 'N 有 3 个 N—H σ 成键域，另有 1 对孤电子对，共 4 个电子域。',
     shapeNote: '隐去 1 对孤对，3 个 H 位于三角锥的底部，N 在顶点。',
     takeaway: '4 个电子域、1 对孤对。先定四面体电子对构型，再去掉孤对，就得到三角锥形。',

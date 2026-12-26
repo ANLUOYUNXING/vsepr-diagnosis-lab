@@ -816,6 +816,9 @@ function frameContent(runtime: StageRuntime) {
   runtime.controls.target.copy(runtime.fit.center);
   runtime.controls.minDistance = distance * 0.46;
   runtime.controls.maxDistance = distance * 1.85;
+  const limits = runtime.mode === 'intermolecular' ? undefined : runtime.currentMolecule.viewLimits;
+  runtime.controls.minPolarAngle = limits?.minPolarAngle ?? 0.08;
+  runtime.controls.maxPolarAngle = limits?.maxPolarAngle ?? Math.PI - 0.08;
   runtime.controls.update();
 }
 
@@ -883,7 +886,11 @@ function rotateCamera(runtime: StageRuntime, azimuthDelta: number, polarDelta: n
   const offset = runtime.camera.position.clone().sub(runtime.controls.target);
   const spherical = new THREE.Spherical().setFromVector3(offset);
   spherical.theta += azimuthDelta;
-  spherical.phi = THREE.MathUtils.clamp(spherical.phi + polarDelta, 0.12, Math.PI - 0.12);
+  spherical.phi = THREE.MathUtils.clamp(
+    spherical.phi + polarDelta,
+    runtime.controls.minPolarAngle,
+    runtime.controls.maxPolarAngle,
+  );
   offset.setFromSpherical(spherical);
   runtime.camera.position.copy(runtime.controls.target).add(offset);
   runtime.camera.lookAt(runtime.controls.target);
@@ -1063,6 +1070,11 @@ export function MoleculeStage({
     frameContent(runtime);
   }, [resetSignal]);
 
+  const viewLimitNotice =
+    molecule.viewLimits && viewMode !== 'intermolecular'
+      ? '为避免后方氢原子被中心原子遮挡，俯仰视角限制在标准范围内；'
+      : '';
+
   const accessibleLabel = `${molecule.name} ${molecule.formula} 的交互式三维${
     viewMode === 'intermolecular'
       ? '分子间作用力示意图'
@@ -1071,7 +1083,7 @@ export function MoleculeStage({
         : viewMode === 'space-filling'
           ? '空间填充模型'
           : '球棍模型'
-  }。可拖动旋转，滚轮缩放，双击复位；聚焦后可用方向键旋转，加减号缩放，R 键复位。`;
+  }。${viewLimitNotice}可拖动旋转，滚轮缩放，双击复位；聚焦后可用方向键旋转，加减号缩放，R 键复位。`;
 
   return (
     <div

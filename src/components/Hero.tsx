@@ -10,12 +10,19 @@ import { MoleculeStage } from './MoleculeStage';
 import { ModeSwitch, ViewerMeta } from './ui';
 
 function heroModeNote(moleculeId: MoleculeId, mode: ViewMode): string {
-  if (mode === 'ball-stick') return '键与键角，一眼看清';
-  if (mode === 'space-filling') return '感受原子的空间占比';
-  if (mode === 'cloud') return '电子云为教学示意';
-  return MOLECULE_BY_ID[moleculeId].imf.type === 'hydrogen'
-    ? '虚线：分子间氢键'
-    : '虚线：分子间作用力';
+  let baseNote: string;
+  if (mode === 'ball-stick') baseNote = '键与键角，一眼看清';
+  else if (mode === 'space-filling') baseNote = '感受原子的空间占比';
+  else if (mode === 'cloud') baseNote = '电子云为教学示意';
+  else {
+    baseNote = MOLECULE_BY_ID[moleculeId].imf.type === 'hydrogen'
+      ? '虚线：分子间氢键'
+      : '虚线：分子间作用力';
+  }
+  if (MOLECULE_BY_ID[moleculeId].viewLimits && mode !== 'intermolecular') {
+    return `${baseNote} · 俯仰已锁定`;
+  }
+  return baseNote;
 }
 
 export function Hero() {
