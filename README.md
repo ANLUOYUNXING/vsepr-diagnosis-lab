@@ -2,6 +2,8 @@
 
 面向高中化学「有机化学基础」与「物质结构与性质」的交互式 3D 学习网页。首版为纯前端、无需登录的单页站点，重点解决“空间结构抽象、只能死记构型”的学习痛点。
 
+**当前版本：v1.0.0（2026-12-25 正式发布）** · [GitHub Release](https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/tag/v1.0.0) · [更新日志](CHANGELOG.md)
+
 ## 正式网站（长期固定地址）
 
 **正式网址：<https://anluoyunxing.github.io/vsepr-diagnosis-lab/>**
@@ -67,6 +69,7 @@ pnpm preview
 ## 部署、长期使用与更新
 
 - **正式站点**：GitHub Pages，地址 <https://anluoyunxing.github.io/vsepr-diagnosis-lab/>；仓库 <https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab>。
+- **当前版本**：`v1.0.0`。Git 标签、Release、网站页脚与 `package.json` 版本号保持一致；查看 [Release v1.0.0](https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/tag/v1.0.0) 和 [CHANGELOG.md](CHANGELOG.md)。
 - **自动部署工作流**：`.github/workflows/deploy.yml`。每次 push 到 `main` 或手动触发 `workflow_dispatch` 时，GitHub Actions 会依次执行 `pnpm install --frozen-lockfile`、`pnpm typecheck`、`pnpm build`，然后上传 Pages 构建产物并部署。
 - **日常更新**：
 
@@ -110,6 +113,7 @@ pnpm preview
 ├─ docs/                        # 预览图、公网二维码、构建全记录与链接
 ├─ .deploy/                     # 本机部署凭据与管理链接（已忽略，勿公开）
 ├─ index.html
+├─ CHANGELOG.md                  # 版本更新记录
 ├─ package.json
 └─ vite.config.ts
 ```

@@ -3,8 +3,10 @@
 正式网站（长期固定地址）：
 https://anluoyunxing.github.io/vsepr-diagnosis-lab/
 
+当前版本：v1.0.0（2026-12-25 正式发布）
 托管平台：GitHub Pages
 源码仓库：https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab
+版本发布页：https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/tag/v1.0.0
 访问方式：无需登录、无需密码，任何电脑或手机浏览器都可直接打开
 更新方式：push 到 main 分支后，由 GitHub Actions 自动构建并发布
 二维码：docs/public-qr.png
