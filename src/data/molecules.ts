@@ -430,14 +430,19 @@ export const MOLECULES: MoleculeData[] = [
       { a: 0, b: 2, order: 1 },
     ],
     lonePairs: [
-      { direction: [-0.82, 0.57, 0] },
-      { direction: [0.82, 0.57, 0] },
+      // The two tetrahedral lone-pair domains lie on opposite sides of the H–O–H plane.
+      // They are perpendicular to the molecular plane, not in it.
+      { direction: [0, 0.5445, 0.8388] },
+      { direction: [0, 0.5445, -0.8388] },
     ],
     angles: [{ a: 1, b: 0, c: 2, value: '104.5°', radius: 0.54, normal: [0, 0, 1] }],
-    dipole: { from: [1.34, -0.45, 0.26], to: [1.34, 1.28, 0.26] },
-    domainNote: 'O 有 2 个 O—H σ 成键域，另有 2 对孤电子对，共 4 个电子域。',
+    dipole: { from: [0.86, -0.45, -1.04], to: [0.86, 1.28, -1.04] },
+    cameraDirection: [0.85, 0.42, 0.7],
+    domainNote:
+      'O 有 2 个 O—H σ 成键域，另有 2 对孤电子对；两对孤对分别伸向 H—O—H 平面的前后两侧，共 4 个电子域。',
     shapeNote: '隐去 2 对孤对，只剩 O 和 2 个 H，所以是 V 形，而不是直线形。',
-    takeaway: '4 个电子域、2 对孤对。孤对“挤压”成键电子对，所以 H—O—H 小于 109.5°。',
+    takeaway:
+      '4 个电子域、2 对孤对。两对孤对分别伸向 H—O—H 平面的前后两侧，把键角压到约 104.5°。',
     imf: {
       type: 'hydrogen',
       short: '氢键 · 色散力',

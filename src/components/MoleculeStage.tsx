@@ -415,12 +415,11 @@ function buildLonePairLayer(
       group.add(bead);
     }
 
-    if (index === 0) {
-      const labelPosition = origin
-        .clone()
-        .addScaledVector(direction, offset + length + (cloud ? 0.08 : 0.16));
-      group.add(createViewerLabel('孤对电子', labelPosition, 'lp-label'));
-    }
+    const labelPosition = origin
+      .clone()
+      .addScaledVector(direction, offset + length + (cloud ? 0.08 : 0.16));
+    const labelText = molecule.lonePairs.length > 1 ? `孤对电子 ${index + 1}` : '孤对电子';
+    group.add(createViewerLabel(labelText, labelPosition, 'lp-label'));
   });
 
   return group;

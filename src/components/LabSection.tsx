@@ -242,6 +242,7 @@ export function LabSection({
               molecule={molecule}
               viewMode={viewMode}
               showDipole={showDipole && layersAvailable && hasDipole}
+              showLonePairs={showLonePairs && layersAvailable && hasLonePairs}
             />
           </div>
 

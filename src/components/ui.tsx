@@ -122,10 +122,12 @@ export function ViewerCaption({
   molecule,
   viewMode,
   showDipole,
+  showLonePairs = false,
 }: {
   molecule: MoleculeData;
   viewMode: ViewMode;
   showDipole: boolean;
+  showLonePairs?: boolean;
 }) {
   let note = '拖动旋转 · 滚轮缩放 · 双击复位';
   if (viewMode === 'space-filling') {
@@ -136,6 +138,8 @@ export function ViewerCaption({
     note = molecule.imf.sceneNote;
   } else if (showDipole && molecule.dipole) {
     note = '橙色箭头表示偶极矩方向：δ+ → δ−';
+  } else if (molecule.id === 'h2o' && showLonePairs) {
+    note = '两对孤对分别伸向 H—O—H 平面的前后两侧，与两根 O—H 键构成四面体电子域';
   }
 
   return (
