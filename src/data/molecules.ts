@@ -123,12 +123,35 @@ export interface Highlight {
   tone: 'amber' | 'lime';
 }
 
+export interface IntermolecularCopy {
+  /** Rotation around the z-axis, in degrees. */
+  rotation: number;
+  /** Pivot point in the molecule's own coordinates. */
+  origin: Vec3;
+  /** Where that pivot lands in the scene. */
+  target: Vec3;
+}
+
+export interface IntermolecularContact {
+  /** [copyIndex, atomIndex] at each end of a dashed contact. */
+  from: [0 | 1, number];
+  to: [0 | 1, number];
+}
+
+export interface IntermolecularScene {
+  copies: [IntermolecularCopy, IntermolecularCopy];
+  /** Contacts are drawn in order; the first one carries imf.contactLabel. */
+  contacts: IntermolecularContact[];
+}
+
 export interface IntermolecularForce {
   type: 'hydrogen' | 'dipole' | 'dispersion';
   short: string;
   detail: string;
   contactLabel: string;
   sceneNote: string;
+  /** Declarative two-copy scene used by the intermolecular view. */
+  scene: IntermolecularScene;
 }
 
 export interface ViewLimits {
@@ -254,6 +277,13 @@ export const MOLECULES: MoleculeData[] = [
       detail: 'CH₄ 是非极性分子，分子间主要靠色散力（范德华力的一种）聚集，没有氢键。',
       contactLabel: '色散力',
       sceneNote: '虚线仅示意相邻甲烷分子之间的色散力，不对应真实分子间距。',
+      scene: {
+        copies: [
+          { rotation: 0, origin: [0, 0, 0], target: [-1.219, 0, 0] },
+          { rotation: 180, origin: [0, 0, 0], target: [1.219, 0, 0] },
+        ],
+        contacts: [{ from: [0, 1], to: [1, 1] }],
+      },
     },
   },
   {
@@ -302,6 +332,13 @@ export const MOLECULES: MoleculeData[] = [
       detail: '乙烯是非极性分子，分子间主要存在色散力；C=C 双键的极性很弱且相互抵消。',
       contactLabel: '色散力',
       sceneNote: '虚线仅示意相邻乙烯分子之间的色散力，不对应真实分子间距。',
+      scene: {
+        copies: [
+          { rotation: 0, origin: [0, 0, 0], target: [-1.8, 0, 0] },
+          { rotation: 180, origin: [0, 0, 0], target: [1.8, 0, 0] },
+        ],
+        contacts: [{ from: [0, 5], to: [1, 4] }],
+      },
     },
     isMultiCenter: true,
   },
@@ -346,6 +383,13 @@ export const MOLECULES: MoleculeData[] = [
       detail: '乙炔是非极性分子，分子间主要靠色散力；直线形结构让分子可以靠得较近。',
       contactLabel: '色散力',
       sceneNote: '虚线仅示意相邻乙炔分子之间的色散力，不对应真实分子间距。',
+      scene: {
+        copies: [
+          { rotation: 0, origin: [0, 0, 0], target: [-2.25, 0, 0] },
+          { rotation: 180, origin: [0, 0, 0], target: [2.25, 0, 0] },
+        ],
+        contacts: [{ from: [0, 3], to: [1, 3] }],
+      },
     },
     isMultiCenter: true,
   },
@@ -408,6 +452,13 @@ export const MOLECULES: MoleculeData[] = [
       detail: '苯是非极性分子，分子间主要存在色散力。苯环上的离域 π 电子云容易被极化，因此色散力比一般小分子更强。',
       contactLabel: '色散力',
       sceneNote: '虚线仅示意相邻苯分子之间的色散力，不对应真实分子间距。',
+      scene: {
+        copies: [
+          { rotation: 0, origin: [0, 0, 0], target: [-3.06, 0, 0] },
+          { rotation: 180, origin: [0, 0, 0], target: [3.06, 0, 0] },
+        ],
+        contacts: [{ from: [0, 6], to: [1, 6] }],
+      },
     },
     isMultiCenter: true,
     isAromatic: true,
@@ -459,6 +510,13 @@ export const MOLECULES: MoleculeData[] = [
       detail: '水分子之间能形成氢键（O—H···O），同时还存在色散力。氢键比范德华力强，但比共价键弱得多。',
       contactLabel: '氢键 · O—H···O',
       sceneNote: '虚线仅示意相邻水分子间的氢键，不对应真实分子间距。',
+      scene: {
+        copies: [
+          { rotation: -90, origin: [0, 0.3, 0], target: [-1.38, 0.12, 0] },
+          { rotation: -37.75, origin: [0, 0.3, 0], target: [1.45, 0.12, 0] },
+        ],
+        contacts: [{ from: [0, 0], to: [1, 1] }],
+      },
     },
   },
   {
@@ -503,6 +561,13 @@ export const MOLECULES: MoleculeData[] = [
       detail: '氨分子之间能形成氢键（N—H···N），同时还存在色散力；孤对电子使 N—H 键的极性更突出。',
       contactLabel: '氢键 · N—H···N',
       sceneNote: '虚线仅示意相邻氨分子间的氢键，不对应真实分子间距。',
+      scene: {
+        copies: [
+          { rotation: -90, origin: [0, 0.25, 0], target: [-1.58, 0.03, 0] },
+          { rotation: 201.84, origin: [0, 0.25, 0], target: [1.55, 0.03, 0] },
+        ],
+        contacts: [{ from: [0, 0], to: [1, 1] }],
+      },
     },
   },
   {
@@ -543,6 +608,13 @@ export const MOLECULES: MoleculeData[] = [
       detail: 'CO₂ 是非极性分子，分子间主要为色散力；每个 C=O 键有极性，但两个键的极性大小相等、方向相反，相互抵消。',
       contactLabel: '色散力',
       sceneNote: '虚线仅示意相邻二氧化碳分子之间的色散力，不对应真实分子间距。',
+      scene: {
+        copies: [
+          { rotation: 0, origin: [0, 0, 0], target: [-1.93, 0, 0] },
+          { rotation: 180, origin: [0, 0, 0], target: [1.93, 0, 0] },
+        ],
+        contacts: [{ from: [0, 2], to: [1, 2] }],
+      },
     },
   },
   {
@@ -584,6 +656,16 @@ export const MOLECULES: MoleculeData[] = [
       detail: 'SO₂ 是极性分子，相邻分子间存在取向力（偶极—偶极作用），同时也存在色散力；没有氢键。',
       contactLabel: '取向力',
       sceneNote: '虚线仅示意相邻 SO₂ 分子间的取向力，不对应真实分子间距。',
+      scene: {
+        copies: [
+          { rotation: -90, origin: [0, 0, 0], target: [-0.98, 0, 0] },
+          { rotation: -90, origin: [0, 0, 0], target: [1.1504, 0, 0] },
+        ],
+        contacts: [
+          { from: [0, 0], to: [1, 1] },
+          { from: [0, 0], to: [1, 2] },
+        ],
+      },
     },
   },
   {
@@ -625,6 +707,13 @@ export const MOLECULES: MoleculeData[] = [
       detail: 'BF₃ 是非极性分子，分子间主要存在色散力。B 原子只有 6 个价电子，是典型的缺电子分子。',
       contactLabel: '色散力',
       sceneNote: '虚线仅示意相邻 BF₃ 分子之间的色散力，不对应真实分子间距。',
+      scene: {
+        copies: [
+          { rotation: 0, origin: [0, 0, 0], target: [-1.8445, -0.3275, 0] },
+          { rotation: 180, origin: [0, 0, 0], target: [1.8445, 0.3275, 0] },
+        ],
+        contacts: [{ from: [0, 3], to: [1, 3] }],
+      },
     },
   },
   {
@@ -674,6 +763,13 @@ export const MOLECULES: MoleculeData[] = [
       detail: 'SF₆ 是非极性分子，分子间主要为色散力。它的分子量大、电子云范围广，所以色散力较强。',
       contactLabel: '色散力',
       sceneNote: '虚线仅示意相邻 SF₆ 分子之间的色散力，不对应真实分子间距。',
+      scene: {
+        copies: [
+          { rotation: 0, origin: [0, 0, 0], target: [-2.27, 0, 0] },
+          { rotation: 180, origin: [0, 0, 0], target: [2.27, 0, 0] },
+        ],
+        contacts: [{ from: [0, 1], to: [1, 1] }],
+      },
     },
   },
   {
@@ -719,6 +815,16 @@ export const MOLECULES: MoleculeData[] = [
       detail: '甲醛是极性分子，相邻分子间存在取向力（偶极—偶极作用），同时也存在色散力；没有氢键。',
       contactLabel: '取向力',
       sceneNote: '虚线仅示意相邻甲醛分子间的取向力，不对应真实分子间距。',
+      scene: {
+        copies: [
+          { rotation: -90, origin: [0, 0, 0], target: [-1.855, 0, 0] },
+          { rotation: -90, origin: [0, 0, 0], target: [1.025, 0, 0] },
+        ],
+        contacts: [
+          { from: [0, 1], to: [1, 2] },
+          { from: [0, 1], to: [1, 3] },
+        ],
+      },
     },
   },
 ];
@@ -726,8 +832,6 @@ export const MOLECULES: MoleculeData[] = [
 export const MOLECULE_BY_ID: Record<MoleculeId, MoleculeData> = Object.fromEntries(
   MOLECULES.map((molecule) => [molecule.id, molecule]),
 ) as Record<MoleculeId, MoleculeData>;
-
-export const HERO_MOLECULE_IDS: MoleculeId[] = ['h2o', 'nh3', 'ch4'];
 
 export function getUniqueElements(molecule: MoleculeData): ElementSymbol[] {
   return Array.from(new Set(molecule.atoms.map((atom) => atom.element)));

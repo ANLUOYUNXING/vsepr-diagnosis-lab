@@ -619,122 +619,33 @@ function atomWorldPosition(copy: RotatedCopy, molecule: MoleculeData, atomIndex:
   return transformPoint(local, copy.origin, copy.rotationZ, copy.target);
 }
 
-function boundsForRotatedAtoms(molecule: MoleculeData, rotationZ: number) {
-  let minX = Infinity;
-  let maxX = -Infinity;
-  let minY = Infinity;
-  let maxY = -Infinity;
-  for (const atom of molecule.atoms) {
-    const p = toVector(atom.position).applyAxisAngle(Z_AXIS, rotationZ);
-    const r = ELEMENTS[atom.element].ballRadius;
-    minX = Math.min(minX, p.x - r);
-    maxX = Math.max(maxX, p.x + r);
-    minY = Math.min(minY, p.y - r);
-    maxY = Math.max(maxY, p.y + r);
-  }
-  return { minX, maxX, minY, maxY };
-}
-
 function buildIntermolecularScene(molecule: MoleculeData): THREE.Group {
   const group = new THREE.Group();
+  const { copies, contacts } = molecule.imf.scene;
 
-  if (molecule.id === 'h2o') {
-    const origin = toVector(molecule.atoms[0].position);
-    const rotationA = -Math.PI / 2;
-    const rotationB = THREE.MathUtils.degToRad(-37.75);
-    const targetA = new THREE.Vector3(-1.38, 0.12, 0);
-    const targetB = new THREE.Vector3(1.45, 0.12, 0);
-    const copyA = addRotatedCopy(group, molecule, origin, rotationA, targetA);
-    const copyB = addRotatedCopy(group, molecule, origin, rotationB, targetB);
-    const donorHydrogen = atomWorldPosition(copyB, molecule, 1);
-    addDashedInteraction(group, targetA, donorHydrogen, molecule.imf.contactLabel);
-    // Keep the reference alive for readability of the scene geometry.
-    void copyA;
-    return group;
-  }
-
-  if (molecule.id === 'nh3') {
-    const origin = toVector(molecule.atoms[0].position);
-    const rotationA = -Math.PI / 2;
-    const rotationB = THREE.MathUtils.degToRad(201.84);
-    const targetA = new THREE.Vector3(-1.58, 0.03, 0);
-    const targetB = new THREE.Vector3(1.55, 0.03, 0);
-    addRotatedCopy(group, molecule, origin, rotationA, targetA);
-    const copyB = addRotatedCopy(group, molecule, origin, rotationB, targetB);
-    const donorHydrogen = atomWorldPosition(copyB, molecule, 1);
-    addDashedInteraction(group, targetA, donorHydrogen, molecule.imf.contactLabel);
-    return group;
-  }
-
-  if (molecule.id === 'ch2o') {
-    // Head-to-tail copies along the C=O direction: the δ− O of the left molecule
-    // faces the δ+ C—H end of the right molecule, so the labelled contacts are attractive.
-    const rotation = -Math.PI / 2;
-    const bounds = boundsForRotatedAtoms(molecule, rotation);
-    const gap = 0.36;
-    const centerY = -(bounds.minY + bounds.maxY) / 2;
-    const targetA = new THREE.Vector3(-gap / 2 - bounds.maxX, centerY, 0);
-    const targetB = new THREE.Vector3(gap / 2 - bounds.minX, centerY, 0);
-    const origin = new THREE.Vector3(0, 0, 0);
-    const copyA = addRotatedCopy(group, molecule, origin, rotation, targetA);
-    const copyB = addRotatedCopy(group, molecule, origin, rotation, targetB);
-    const oxygen = atomWorldPosition(copyA, molecule, 1);
-    addDashedInteraction(group, oxygen, atomWorldPosition(copyB, molecule, 2), molecule.imf.contactLabel);
-    addDashedInteraction(group, oxygen, atomWorldPosition(copyB, molecule, 3), '');
-    return group;
-  }
-
-  const rotationA = 0;
-  const rotationB = Math.PI;
-  const boundsA = boundsForRotatedAtoms(molecule, rotationA);
-  const boundsB = boundsForRotatedAtoms(molecule, rotationB);
-  const gap = molecule.imf.type === 'dipole' ? 0.36 : 0.6;
-  const centerY = (bounds: ReturnType<typeof boundsForRotatedAtoms>) => -(bounds.minY + bounds.maxY) / 2;
-  const targetA = new THREE.Vector3(
-    -gap / 2 - boundsA.maxX,
-    centerY(boundsA),
-    0,
+  const placedCopies = copies.map((copy) =>
+    addRotatedCopy(
+      group,
+      molecule,
+      toVector(copy.origin),
+      THREE.MathUtils.degToRad(copy.rotation),
+      toVector(copy.target),
+    ),
   );
-  const targetB = new THREE.Vector3(
-    gap / 2 - boundsB.minX,
-    centerY(boundsB),
-    0,
-  );
-  const origin = new THREE.Vector3(0, 0, 0);
-  const copyA = addRotatedCopy(group, molecule, origin, rotationA, targetA);
-  const copyB = addRotatedCopy(group, molecule, origin, rotationB, targetB);
 
-  const pairs: Array<{ a: number; b: number; distance: number }> = [];
-  for (let a = 0; a < molecule.atoms.length; a += 1) {
-    for (let b = 0; b < molecule.atoms.length; b += 1) {
-      const pa = atomWorldPosition(copyA, molecule, a);
-      const pb = atomWorldPosition(copyB, molecule, b);
-      pairs.push({ a, b, distance: pa.distanceTo(pb) });
-    }
-  }
-  pairs.sort((left, right) => left.distance - right.distance);
-
-  const contactCount = molecule.imf.type === 'dipole' ? 2 : 1;
-  const usedA = new Set<number>();
-  const usedB = new Set<number>();
-  let added = 0;
-  for (const pair of pairs) {
-    if (usedA.has(pair.a) || usedB.has(pair.b)) continue;
-    usedA.add(pair.a);
-    usedB.add(pair.b);
+  contacts.forEach((contact, index) => {
+    const [fromCopy, fromAtom] = contact.from;
+    const [toCopy, toAtom] = contact.to;
     addDashedInteraction(
       group,
-      atomWorldPosition(copyA, molecule, pair.a),
-      atomWorldPosition(copyB, molecule, pair.b),
-      added === 0 ? molecule.imf.contactLabel : '',
+      atomWorldPosition(placedCopies[fromCopy], molecule, fromAtom),
+      atomWorldPosition(placedCopies[toCopy], molecule, toAtom),
+      index === 0 ? molecule.imf.contactLabel : '',
     );
-    added += 1;
-    if (added >= contactCount) break;
-  }
+  });
 
   return group;
 }
-
 function buildContent(molecule: MoleculeData, mode: ViewMode): { content: THREE.Group; handles: LayerHandles } {
   const handles: LayerHandles = { angles: null, lonePairs: null, dipole: null };
   const content = new THREE.Group();
