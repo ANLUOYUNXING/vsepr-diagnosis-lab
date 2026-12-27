@@ -113,6 +113,54 @@ export function LabSection({
           </div>
         )}
 
+        {!standalone && (
+          <div className="molecule-library">
+            <div className="library-top">
+              <div className="library-title">
+                <span>选择分子</span>
+                <span className="library-hint">点一下，模型与诊断同步更新</span>
+              </div>
+              <div className="library-legend" aria-label="分子分类图例">
+                <span>
+                  <i className="tab-category-dot tab-category-dot--organic" aria-hidden="true" />
+                  有机化学基础
+                </span>
+                <span>
+                  <i className="tab-category-dot tab-category-dot--structure" aria-hidden="true" />
+                  物质结构与性质
+                </span>
+              </div>
+            </div>
+
+            <div className="library-grid" role="group" aria-label="选择要诊断的分子">
+              {MOLECULES.map((item) => {
+                const active = item.id === selectedId;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className={`molecule-tab${active ? ' is-active' : ''}`}
+                    aria-pressed={active}
+                    onClick={() => onSelect(item.id)}
+                    title={`${item.name} ${item.formula} · ${LIBRARY_CATEGORY_LABEL[item.category]}`}
+                  >
+                    <span className="tab-order">{item.order}</span>
+                    <span className="tab-main">
+                      <span className="tab-formula">{item.formula}</span>
+                      <span className="tab-name">{item.name}</span>
+                    </span>
+                    <i
+                      className={`tab-category-dot tab-category-dot--${item.category}`}
+                      aria-hidden="true"
+                    />
+                    <span className="sr-only">{LIBRARY_CATEGORY_LABEL[item.category]}</span>
+                  </button>
+                );
+              })}
+            </div>
+              </div>
+        )}
+
         <div className="workbench" id="workbench">
           <div className="lab-viewer" ref={viewerRef}>
             <div className="viewer-toolbar">
@@ -346,54 +394,6 @@ export function LabSection({
           </aside>
         </div>
 
-
-        {!standalone && (
-          <div className="molecule-library">
-            <div className="library-top">
-              <div className="library-title">
-                <span>选择分子</span>
-                <span className="library-hint">点一下，模型与诊断同步更新</span>
-              </div>
-              <div className="library-legend" aria-label="分子分类图例">
-                <span>
-                  <i className="tab-category-dot tab-category-dot--organic" aria-hidden="true" />
-                  有机化学基础
-                </span>
-                <span>
-                  <i className="tab-category-dot tab-category-dot--structure" aria-hidden="true" />
-                  物质结构与性质
-                </span>
-              </div>
-            </div>
-
-            <div className="library-grid" role="group" aria-label="选择要诊断的分子">
-              {MOLECULES.map((item) => {
-                const active = item.id === selectedId;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    className={`molecule-tab${active ? ' is-active' : ''}`}
-                    aria-pressed={active}
-                    onClick={() => onSelect(item.id)}
-                    title={`${item.name} ${item.formula} · ${LIBRARY_CATEGORY_LABEL[item.category]}`}
-                  >
-                    <span className="tab-order">{item.order}</span>
-                    <span className="tab-main">
-                      <span className="tab-formula">{item.formula}</span>
-                      <span className="tab-name">{item.name}</span>
-                    </span>
-                    <i
-                      className={`tab-category-dot tab-category-dot--${item.category}`}
-                      aria-hidden="true"
-                    />
-                    <span className="sr-only">{LIBRARY_CATEGORY_LABEL[item.category]}</span>
-                  </button>
-                );
-              })}
-            </div>
-              </div>
-        )}
 
         {standalone && (
           <nav className="molecule-pager" aria-label="浏览其他分子">
