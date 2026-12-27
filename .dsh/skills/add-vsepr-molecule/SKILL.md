@@ -56,7 +56,7 @@ whenToUse: "用户要求向模型库新增一个简单有机化合物，或要�
 2. 字段完整：`id`、`order`、`name`、`formula`、`category`、`level`、`centerAtomIndex`、`centerLabel`、`centerElement`、`bondingDomains`、`lonePairCount`、`electronGeometry`、`shape`、`shapeAlias`、`hybridization`、`angle`、`polarity`、`atoms`、`bonds`、`lonePairs`、`angles`、`dipole`（仅极性）、`cameraDirection`（可选）、`viewLimits`（可选）、`domainNote`、`shapeNote`、`takeaway`、`imf`。按需使用 `highlight`、`isMultiCenter`、`isAromatic`。
 3. **只给中心原子画孤对**：现有 schema 的 `lonePairs` 是诊断中心的孤对；端基 O/N 上不展示的孤对不要塞进这里（SO₂/CO₂ 就是先例）。新分子的教学目标如果必须同时展示端基孤对，说明需要平台扩展，不要假造 `lonePairCount`。
 4. 若默认的通用分子间场景把两个亲电/亲核端配错（如显示成 H···H 而不是 Oδ−···Hδ+），在 `MoleculeStage.tsx` 的 `buildIntermolecularScene` 增加有注释的专属分支；**先看通用分支是否已经合理，能不动引擎就不动**。新专属分支要 QA 截图确认接触点和标签。
-5. 一般新分子可自动进入分子库、诊断单、4 种视图和图表，无需改 LabSection；但一定检查 `Hero.tsx` 的分子计数等是否有硬编码并更新（当前计数已改为 `MOLECULES.length`），并搜索文档中的“10 个分子”。
+5. 一般新分子可自动进入分子库、诊断单、4 种视图、顶部搜索和专属展示页，无需改 `LabSection` / `MoleculeSearch` / `moleculeRoutes` 的索引：搜索从 `MOLECULES` 的 `name`、`formula`、`id`、`shape` 等字段派生，专属页固定为 `#/molecule/<id>`（文档标题、复制链接、上下一个分子都自动生成）。但仍要 QA 搜索名称与分子式能命中，并直接打开/刷新该专属页。另检查 `Hero.tsx` 的分子计数等是否有硬编码并更新（当前计数已改为 `MOLECULES.length`），搜索文档中的旧分子数。
 6. 不主动改 5 道诊断题，除非用户另要求；如果改了题库，记得同步答案解析和文档题表。不要添加未经验证的“额外功能”。
 
 ## 第 5 步 · 自动校验闸门
@@ -76,6 +76,7 @@ pnpm build
 按 `qa-release.md`：
 
 - 在本地 dev 预览中选择新分子，检查：诊断单所有字段正确；球棍/空间填充/电子云/分子间四种视图；键角标签、孤对（如有）、偶极（如极性）、IMF 标签；图层开关的禁用/可用状态；桌面 + 手机视口无横向溢出、无控制台错误、无 4xx。
+- 顶部搜索：输入新分子的中文名与分子式（例如 `CH₂O` / 不带下标的 `CH2O`）均能命中；结果点击进入 `#/molecule/<id>` 专属页；刷新、复制链接、上一页/下一页与返回全部模型正常；搜索不写 localStorage / sessionStorage。
 - 截图逐张目视检查（不是只看 DOM 文本）：坐标是否怪、标签是否被球体遮挡、箭头方向与位置、弧线是否落在正确两键之间、IMF 是否真的是预期的相互作用两端。
 - 更新 `docs/preview-desktop.png`、`docs/preview-lab.png`、`docs/preview-mobile.png` 等受影响的预览图（例如分子计数/分子库列表会变化）。
 
@@ -96,5 +97,6 @@ pnpm build
 - [ ] `MoleculeData` 条目完整，id 已加入 `MoleculeId`，已有数据未被无意修改
 - [ ] 坐标反算角度 ≤0.05° 误差；`pnpm validate:data`、`pnpm typecheck`、`pnpm build` 全部通过
 - [ ] 4 种视图、图层开关、桌面/手机、无控制台错误、无 4xx；关键截图已目视确认
+- [ ] 顶部搜索能找到新分子，专属页 `#/molecule/<id>` 可刷新、可复制、可切换相邻分子
 - [ ] 新分子的案例文档、README、构建记录、CHANGELOG、版本号、预览图、Release 链接已同步
 - [ ] GitHub Actions 成功；正式网站上确实能看到新分子、版本号正确；Git 工作区干净

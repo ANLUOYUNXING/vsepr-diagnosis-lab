@@ -1,4 +1,6 @@
 import { ArrowUpRight } from 'lucide-react';
+import type { MoleculeId } from '../data/molecules';
+import { MoleculeSearch } from './MoleculeSearch';
 import { LogoMark } from './ui';
 
 const NAV_ITEMS = [
@@ -7,7 +9,12 @@ const NAV_ITEMS = [
   { href: '#quiz', label: '即时诊断' },
 ];
 
-export function Header() {
+interface HeaderProps {
+  onOpenMolecule: (id: MoleculeId) => void;
+  routeKey: string;
+}
+
+export function Header({ onOpenMolecule, routeKey }: HeaderProps) {
   return (
     <header className="site-header">
       <div className="container header-inner">
@@ -18,6 +25,8 @@ export function Header() {
             <span className="brand-subtitle">分子结构 VSEPR 诊断器</span>
           </span>
         </a>
+
+        <MoleculeSearch onOpenMolecule={onOpenMolecule} resetKey={routeKey} />
 
         <nav className="main-nav" aria-label="主要导航">
           {NAV_ITEMS.map((item) => (

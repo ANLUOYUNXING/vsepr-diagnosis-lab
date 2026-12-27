@@ -137,6 +137,7 @@ svg {
 }
 
 .header-inner {
+  position: relative;
   height: 74px;
   display: flex;
   align-items: center;
@@ -236,6 +237,233 @@ svg {
 .header-cta:hover {
   background: #1e3a2e;
   transform: translateY(-1px);
+}
+
+/* --------------------------- Header search --------------------------- */
+
+.site-search {
+  position: relative;
+  flex: 1 1 250px;
+  min-width: 0;
+  max-width: 330px;
+  z-index: 20;
+}
+
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 10px 0 14px;
+  border: 1px solid rgba(18, 36, 29, 0.16);
+  border-radius: 999px;
+  background: rgba(252, 251, 246, 0.76);
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.search-field:focus-within {
+  border-color: rgba(18, 36, 29, 0.5);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px rgba(217, 244, 92, 0.55);
+}
+
+.search-field-icon {
+  flex: none;
+  color: var(--muted);
+}
+
+.search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.search-input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.search-input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.search-clear {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.search-clear:hover {
+  color: var(--ink);
+  background: rgba(18, 36, 29, 0.08);
+}
+
+.search-panel {
+  position: absolute;
+  top: calc(100% + 16px);
+  left: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  width: min(410px, calc(100vw - 32px));
+  max-height: min(600px, calc(100vh - 108px));
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow:
+    0 26px 58px -18px rgba(18, 36, 29, 0.35),
+    0 2px 0 rgba(18, 36, 29, 0.04);
+}
+
+.search-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px 8px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.search-panel-head strong {
+  color: var(--ink);
+  font: 700 12px var(--font-latin);
+}
+
+.search-panel-scope {
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.search-results {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 4px 6px 6px;
+  overscroll-behavior: contain;
+}
+
+.search-result {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.search-result:hover,
+.search-result.is-active {
+  background: rgba(217, 244, 92, 0.42);
+}
+
+.search-result-order {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--ink);
+  color: var(--lime);
+  font: 700 10px/1 var(--font-latin);
+  letter-spacing: 0.03em;
+}
+
+.search-result-main {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.search-result-name {
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.search-result-formula {
+  color: var(--ink-2);
+  font: 600 12px var(--font-latin);
+}
+
+.search-result-meta {
+  margin-left: auto;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 10.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.search-result-arrow {
+  flex: none;
+  color: var(--muted);
+}
+
+.search-result.is-active .search-result-arrow {
+  color: var(--ink);
+}
+
+.search-panel-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 16px 11px;
+  border-top: 1px solid rgba(18, 36, 29, 0.08);
+  color: var(--muted);
+  font-size: 10.5px;
+}
+
+.search-panel-keys {
+  white-space: nowrap;
+  font-size: 10px;
+}
+
+.search-empty {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 20px 18px 22px;
+}
+
+.search-empty strong {
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.search-empty span {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
 }
 
 /* ------------------------------- Hero ------------------------------- */
@@ -2929,6 +3157,203 @@ svg {
   }
 }
 
+/* -------------------------- Dedicated molecule page -------------------------- */
+
+.lab-section--molecule {
+  padding: 42px 0 78px;
+}
+
+.lab-section--molecule .workbench {
+  margin-top: 0;
+}
+
+.molecule-page-heading {
+  margin-bottom: 24px;
+}
+
+.molecule-page-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.molecule-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 650;
+  transition: color 0.2s ease;
+}
+
+.molecule-back-link:hover {
+  color: var(--ink);
+}
+
+.molecule-page-crumb {
+  color: var(--muted);
+  font-family: var(--font-latin);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.molecule-page-title-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px 28px;
+}
+
+.molecule-page-title {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 12px 0 7px;
+  color: var(--ink);
+  font-size: clamp(44px, 5.2vw, 68px);
+  font-weight: 850;
+  letter-spacing: -0.055em;
+  line-height: 1.04;
+}
+
+.molecule-page-formula {
+  color: var(--ink-2);
+  font-family: var(--font-latin);
+  font-size: clamp(22px, 2.6vw, 34px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.molecule-page-summary {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 13.5px;
+  font-weight: 550;
+}
+
+.molecule-copy-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 16px;
+  border: 1px solid rgba(18, 36, 29, 0.18);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 650;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.molecule-copy-link:hover {
+  border-color: rgba(18, 36, 29, 0.34);
+  background: #fffdf6;
+  transform: translateY(-1px);
+}
+
+.molecule-permalink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 16px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.42);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 650;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.molecule-permalink:hover {
+  border-color: rgba(18, 36, 29, 0.26);
+  background: #fffdf6;
+}
+
+.molecule-pager {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.molecule-pager-link {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(252, 251, 246, 0.72);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.molecule-pager-link:hover {
+  border-color: rgba(18, 36, 29, 0.25);
+  background: #fffdf6;
+  transform: translateY(-1px);
+}
+
+.molecule-pager-link--next {
+  text-align: right;
+}
+
+.molecule-pager-dir {
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.molecule-pager-name {
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.molecule-pager-name span {
+  margin-left: 4px;
+  color: var(--ink-2);
+  font-family: var(--font-latin);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.molecule-pager-all {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px;
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.molecule-pager-all:hover {
+  color: var(--ink);
+}
+
 /* ------------------------------ Responsive ------------------------------ */
 
 @media (max-width: 1200px) {
@@ -3174,6 +3599,66 @@ svg {
   .header-inner {
     height: 66px;
     gap: 12px;
+  }
+
+  .header-cta {
+    display: none;
+  }
+
+  .site-search {
+    position: static;
+    flex: 1 1 auto;
+    max-width: none;
+  }
+
+  .search-panel {
+    top: calc(100% - 2px);
+    right: 0;
+    left: 0;
+    width: auto;
+    max-height: min(60vh, 490px);
+    border-radius: 16px;
+  }
+
+  .search-result-meta,
+  .search-panel-keys {
+    display: none;
+  }
+
+  .lab-section--molecule {
+    padding: 26px 0 54px;
+  }
+
+  .molecule-page-heading {
+    margin-bottom: 18px;
+  }
+
+  .molecule-page-topline {
+    align-items: flex-start;
+    margin-bottom: 18px;
+  }
+
+  .molecule-page-title-row {
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .molecule-copy-link {
+    padding: 8px 13px;
+    font-size: 11.5px;
+  }
+
+  .molecule-pager {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .molecule-pager-all {
+    display: none;
+  }
+
+  .molecule-pager-link {
+    padding: 11px 13px;
   }
 
   .brand {
@@ -3810,6 +4295,10 @@ svg {
 }
 
 @media (max-width: 340px) {
+  .brand-subtitle {
+    display: none;
+  }
+
   .hero-stat {
     gap: 4px;
     margin-right: 9px;

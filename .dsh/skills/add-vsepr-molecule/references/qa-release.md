@@ -29,6 +29,7 @@ pnpm dev --host 127.0.0.1 --port 5173 --strictPort
 逐项检查新分子（不能只看 JSON 文本）：
 
 - **库**：分子数量 +1，tab 顺序/编号为追加后的 `NN`，名称、分子式正确；首屏统计“高频分子”计数随 `MOLECULES.length` 更新（由于本版起动态，不必改文字）。
+- **顶部搜索与专属页**：顶部搜索输入新分子中文名、带下标分子式、无下标分子式（NFKC 规范化）都能搜到；点击结果进入 `#/molecule/<id>`，整页只展示该分子的 3D Workbench + 诊断单；刷新直达、文档 `title` 变为该分子、复制链接按钮/剪贴板、上一个与下一个、返回全部模型、浏览器前进/后退都正常；搜索没有 localStorage/sessionStorage 历史。公式用前缀匹配，`H₂O` 不应命中 `CH₂O`。
 - **诊断单**：VSEPR 记号（AXE）、成键域 / 孤对 / 电子域总数、电子构型、分子构型、杂化、`特征键角`、极性、IMF、三段文案与事实一致；`AXE` 下标正确（E 不显示时如 AX₃）。
 - **球棍**：原子颜色/半径、键级（双键=2 根圆柱）、角度弧和值、偶极箭头/标签（极性时）或“孤对电子”开关禁用（中心孤对为 0）；新分子能拖动、缩放、复位。
 - **空间填充**：不显示角/孤对/偶极（按钮禁用），球体合理重叠。
@@ -82,7 +83,7 @@ pnpm dev --host 127.0.0.1 --port 5173 --strictPort
    ```
 
 4. 用 GitHub API 创建 Release：`POST /repos/ANLUOYUNXING/vsepr-diagnosis-lab/releases`，`tag_name:"v1.1.0"`、`target_commitish:<发布 commit SHA>`、`name`、`body`、`draft:false`、`prerelease:false`、`make_latest:"true"`。验证 `GET .../releases/latest` 的 `tag_name` 是新版本且不是 draft/prerelease。
-5. 正式站 QA：`https://anluoyunxing.github.io/vsepr-diagnosis-lab/` HTTP 200；页脚显示新版本；选择新分子检查四视图和标签（用与本地相同的断言）；桌面 1440 + 手机 390 无溢出、无控制台错误、无失败资源；确认线上 JS 是新哈希（从 HTML 的 `assets/index-*.js` 对比构建产物）。
+5. 正式站 QA：`https://anluoyunxing.github.io/vsepr-diagnosis-lab/` HTTP 200；页脚显示新版本；选择新分子检查四视图和标签（用与本地相同的断言）；桌面 1440 + 手机 390 无溢出、无控制台错误、无失败资源；确认线上 JS 是新哈希（从 HTML 的 `assets/index-*.js` 对比构建产物）；在线上搜索新分子并打开它的 `#/molecule/<id>` 专属页验证一遍。
 6. 收尾：停止 dev server（`job_kill` 或关进程）；`git status -sb` 应干净且 `main...origin/main`；确认 `git log -1` 与线上一致。最终答复中给用户：新增了什么、改了哪些文件/数字/验证、版本号与新 Release 链接、网站链接。
 
 ## 5. 可能的异常
@@ -90,6 +91,7 @@ pnpm dev --host 127.0.0.1 --port 5173 --strictPort
 - **Playwright 选择分子后标签丢失**：多为舞台滚出视口导致 IntersectionObserver 暂停，不是几何 bug；滚回舞台可见后再断言。
 - **字体/资源偶发 5xx / TLS reset**：网络瞬断，重试一次；仍持续则检查 Pages 部署/网络并如实记录。
 - **新分子无孤对**：孤对按钮应为禁用，CSS `aria-pressed=false`；`lonePairs: []`、`lonePairCount:0`，不要复制 H₂O 的 caption。
+- **搜索 `H₂O` 却命中 CH₂O**：公式字段用前缀匹配而不是任意包含匹配（v1.2.0 起已如此）；输入 `CH₂O` 只应准确匹配甲醛，输入 `H₂O` 只应得水。检查 NFKC 是否把下标转为普通数字。
 - **新分子极性但有端基孤对**：仍可能 `lonePairCount:0`（只算中心）；不要因为端基 O 有孤对就填 2。
 - **通用 IMF 图不对**：先看是否最近接触选错（如 H···H），必要时加专属分支并注释；不要修改通用分支到影响别的分子。
 - **忘记同步版本/发布**：如果已经 push 但尚未打 tag，可补 tag/Release；若已发布错误版本，不要重写 tag/强制推送，发新的 patch 版本并记录。

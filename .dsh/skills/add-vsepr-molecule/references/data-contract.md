@@ -91,6 +91,7 @@
 ## 3. 哪些 UI 逻辑会读取数据（检查点）
 
 - `LabSection.tsx`：分子库遍历 `MOLECULES`；`hasLonePairs = lonePairCount > 0`（为 0 时“孤对电子”按钮禁用）；`hasDipole = Boolean(molecule.dipole)`；“键角/偶极”只在 `ball-stick`/`cloud` 可用。层显隐由 `MoleculeStage` 重建后统一处理。
+- **顶部搜索与专属页（v1.2.0 起，自动派生）**：`MoleculeSearch.tsx` 搜索 `MOLECULES` 的 `name`、`formula`、`id`、`shape`、`shapeAlias`、`hybridization`、`electronGeometry`、分类中文名；使用 NFKC（`CH₂O` 与 `CH2O` 等价）、大小写不敏感；名称/构型类字段允许包含匹配，分子式 / id 只从开头匹配，防 `H₂O` 误命中 `CH₂O`。输入状态只在 React 内存里，不写 localStorage/sessionStorage，也不把每次输入写进 URL；切换路由会清空。`moleculeRoutes.ts` 的 `moleculePageHash(id)` 生成 `#/molecule/<id>`，`moleculeIdFromHash` 校验已有 id；`App.tsx` 负责 hash 路由、标题和滚动恢复。`LabSection.tsx` 的每个诊断单底部有“单独打开该分子的专属展示页”，独立页面用 `MoleculePageHeading` + 上下一个分子导航，共用同一个 Workbench。新增分子不需要注册索引或路由；只要 id/name/formula 合法就自动获得搜索与专属页。
 - `MoleculeStage.tsx`
   - 球棍/电子云：原子球半径/颜色来自 `ELEMENTS`；键级 2/3 会画多圆柱（见 `addBondCylinder`）；
   - `buildAngleLayer`：按 `angles` 标注画弧并生成 label；非直线角由两键方向决定弧平面；标签位置在角平分线上；
@@ -100,6 +101,7 @@
   - `viewLimits` 同时约束拖动、键盘方向键和相机初始设置（`frameContent` 中设置 `controls.min/maxPolarAngle`；`rotateCamera` 用同样范围）；`intermolecular` 模式例外，不限制。
 - `ui.tsx` 的 `ViewerCaption`：H₂O 球棍的专属底部说明、极性箭头说明等；新分子若需要自定义解说，在这里加条件并保持“教学近似”口径，不要抢掉更重要的通用提示。
 - `Hero.tsx`：首屏 3 个 quick tabs（`HERO_MOLECULE_IDS`）和角度趋势条是**手动策展**，新分子通常不加入；顶部统计已用 `MOLECULES.length` 动态计数。若文档/按钮还有“10 个分子”，一起更新。
+- `MoleculeSearch.tsx` / `moleculeRoutes.ts` 的搜索匹配字段若新增（例如要在数据里添加别名），记得在 `data-contract.md` 类型表里加对应可选字段并更新 QA 用例；不要为了一个新分子修改现有搜索排序影响别的分子。
 - `MethodSection.tsx`：三步诊断法是通用原理，不因新分子逐个改；它举的 CH₄/NH₃/H₂O 例子保持不变。
 - `quiz.ts`：5 道题是策展内容，不要求每个新分子都出题。
 

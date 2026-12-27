@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Lightbulb, Maximize2, Minimize2, Rotate3D, RotateCcw } from 'lucide-react';
+import { ArrowUpRight, Lightbulb, Maximize2, Minimize2, Rotate3D, RotateCcw } from 'lucide-react';
 import {
   LIBRARY_CATEGORY_LABEL,
   MOLECULES,
@@ -7,7 +7,9 @@ import {
   type MoleculeId,
   type ViewMode,
 } from '../data/molecules';
+import { moleculePageHash } from '../lib/moleculeRoutes';
 import { MoleculeStage } from './MoleculeStage';
+import { MoleculePageHeading } from './MoleculePageHeading';
 import {
   ElementLegend,
   ModeSwitch,
@@ -27,6 +29,8 @@ interface LabSectionProps {
   onShowLonePairsChange: (visible: boolean) => void;
   showDipole: boolean;
   onShowDipoleChange: (visible: boolean) => void;
+  /** Dedicated molecule page: hide the library and show a page heading + pager instead. */
+  standalone?: boolean;
 }
 
 export function LabSection({
@@ -40,6 +44,7 @@ export function LabSection({
   onShowLonePairsChange,
   showDipole,
   onShowDipoleChange,
+  standalone = false,
 }: LabSectionProps) {
   const molecule = MOLECULE_BY_ID[selectedId];
   const [resetSignal, setResetSignal] = useState(0);
@@ -72,14 +77,25 @@ export function LabSection({
   const hasLonePairs = molecule.lonePairCount > 0;
   const hasDipole = Boolean(molecule.dipole);
   const totalDomains = molecule.bondingDomains + molecule.lonePairCount;
+  const currentIndex = MOLECULES.findIndex((item) => item.id === molecule.id);
+  const previousMolecule = MOLECULES[(currentIndex - 1 + MOLECULES.length) % MOLECULES.length];
+  const nextMolecule = MOLECULES[(currentIndex + 1) % MOLECULES.length];
   const unavailableLayerNote = '切换到「球棍」或「电子云」模型后可用';
 
   const toggleClass = (active: boolean) => `toggle-chip${active ? ' is-active' : ''}`;
 
   return (
-    <section className="lab-section" id="lab" aria-labelledby="lab-heading">
+    <section
+      className={`lab-section${standalone ? ' lab-section--molecule' : ''}`}
+      id="lab"
+      aria-labelledby={standalone ? 'molecule-page-heading' : 'lab-heading'}
+    >
       <div className="container">
-        <div className="section-head">
+        {standalone ? (
+          <MoleculePageHeading molecule={molecule} />
+        ) : (
+          <>
+            <div className="section-head">
           <div>
             <span className="eyebrow">
               <span className="eyebrow-number">01</span>
@@ -97,7 +113,7 @@ export function LabSection({
           </p>
         </div>
 
-        <div className="molecule-library">
+            <div className="molecule-library">
           <div className="library-top">
             <div className="library-title">
               <span>选择分子</span>
@@ -141,7 +157,9 @@ export function LabSection({
               );
             })}
           </div>
-        </div>
+            </div>
+          </>
+        )}
 
         <div className="workbench" id="workbench">
           <div className="lab-viewer" ref={viewerRef}>
@@ -362,8 +380,42 @@ export function LabSection({
                 <p>{molecule.takeaway}</p>
               </div>
             </div>
+
+            {!standalone && (
+              <a
+                className="molecule-permalink"
+                href={moleculePageHash(molecule.id)}
+                aria-label={`单独打开「${molecule.name}」的专属展示页`}
+              >
+                <span>单独打开「{molecule.name}」的专属展示页</span>
+                <ArrowUpRight size={15} strokeWidth={2.2} aria-hidden="true" />
+              </a>
+            )}
           </aside>
         </div>
+
+        {standalone && (
+          <nav className="molecule-pager" aria-label="浏览其他分子">
+            <a className="molecule-pager-link" href={moleculePageHash(previousMolecule.id)}>
+              <span className="molecule-pager-dir">← 上一个</span>
+              <span className="molecule-pager-name">
+                {previousMolecule.name} <span>{previousMolecule.formula}</span>
+              </span>
+            </a>
+            <a className="molecule-pager-all" href="#lab">
+              全部 {MOLECULES.length} 个模型
+            </a>
+            <a
+              className="molecule-pager-link molecule-pager-link--next"
+              href={moleculePageHash(nextMolecule.id)}
+            >
+              <span className="molecule-pager-dir">下一个 →</span>
+              <span className="molecule-pager-name">
+                {nextMolecule.name} <span>{nextMolecule.formula}</span>
+              </span>
+            </a>
+          </nav>
+        )}
       </div>
     </section>
   );

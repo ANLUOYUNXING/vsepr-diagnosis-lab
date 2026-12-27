@@ -1,6 +1,34 @@
 # 更新日志
 
-本项目遵循语义化版本号。当前版本为 **v1.1.0**。
+本项目遵循语义化版本号。当前版本为 **v1.2.0**。
+
+## [1.2.0] - 2026-12-27
+
+### 新增：顶部搜索栏（无搜索历史）
+
+- 在站点顶部 Header 加入即时分子搜索：搜索现有 **11 个**分子，支持中文名（水、甲醛）、带下标 / 不带下标或大小写的分子式（`H₂O` / `H2O` / `h2o`、`CH₂O` / `CH2O`）、id，以及构型、杂化、分类等辅助文字。
+- NFKC 规范化下标；名称 / 构型字段支持包含匹配，分子式与 id 使用前缀匹配，避免搜索 `H₂O` 误命中 `CH₂O`。
+- 搜索不保存历史：不使用 localStorage / sessionStorage、不把每次输入写进 URL；关闭或切换路由时清空（无历史记录接口）；`autoComplete="off"`。
+- 完整键盘操作：`↑` / `↓` 选择、`Enter` 打开、`Esc` 关闭、Tab 离开；`role="combobox"` / `listbox` / `option` 与 `aria-activedescendant` 等 ARIA 属性；点击外部关闭。
+- 无结果时给出可尝试的示例（水 / H₂O、甲醛 / CH₂O、苯 / C₆H₆）；聚焦空搜索框时显示全部 11 个分子，方便浏览。
+- 顶部搜索栏在窄屏使用紧凑布局（≤680px 隐藏重复的 Header CTA，保留搜索输入与 44px 高度的搜索面板；320px 仍可用）。
+
+### 新增：每个分子的独立展示页
+
+- 每个分子拥有独立 URL：`https://anluoyunxing.github.io/vsepr-diagnosis-lab/#/molecule/<id>`（如 `#/molecule/ch2o`、`#/molecule/h2o`）。
+- 专属页只显示该分子的 3D Workbench + 完整诊断单，不含 Hero、分子库、方法、题库；保留 Header/Footer 与搜索。
+- 专属页包含「返回全部模型」、分类/难度/构型摘要、**复制专属链接**按钮（剪贴板成功后显示“链接已复制”，失败提示复制地址栏）、上一个 / 下一个分子导航（11 个模型闭环）以及“全部 11 个模型”返回。
+- 浏览器原生 hash 路由：直接访问 / 刷新 / 分享链接 / 前进后退均可恢复对应专属页；`document.title` 随分子更新为“甲醛 CH₂O · 构见 VSEPR 诊断器”。从专属页返回 `#lab` 后会滚动回主页面分子库，保留当前选中分子。
+- 主页每个分子的诊断单底部增加「单独打开该分子的专属展示页」入口；顶部搜索选择结果也直接进入该专属页。
+- 搜索、专属页、上下一个分子和页面标题全部由现有 `MOLECULES` 数据自动派生；新增分子无需另写索引或路由表。
+
+### 验证与发布
+
+- `pnpm validate:data` 11 个分子通过；`pnpm typecheck`、`pnpm build` 通过。
+- Playwright/Edge 校验：搜索名称 / 分子式 / 下标 / 大小写、空结果、Esc、点击外部、键盘上下与 Enter；专属页直接加载、刷新、复制链接、上一页/下一页、返回全部、浏览器后退；桌面 1440 / 1024 / 961 / 960 与 680 / 560 / 430 / 390 / 360 / 320px 无横向溢出；无 console error / pageerror / 4xx；localStorage、sessionStorage 均为空。
+- GitHub Actions 的 validate:data、typecheck、build、deploy 全部成功；线上验证最新 Release 与网站。
+- GitHub Release：<https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/tag/v1.2.0>  
+- 线上网站：<https://anluoyunxing.github.io/vsepr-diagnosis-lab/>
 
 ## [1.1.0] - 2026-12-27
 
