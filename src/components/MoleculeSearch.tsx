@@ -1,10 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { ArrowUpRight, Search, X } from 'lucide-react';
-import {
-  LIBRARY_CATEGORY_LABEL,
-  MOLECULES,
-  type MoleculeId,
-} from '../data/molecules';
+import { type MoleculeId } from '../data/molecules';
+import { buildCatalogItems, getCatalogLocationLabel } from '../lib/catalog';
 import { searchMolecules } from '../lib/moleculeRoutes';
 
 interface MoleculeSearchProps {
@@ -29,7 +26,7 @@ export function MoleculeSearch({ onOpenMolecule, resetKey }: MoleculeSearchProps
 
   const trimmed = query.trim();
   const suggestions = useMemo(
-    () => (trimmed ? searchMolecules(trimmed) : MOLECULES),
+    () => (trimmed ? searchMolecules(trimmed) : buildCatalogItems()),
     [trimmed],
   );
   const optionId = (index: number) => `${listboxId}-option-${index}`;
@@ -113,8 +110,8 @@ export function MoleculeSearch({ onOpenMolecule, resetKey }: MoleculeSearchProps
           }}
           onFocus={() => setOpen(true)}
           onKeyDown={handleKeyDown}
-          placeholder="搜索分子 / 分子式…"
-          aria-label="搜索已有分子：名称或分子式"
+          placeholder="搜索名称 / 分子式 / 官能团…"
+          aria-label="搜索模型库：名称、别名、分子式或官能团"
           role="combobox"
           aria-expanded={open}
           aria-controls={open ? listboxId : undefined}
@@ -154,7 +151,7 @@ export function MoleculeSearch({ onOpenMolecule, resetKey }: MoleculeSearchProps
                   <strong>{suggestions.length}</strong>
                   {trimmed ? ' 个相关分子' : ' 个分子'}
                 </span>
-                <span className="search-panel-scope">名称 / 分子式</span>
+                <span className="search-panel-scope">名称 / 分子式 / 官能团</span>
               </div>
               <div
                 id={listboxId}
@@ -174,13 +171,15 @@ export function MoleculeSearch({ onOpenMolecule, resetKey }: MoleculeSearchProps
                     onPointerEnter={() => setActiveIndex(index)}
                     onClick={() => choose(item.id)}
                   >
-                    <span className="search-result-order">{item.order}</span>
+                    <span className="search-result-order">{String(index + 1).padStart(2, '0')}</span>
                     <span className="search-result-main">
                       <strong className="search-result-name">{item.name}</strong>
                       <span className="search-result-formula">{item.formula}</span>
                     </span>
                     <span className="search-result-meta">
-                      {item.shape} · {LIBRARY_CATEGORY_LABEL[item.category]}
+                      {item.kind === 'legacy'
+                        ? item.family
+                        : `${item.kindLabel} · ${getCatalogLocationLabel(item)}`}
                     </span>
                     <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" className="search-result-arrow" />
                   </button>

@@ -94,6 +94,14 @@ export default function App() {
     }
   };
 
+  const handleHomeCatalogSelect = (id: MoleculeId) => {
+    if (ORGANIC_SPECIES_BY_ID[id]) {
+      openMoleculePage(id);
+    } else {
+      setSelectedId(id);
+    }
+  };
+
   const openMoleculeFromQuiz = (id: MoleculeId) => {
     setSelectedId(id);
     setViewMode('ball-stick');
@@ -142,7 +150,7 @@ export default function App() {
             <span id="top" aria-hidden="true" />
             <LabSection
               selectedId={homeSelectedId}
-              onSelect={setSelectedId}
+              onSelect={handleHomeCatalogSelect}
               viewMode={viewMode}
               onViewModeChange={setViewMode}
               showAngles={showAngles}

@@ -1,11 +1,6 @@
-import {
-  LIBRARY_CATEGORY_LABEL,
-  MOLECULES,
-  MOLECULE_BY_ID,
-  type MoleculeData,
-  type MoleculeId,
-} from '../data/molecules';
+import { MOLECULE_BY_ID, type MoleculeId } from '../data/molecules';
 import { ORGANIC_SPECIES_BY_ID } from '../data/organicSpecies';
+import { buildCatalogItems, normalizeCatalogText, type CatalogItem } from './catalog';
 
 /**
  * Hash-based molecule pages work on GitHub Pages without a server rewrite.
@@ -25,36 +20,26 @@ export function moleculeIdFromHash(hash: string): MoleculeId | null {
     : null;
 }
 
-const normalizeSearch = (value: string) => value.normalize('NFKC').toLowerCase().replace(/\s+/g, '');
-
 /**
- * Search the existing model library only. This is intentionally a pure,
- * in-memory operation: no search history is written anywhere.
+ * Search the public catalogue (legacy 11 + reviewed organic species).
+ * Pure, in-memory operation: no search history is written anywhere.
  */
-export function searchMolecules(query: string): MoleculeData[] {
-  const needle = normalizeSearch(query);
+export function searchMolecules(query: string): CatalogItem[] {
+  const needle = normalizeCatalogText(query.trim());
   if (!needle) return [];
 
-  const scored: Array<{ molecule: MoleculeData; index: number; score: number }> = [];
-  MOLECULES.forEach((molecule, index) => {
-    const textFields = [
-      molecule.name,
-      molecule.shape,
-      molecule.shapeAlias ?? '',
-      molecule.hybridization,
-      molecule.electronGeometry,
-      LIBRARY_CATEGORY_LABEL[molecule.category],
-    ].map(normalizeSearch);
-    const identifierFields = [molecule.formula, molecule.id].map(normalizeSearch);
-
-    // Formulas / ids match from their beginning, so H₂O does not accidentally
-    // pull in CH₂O (whose formula merely ends with "h2o").
-    if (!textFields.some((field) => field.includes(needle)) && !identifierFields.some((field) => field.startsWith(needle))) return;
-    const fields = [...textFields, ...identifierFields];
-    const score = fields.some((field) => field === needle) ? 0 : fields.some((field) => field.startsWith(needle)) ? 1 : 2;
-    scored.push({ molecule, index, score });
+  const scored: Array<{ item: CatalogItem; index: number; score: number }> = [];
+  buildCatalogItems().forEach((item, index) => {
+    if (!item.textKey.includes(needle) && !item.formulaKey.startsWith(needle)) return;
+    const names = [item.name, ...item.aliases].map(normalizeCatalogText);
+    const exact =
+      names.includes(needle) || item.formulaKey === needle || normalizeCatalogText(item.id) === needle;
+    const startsWithName = names.some((name) => name.startsWith(needle));
+    const startsWithIdentifier = item.formulaKey.startsWith(needle) || normalizeCatalogText(item.id).startsWith(needle);
+    const score = exact ? 0 : startsWithName || startsWithIdentifier ? 1 : 2;
+    scored.push({ item, index, score });
   });
 
   scored.sort((a, b) => a.score - b.score || a.index - b.index);
-  return scored.map((item) => item.molecule);
+  return scored.map((entry) => entry.item);
 }
