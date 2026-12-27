@@ -117,13 +117,29 @@ const validateIntermolecularForce = (imf, molecule, atoms, check, p) => {
     // Otherwise an invalid short `copies` array would leave an undefined copy
     // and crash scenePoint() instead of reporting readable validation errors.
     if (scene && Array.isArray(scene.copies) && scene.copies.length === 2 && Array.isArray(scene.contacts)) {
+      let copiesValid = true;
       scene.copies.forEach((copy, copyIndex) => {
         check(copy !== null && typeof copy === 'object' && !Array.isArray(copy), p(`imf.scene.copies[${copyIndex}] 必须是对象`));
-        if (copy === null || typeof copy !== 'object' || Array.isArray(copy)) return;
-        check(typeof copy.rotation === 'number' && Number.isFinite(copy.rotation), p(`imf.scene.copies[${copyIndex}].rotation 必须是有限数字（度）`));
-        check(isFiniteVec(copy.origin), p(`imf.scene.copies[${copyIndex}].origin 必须是三维有限向量`));
-        check(isFiniteVec(copy.target), p(`imf.scene.copies[${copyIndex}].target 必须是三维有限向量`));
+        if (copy === null || typeof copy !== 'object' || Array.isArray(copy)) {
+          copiesValid = false;
+          return;
+        }
+        const rotationOk = typeof copy.rotation === 'number' && Number.isFinite(copy.rotation);
+        const originOk = isFiniteVec(copy.origin);
+        const targetOk = isFiniteVec(copy.target);
+        check(rotationOk, p(`imf.scene.copies[${copyIndex}].rotation 必须是有限数字（度）`));
+        check(originOk, p(`imf.scene.copies[${copyIndex}].origin 必须是三维有限向量`));
+        check(targetOk, p(`imf.scene.copies[${copyIndex}].target 必须是三维有限向量`));
+        if (!rotationOk || !originOk || !targetOk) copiesValid = false;
       });
+      const atomsValid = atoms.every((atom) => atom !== null && typeof atom === 'object' && isFiniteVec(atom.position));
+      if (!atomsValid) check(false, p('atoms 中存在无效坐标，跳过 IMF 接触几何计算'));
+      const dipole = molecule.dipole;
+      const dipoleValid =
+        dipole === undefined ||
+        (dipole !== null && typeof dipole === 'object' && isFiniteVec(dipole.from) && isFiniteVec(dipole.to));
+      if (!dipoleValid) check(false, p('dipole.from / dipole.to 必须是三维有限向量，跳过取向力几何计算'));
+      const geometrySafe = copiesValid && atomsValid && (imf.type !== 'dipole' || dipoleValid);
 
       const seenContacts = new Set();
       scene.contacts.forEach((contact, contactIndex) => {
@@ -152,6 +168,10 @@ const validateIntermolecularForce = (imf, molecule, atoms, check, p) => {
           check(false, p(`imf.scene.contacts[${contactIndex}] 引用了不存在的副本`));
           return;
         }
+        // Invalid placement vectors, atom coordinates or dipole vectors were
+        // already reported above; never feed them to scenePoint()/projection
+        // (malformed input must yield readable errors, not a TypeError).
+        if (!geometrySafe) return;
         const fromPoint = scenePoint(atoms[contact.from[1]].position, fromCopy);
         const toPoint = scenePoint(atoms[contact.to[1]].position, toCopy);
         check(Math.hypot(...sub(fromPoint, toPoint)) > 0.5, p(`imf.scene.contacts[${contactIndex}] 两端距离过近，疑似重叠`));
