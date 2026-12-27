@@ -3,6 +3,7 @@ import { ArrowDown, ArrowRight, RotateCcw, Sparkles } from 'lucide-react';
 import {
   HERO_MOLECULE_IDS,
   MOLECULE_BY_ID,
+  MOLECULES,
   type MoleculeId,
   type ViewMode,
 } from '../data/molecules';
@@ -75,7 +76,7 @@ export function Hero() {
 
           <div className="hero-stats" aria-label="内容规模">
             <div className="hero-stat">
-              <span className="hero-stat-value">10</span>
+              <span className="hero-stat-value">{MOLECULES.length}</span>
               <span className="hero-stat-label">高频分子</span>
             </div>
             <div className="hero-stat">

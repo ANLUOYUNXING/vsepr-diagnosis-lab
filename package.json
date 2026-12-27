@@ -1,11 +1,12 @@
 {
   "name": "vsepr-diagnosis-lab",
   "private": true,
-  "version": "1.0.3",
+  "version": "1.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "validate:data": "node scripts/validate-molecules.mjs",
     "typecheck": "tsc -b --pretty false",
     "preview": "vite preview"
   },

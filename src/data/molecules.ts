@@ -14,6 +14,7 @@ export type MoleculeId =
   | 'c2h4'
   | 'c2h2'
   | 'c6h6'
+  | 'ch2o'
   | 'sf6';
 
 export interface ElementInfo {
@@ -673,6 +674,51 @@ export const MOLECULES: MoleculeData[] = [
       detail: 'SF₆ 是非极性分子，分子间主要为色散力。它的分子量大、电子云范围广，所以色散力较强。',
       contactLabel: '色散力',
       sceneNote: '虚线仅示意相邻 SF₆ 分子之间的色散力，不对应真实分子间距。',
+    },
+  },
+  {
+    id: 'ch2o',
+    order: '11',
+    name: '甲醛',
+    formula: 'CH₂O',
+    category: 'organic',
+    level: '高频',
+    centerAtomIndex: 0,
+    centerLabel: 'C',
+    centerElement: 'C',
+    bondingDomains: 3,
+    lonePairCount: 0,
+    electronGeometry: '平面三角形',
+    shape: '平面三角形',
+    shapeAlias: '4 个原子共平面',
+    hybridization: 'sp²',
+    angle: '理想 120°',
+    polarity: '极性分子',
+    atoms: [
+      { element: 'C', position: [0, 0, 0] },
+      { element: 'O', position: [0, 1.205, 0] },
+      { element: 'H', position: [-0.961, -0.555, 0] },
+      { element: 'H', position: [0.961, -0.555, 0] },
+    ],
+    bonds: [
+      { a: 0, b: 1, order: 2 },
+      { a: 0, b: 2, order: 1 },
+      { a: 0, b: 3, order: 1 },
+    ],
+    lonePairs: [],
+    angles: [{ a: 2, b: 0, c: 3, value: '120°', radius: 0.63, normal: [0, 0, 1] }],
+    dipole: { from: [1.46, -0.82, 0.18], to: [1.46, 1.3, 0.18] },
+    domainNote:
+      'C 有 2 个 C—H σ 成键域 + 1 个 C=O 双键（按 1 个成键域计），共 3 个电子域，无孤对。',
+    shapeNote: '3 个电子域呈平面三角形，C、O 和 2 个 H 共平面；C=O 双键电子域较大，H—C—H 比 120° 略小。',
+    takeaway:
+      '双键只算 1 个成键域。C 周围 3 个电子域、无孤对，sp² 杂化；理想键角 120°（实测 H—C—H 约 116°08′、O—C—H 约 121°56′）。C=O 键极性强，分子整体有偶极矩。',
+    imf: {
+      type: 'dipole',
+      short: '取向力 · 色散力',
+      detail: '甲醛是极性分子，相邻分子间存在取向力（偶极—偶极作用），同时也存在色散力；没有氢键。',
+      contactLabel: '取向力',
+      sceneNote: '虚线仅示意相邻甲醛分子间的取向力，不对应真实分子间距。',
     },
   },
 ];

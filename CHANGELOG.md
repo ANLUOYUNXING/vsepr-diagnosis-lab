@@ -1,6 +1,30 @@
 # 更新日志
 
-本项目遵循语义化版本号。当前版本为 **v1.0.3**。
+本项目遵循语义化版本号。当前版本为 **v1.1.0**。
+
+## [1.1.0] - 2026-12-27
+
+### 新增：甲醛 CH₂O 模型（第 11 个分子）
+
+- 分子身份：甲醛（methanal / formaldehyde），`id: ch2o`，`order: 11`，分类「有机化学基础」，难度「高频」。
+- VSEPR：C 周围 2 个 C—H σ 成键域 + 1 个 C=O 双键（按 1 个成键域计）= **3 个电子域、0 对孤对 → AX₃**；电子对构型与分子构型均为平面三角形，sp² 杂化，**理想键角 120°**（实测 H—C—H 约 116°08′、O—C—H 约 121°56′，已在答题抓手中写明），极性分子，分子间作用力为 **取向力 · 色散力**（无典型氢键）。
+- 3D 坐标：C `[0,0,0]`、O `[0,1.205,0]`、两个 H `[±0.961,-0.555,0]`，坐标反算 H—C—H 119.99°；含 C=O 双键、120° 角度弧、偶极箭头（δ+ → δ− 指向 O 一侧）与 4 种视图。
+- 分子间场景：新增甲醛专属分支，两份分子同向头尾排列，左侧分子的 δ− O 对着右侧分子的 δ+H，两条虚线示意 O···H 接触；标签「取向力」。
+- 首屏分子数改为读取 `MOLECULES.length`（11），计算/统计不再写死。
+
+### 新增：可复用的录入 skill 与校验
+
+- 新增 **`add-vsepr-molecule` skill**（`.dsh/skills/add-vsepr-molecule/`）：资格判定、VSEPR 拆解卡、数据契约、**以水分子 H₂O 为例的完整录入过程**、自动校验、四视图 QA、文档与发版清单。
+- 新增真实样本记录：[新增分子案例-甲醛](docs/新增分子案例-甲醛.md)。
+- 新增 `scripts/validate-molecules.mjs` 与 `pnpm validate:data`：校验 11 个分子的 id/编号、键与常见价态、连通性、中心与计数、公式组成、角度与坐标（≤0.05°）、极性/dipole、viewLimits；GitHub Actions 在 typecheck/build 前运行。
+- 更新 README、构建全记录、预览图与本更新日志。
+
+### 验证与发布
+
+- `pnpm validate:data`：11 个分子全部通过；`pnpm typecheck`、`pnpm build` 通过。
+- Playwright/Edge 实测：11 个 tab；甲醛球棍、电子云、空间填充、分子间视图、偶极标签、诊断单与手机 390px 布局全部通过，无控制台错误/4xx。
+- GitHub Release：<https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/tag/v1.1.0>  
+- 线上网站：<https://anluoyunxing.github.io/vsepr-diagnosis-lab/>
 
 ## [1.0.3] - 2026-12-26
 

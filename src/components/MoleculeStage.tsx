@@ -666,6 +666,24 @@ function buildIntermolecularScene(molecule: MoleculeData): THREE.Group {
     return group;
   }
 
+  if (molecule.id === 'ch2o') {
+    // Head-to-tail copies along the C=O direction: the δ− O of the left molecule
+    // faces the δ+ C—H end of the right molecule, so the labelled contacts are attractive.
+    const rotation = -Math.PI / 2;
+    const bounds = boundsForRotatedAtoms(molecule, rotation);
+    const gap = 0.36;
+    const centerY = -(bounds.minY + bounds.maxY) / 2;
+    const targetA = new THREE.Vector3(-gap / 2 - bounds.maxX, centerY, 0);
+    const targetB = new THREE.Vector3(gap / 2 - bounds.minX, centerY, 0);
+    const origin = new THREE.Vector3(0, 0, 0);
+    const copyA = addRotatedCopy(group, molecule, origin, rotation, targetA);
+    const copyB = addRotatedCopy(group, molecule, origin, rotation, targetB);
+    const oxygen = atomWorldPosition(copyA, molecule, 1);
+    addDashedInteraction(group, oxygen, atomWorldPosition(copyB, molecule, 2), molecule.imf.contactLabel);
+    addDashedInteraction(group, oxygen, atomWorldPosition(copyB, molecule, 3), '');
+    return group;
+  }
+
   const rotationA = 0;
   const rotationB = Math.PI;
   const boundsA = boundsForRotatedAtoms(molecule, rotationA);

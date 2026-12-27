@@ -2,7 +2,9 @@
 
 面向高中化学「有机化学基础」与「物质结构与性质」的交互式 3D 学习网页。首版为纯前端、无需登录的单页站点，重点解决“空间结构抽象、只能死记构型”的学习痛点。
 
-**当前版本：v1.0.3（NH₃ 观察视角修正）** · [GitHub Release](https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/tag/v1.0.3) · [更新日志](CHANGELOG.md)
+**当前版本：v1.1.0（新增甲醛 CH₂O 模型）** · [GitHub Release](https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/tag/v1.1.0) · [更新日志](CHANGELOG.md)
+
+> v1.1.0 新增模型库第 11 个分子 **甲醛 CH₂O**：AX₃、平面三角形、sp²、理想 120°（实测 H—C—H 约 116°08′、O—C—H 约 121°56′）、极性分子、取向力·色散力。配套新增零基础可复用的 **`add-vsepr-molecule` skill**、甲醛录入案例、`pnpm validate:data` 分子数据校验（已接入 CI）与甲醛的取向力示意图。
 
 > v1.0.3 保持 NH₃ 的真实三角锥坐标与 107°18′ 键角不变；针对“旋转到分子上方时后方 H 投影到 N 上方”的误读，把 NH₃ 的俯仰视角限制在标准观察区内，同时保留水平 360° 旋转、缩放、复位，并增加“俯仰视角已锁定”的提示。
 
@@ -41,7 +43,7 @@
 
 ## 首版内容
 
-- **10 个精选分子**：CH₄、C₂H₄、C₂H₂、C₆H₆、H₂O、NH₃、CO₂、SO₂、BF₃、SF₆。
+- **11 个精选分子**：CH₄、C₂H₄、C₂H₂、C₆H₆、H₂O、NH₃、CO₂、SO₂、BF₃、SF₆、**甲醛 CH₂O**。
 - **4 种可视化模型**：
   - 球棍模型：球体、化学键、键角、孤对电子、偶极矩。
   - 空间填充模型：按范德华半径近似呈现。
@@ -72,17 +74,18 @@ pnpm dev
 生产构建与预览：
 
 ```bash
+pnpm validate:data
 pnpm build
 pnpm preview
 ```
 
-预览地址默认为 `http://127.0.0.1:4173/`。也可以使用 `npm install`、`npm run dev` 和 `npm run build`。
+`pnpm validate:data` 会检查 11 个分子的坐标与角度、电子域/孤对计数、价态、极性与偶极等是否一致。预览地址默认为 `http://127.0.0.1:4173/`。也可以使用 `npm install`、`npm run dev` 和 `npm run build`。
 
 ## 部署、长期使用与更新
 
 - **正式站点**：GitHub Pages，地址 <https://anluoyunxing.github.io/vsepr-diagnosis-lab/>；仓库 <https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab>。
-- **当前版本**：`v1.0.3`。Git 标签、Release、网站页脚与 `package.json` 版本号保持一致；查看 [Release v1.0.3](https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/tag/v1.0.3) 和 [CHANGELOG.md](CHANGELOG.md)。
-- **自动部署工作流**：`.github/workflows/deploy.yml`。每次 push 到 `main` 或手动触发 `workflow_dispatch` 时，GitHub Actions 会依次执行 `pnpm install --frozen-lockfile`、`pnpm typecheck`、`pnpm build`，然后上传 Pages 构建产物并部署。
+- **当前版本**：`v1.1.0`。Git 标签、Release、网站页脚与 `package.json` 版本号保持一致；查看 [Release v1.1.0](https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/tag/v1.1.0) 和 [CHANGELOG.md](CHANGELOG.md)。
+- **自动部署工作流**：`.github/workflows/deploy.yml`。每次 push 到 `main` 或手动触发 `workflow_dispatch` 时，GitHub Actions 会依次执行 `pnpm install --frozen-lockfile`、`pnpm validate:data`、`pnpm typecheck`、`pnpm build`，然后上传 Pages 构建产物并部署。
 - **日常更新**：
 
   最省事的方式是双击项目根目录的 `一键保存并发布.cmd`（见 [Git 使用指南](docs/Git使用指南.md)）。等价的命令是：
@@ -119,15 +122,18 @@ pnpm preview
 │  │  ├─ MoleculeStage.tsx      # Three.js 分子渲染与交互
 │  │  └─ ui.tsx                 # 模式切换、VSEPR 记号、图例等
 │  ├─ data/
-│  │  ├─ molecules.ts           # 10 个分子的坐标、键、构型与诊断文案
+│  │  ├─ molecules.ts           # 11 个分子的坐标、键、构型与诊断文案
 │  │  └─ quiz.ts                # 5 道诊断题
 │  ├─ App.tsx
 │  ├─ main.tsx
 │  └─ styles.css
 ├─ docs/                        # 预览图、公网二维码、构建全记录与链接
-│  └─ Git使用指南.md             # Git 零基础说明与保存流程
+│  ├─ Git使用指南.md             # Git 零基础说明与保存流程
+│  └─ 新增分子案例-甲醛.md        # 首份完整录入案例（CH₂O）
+├─ .dsh/skills/add-vsepr-molecule/  # “把简单有机化合物录入模型库”的可复用 skill
 ├─ scripts/
-│  └─ git-publish.ps1           # 一键保存工具的 PowerShell 实现
+│  ├─ git-publish.ps1           # 一键保存工具的 PowerShell 实现
+│  └─ validate-molecules.mjs    # 分子数据校验（pnpm validate:data）
 ├─ 一键保存并发布.cmd             # 改完后双击：add → commit → push
 ├─ .deploy/                     # 本机部署凭据与管理链接（已忽略，勿公开）
 ├─ index.html
@@ -142,6 +148,19 @@ pnpm preview
 - 调整题库：编辑 `src/data/quiz.ts` 的 `QUIZ_QUESTIONS`。
 - 调整视觉样式：主要变量在 `src/styles.css` 顶部的 `:root` 中。
 - 调整 3D 表现：渲染逻辑在 `src/components/MoleculeStage.tsx` 中，围绕 `buildContent`、`buildCloudBody`、`buildIntermolecularScene` 等函数组织。
+
+### 录入一个新分子的完整流程（Skill）
+
+本仓库新增了可在 DSH 中自动发现的 **[`add-vsepr-molecule` skill](.dsh/skills/add-vsepr-molecule/SKILL.md)**，把“一个符合规定的简单有机化合物 → 平台模型”的全过程写成可复用步骤：
+
+1. 资格判定与 VSEPR 拆解卡（`references/criteria.md`）；
+2. 数据契约（`references/data-contract.md`）；
+3. **以水分子 H₂O 为例的完整录入推导**（`references/worked-example-water.md`）；
+4. 自动校验、四视图 QA、版本发布与上线（`references/qa-release.md`）。
+
+本次实际执行样本是 **甲醛 CH₂O**，完整记录：**[新增分子案例-甲醛](docs/新增分子案例-甲醛.md)**。以后对 Agent 说“用 `add-vsepr-molecule` skill 把某化合物录入模型库”即可复用。数据校验命令 `pnpm validate:data` 已加入开发脚本和 GitHub Actions。
+
+![新增甲醛 CH₂O 模型与诊断单](docs/preview-formaldehyde.png)
 
 ## 内容口径与边界
 
@@ -169,10 +188,11 @@ pnpm preview
 ## 已做的验证
 
 - `pnpm typecheck` 通过。
+- `pnpm validate:data` 通过：11 个分子的 id/顺序、键与常见价态、连通性、成键域/孤对计数、公式组成、角度标注与坐标（≤0.05°）、极性与 dipole、viewLimits 均一致；已接入 GitHub Actions。
 - `pnpm build` 通过。
 - 使用本机 Edge 与 Playwright 做了端到端检查：
   - 首屏分子切换、四种模型切换、全屏与复位；
-  - 10 个分子的球棍模型、关键视图（空间填充 / 电子云 / 分子间）；
+  - 11 个分子的球棍模型、关键视图（空间填充 / 电子云 / 分子间）；
   - 图层开关、诊断单同步；
   - 鼠标拖动、滚轮缩放、键盘旋转与复位；
   - 5 道题作答、解析、跳转 3D 验证、结果页、错题回看和重练；
@@ -183,6 +203,7 @@ pnpm preview
 - v1.0.1 水分子几何校验：H—O—H = 104.5°，孤对—孤对约 114.0°，孤对—O—H 约 109.5°；两对孤对均位于 H—O—H 平面之外（`z = ±0.8388`）。球棍、电子云与分子间视图均已重新截图检查，两个孤对标注正常显示，关闭孤对图层后失效状态正确。
 - v1.0.2 键角校验：10 个分子的 3D 标签、诊断单特征键角、首屏角度趋势条、三步诊断法和题库选项均已逐项核对；CH₄ 109°28′、H₂O 104°30′、NH₃ 107°18′、SO₂ 119°30′ 正常显示。NH₃ 与 H₂O 的坐标已按新角度重新计算；几何核算得 H—N—H = 107.30°、H—O—H = 104.50°。
 - v1.0.3 NH₃ 视角校验：默认视角及俯仰上下限处，3 个 H 均位于 N 下方；水平旋转 360°、缩放、复位、键盘旋转与图层开关正常。NH₃ 的 H—N—H = 107.30°，3 个 N—H 键长均为 1.012 Å，孤对方向沿 C₃ 轴指向三个 H 所在平面的反侧；坐标未改变，只收紧了俯仰观察范围。
+- v1.1.0 甲醛 CH₂O 校验：`pnpm validate:data` 11 个分子通过（H—C—H 坐标 119.99°，理想 120°，容差内）；球棍、电子云、空间填充、分子间（专属取向力示意：Oδ−···Hδ+ 两端）均逐一截图检查；诊断单特征键角、sp²、AX₃、偶极标签与手机 390px 布局正常，无控制台错误/4xx。新增 skill 与案例见 [新增分子案例-甲醛](docs/新增分子案例-甲醛.md)。
 
 ![手机端模型](docs/preview-mobile.png)
 
