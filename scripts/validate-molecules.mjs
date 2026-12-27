@@ -64,7 +64,10 @@ const allowedValences = {
 const getAromaticAtomIndices = (rings) => {
   const indices = new Set();
   for (const ring of rings ?? []) {
-    for (const atomIndex of ring?.atomIndices ?? []) indices.add(atomIndex);
+    if (!ring || typeof ring !== 'object' || !Array.isArray(ring.atomIndices)) continue;
+    for (const atomIndex of ring.atomIndices) {
+      if (Number.isInteger(atomIndex)) indices.add(atomIndex);
+    }
   }
   return indices;
 };
@@ -77,6 +80,8 @@ const checkAromaticRings = (rings, atoms, check, p) => {
   }
   rings.forEach((ring, ringIndex) => {
     const prefix = `aromaticRings[${ringIndex}]`;
+    check(ring !== null && typeof ring === 'object' && !Array.isArray(ring), p(`${prefix} 必须是对象`));
+    if (ring === null || typeof ring !== 'object' || Array.isArray(ring)) return;
     const validAtoms =
       Array.isArray(ring.atomIndices) &&
       ring.atomIndices.length >= 5 &&
@@ -90,6 +95,94 @@ const checkAromaticRings = (rings, atoms, check, p) => {
     );
     check(typeof ring.radius === 'number' && Number.isFinite(ring.radius) && ring.radius > 0, p(`${prefix}.radius 必须是正数`));
   });
+};
+
+/** Shared IMF scene checks used by legacy VSEPR molecules and new organic species. */
+const validateIntermolecularForce = (imf, molecule, atoms, check, p) => {
+  check(imf !== null && typeof imf === 'object', p('imf 必须是对象'));
+  if (imf === null || typeof imf !== 'object') return;
+    check(['hydrogen', 'dipole', 'dispersion'].includes(imf.type), p('imf.type 不合法'));
+    check(typeof imf.short === 'string' && imf.short.length > 0, p('imf.short 不能为空'));
+    if (imf.type === 'hydrogen' && typeof molecule.polarity === 'string') {
+      check(molecule.polarity === '极性分子', p('只有极性分子才应使用氢键类型 imf'));
+    }
+    check(typeof imf.contactLabel === 'string' && imf.contactLabel.length > 0, p('imf.contactLabel 不能为空'));
+
+    // Intermolecular scenes are fully declarative: two placed copies plus the
+    // atom pairs that carry dashed contacts. No renderer-side molecule-id branches.
+    const scene = imf.scene;
+    check(Array.isArray(scene?.copies) && scene.copies.length === 2, p('imf.scene 必须声明两个副本'));
+    check(Array.isArray(scene?.contacts) && scene.contacts.length > 0, p('imf.scene 至少声明一个接触点'));
+    // Only check contact geometry after the two-copy precondition passed.
+    // Otherwise an invalid short `copies` array would leave an undefined copy
+    // and crash scenePoint() instead of reporting readable validation errors.
+    if (scene && Array.isArray(scene.copies) && scene.copies.length === 2 && Array.isArray(scene.contacts)) {
+      scene.copies.forEach((copy, copyIndex) => {
+        check(copy !== null && typeof copy === 'object' && !Array.isArray(copy), p(`imf.scene.copies[${copyIndex}] 必须是对象`));
+        if (copy === null || typeof copy !== 'object' || Array.isArray(copy)) return;
+        check(typeof copy.rotation === 'number' && Number.isFinite(copy.rotation), p(`imf.scene.copies[${copyIndex}].rotation 必须是有限数字（度）`));
+        check(isFiniteVec(copy.origin), p(`imf.scene.copies[${copyIndex}].origin 必须是三维有限向量`));
+        check(isFiniteVec(copy.target), p(`imf.scene.copies[${copyIndex}].target 必须是三维有限向量`));
+      });
+
+      const seenContacts = new Set();
+      scene.contacts.forEach((contact, contactIndex) => {
+        check(contact !== null && typeof contact === 'object' && !Array.isArray(contact), p(`imf.scene.contacts[${contactIndex}] 必须是对象`));
+        if (contact === null || typeof contact !== 'object' || Array.isArray(contact)) return;
+        const ends = [contact.from, contact.to];
+        const validCopy = (value) => value === 0 || value === 1;
+        const endsValid = ends.every(
+          (end) =>
+            Array.isArray(end) &&
+            end.length === 2 &&
+            validCopy(end[0]) &&
+            Number.isInteger(end[1]) &&
+            atoms[end[1]] !== undefined,
+        );
+        check(endsValid, p(`imf.scene.contacts[${contactIndex}] 必须是 [副本 0|1, 原子索引] 且索引有效`));
+        if (!endsValid) return;
+        check(contact.from[0] !== contact.to[0], p(`imf.scene.contacts[${contactIndex}] 应连接两个不同副本`));
+        const key = `${contact.from[0]}:${contact.from[1]}>${contact.to[0]}:${contact.to[1]}`;
+        check(!seenContacts.has(key), p(`imf.scene.contacts[${contactIndex}] 重复（${key}）`));
+        seenContacts.add(key);
+
+        const fromCopy = scene.copies[contact.from[0]];
+        const toCopy = scene.copies[contact.to[0]];
+        if (!fromCopy || !toCopy) {
+          check(false, p(`imf.scene.contacts[${contactIndex}] 引用了不存在的副本`));
+          return;
+        }
+        const fromPoint = scenePoint(atoms[contact.from[1]].position, fromCopy);
+        const toPoint = scenePoint(atoms[contact.to[1]].position, toCopy);
+        check(Math.hypot(...sub(fromPoint, toPoint)) > 0.5, p(`imf.scene.contacts[${contactIndex}] 两端距离过近，疑似重叠`));
+
+        if (imf.type === 'hydrogen') {
+          const elements = [atoms[contact.from[1]].element, atoms[contact.to[1]].element];
+          const pairsHydrogenWithAcceptor =
+            (elements[0] === 'H' && ['N', 'O', 'F'].includes(elements[1])) ||
+            (elements[1] === 'H' && ['N', 'O', 'F'].includes(elements[0]));
+          check(pairsHydrogenWithAcceptor, p(`imf.scene.contacts[${contactIndex}] 的氢键应连接 H 与 N/O/F`));
+        }
+
+        if (imf.type === 'dipole' && molecule.dipole) {
+          // The two dashed ends of an orientation-force contact must sit on opposite
+          // sides (δ+ / δ−) of the dipole arrow after each copy is placed.
+          const dipoleMid = molecule.dipole.from.map((value, axis) => (value + molecule.dipole.to[axis]) / 2);
+          const dipoleDir = sub(molecule.dipole.to, molecule.dipole.from);
+          const projection = (copy, point) => {
+            const mid = scenePoint(dipoleMid, copy);
+            const dir = rotateZDeg(dipoleDir, copy.rotation);
+            return dot(sub(point, mid), dir);
+          };
+          const fromProjection = projection(fromCopy, fromPoint);
+          const toProjection = projection(toCopy, toPoint);
+          check(
+            fromProjection * toProjection < 0,
+            p(`imf.scene.contacts[${contactIndex}] 的取向力应连接偶极两端（δ+ 与 δ−），不能是同号端`),
+          );
+        }
+      });
+    }
 };
 
 const seenIds = new Set();
@@ -232,82 +325,7 @@ for (const [index, molecule] of MOLECULES.entries()) {
     check(length(sub(molecule.dipole.to, molecule.dipole.from)) > 0.1, p('dipole 箭头长度太短'));
   }
 
-  check(['hydrogen', 'dipole', 'dispersion'].includes(molecule.imf?.type), p('imf.type 不合法'));
-  check(typeof molecule.imf?.short === 'string' && molecule.imf.short.length > 0, p('imf.short 不能为空'));
-  if (molecule.imf?.type === 'hydrogen') check(isPolar, p('只有极性分子才应使用氢键类型 imf'));
-  check(typeof molecule.imf?.contactLabel === 'string' && molecule.imf.contactLabel.length > 0, p('imf.contactLabel 不能为空'));
-
-  // Intermolecular scenes are fully declarative: two placed copies plus the
-  // atom pairs that carry dashed contacts. No renderer-side molecule-id branches.
-  const scene = molecule.imf?.scene;
-  check(Array.isArray(scene?.copies) && scene.copies.length === 2, p('imf.scene 必须声明两个副本'));
-  check(Array.isArray(scene?.contacts) && scene.contacts.length > 0, p('imf.scene 至少声明一个接触点'));
-  // Only check contact geometry after the two-copy precondition passed.
-  // Otherwise an invalid short `copies` array would leave an undefined copy
-  // and crash scenePoint() instead of reporting readable validation errors.
-  if (scene && Array.isArray(scene.copies) && scene.copies.length === 2 && Array.isArray(scene.contacts)) {
-    scene.copies.forEach((copy, copyIndex) => {
-      check(typeof copy.rotation === 'number' && Number.isFinite(copy.rotation), p(`imf.scene.copies[${copyIndex}].rotation 必须是有限数字（度）`));
-      check(isFiniteVec(copy.origin), p(`imf.scene.copies[${copyIndex}].origin 必须是三维有限向量`));
-      check(isFiniteVec(copy.target), p(`imf.scene.copies[${copyIndex}].target 必须是三维有限向量`));
-    });
-
-    const seenContacts = new Set();
-    scene.contacts.forEach((contact, contactIndex) => {
-      const ends = [contact.from, contact.to];
-      const validCopy = (value) => value === 0 || value === 1;
-      const endsValid = ends.every(
-        (end) =>
-          Array.isArray(end) &&
-          end.length === 2 &&
-          validCopy(end[0]) &&
-          Number.isInteger(end[1]) &&
-          atoms[end[1]] !== undefined,
-      );
-      check(endsValid, p(`imf.scene.contacts[${contactIndex}] 必须是 [副本 0|1, 原子索引] 且索引有效`));
-      if (!endsValid) return;
-      check(contact.from[0] !== contact.to[0], p(`imf.scene.contacts[${contactIndex}] 应连接两个不同副本`));
-      const key = `${contact.from[0]}:${contact.from[1]}>${contact.to[0]}:${contact.to[1]}`;
-      check(!seenContacts.has(key), p(`imf.scene.contacts[${contactIndex}] 重复（${key}）`));
-      seenContacts.add(key);
-
-      const fromCopy = scene.copies[contact.from[0]];
-      const toCopy = scene.copies[contact.to[0]];
-      if (!fromCopy || !toCopy) {
-        check(false, p(`imf.scene.contacts[${contactIndex}] 引用了不存在的副本`));
-        return;
-      }
-      const fromPoint = scenePoint(atoms[contact.from[1]].position, fromCopy);
-      const toPoint = scenePoint(atoms[contact.to[1]].position, toCopy);
-      check(Math.hypot(...sub(fromPoint, toPoint)) > 0.5, p(`imf.scene.contacts[${contactIndex}] 两端距离过近，疑似重叠`));
-
-      if (molecule.imf.type === 'hydrogen') {
-        const elements = [atoms[contact.from[1]].element, atoms[contact.to[1]].element];
-        const pairsHydrogenWithAcceptor =
-          (elements[0] === 'H' && ['N', 'O', 'F'].includes(elements[1])) ||
-          (elements[1] === 'H' && ['N', 'O', 'F'].includes(elements[0]));
-        check(pairsHydrogenWithAcceptor, p(`imf.scene.contacts[${contactIndex}] 的氢键应连接 H 与 N/O/F`));
-      }
-
-      if (molecule.imf.type === 'dipole' && molecule.dipole) {
-        // The two dashed ends of an orientation-force contact must sit on opposite
-        // sides (δ+ / δ−) of the dipole arrow after each copy is placed.
-        const dipoleMid = molecule.dipole.from.map((value, axis) => (value + molecule.dipole.to[axis]) / 2);
-        const dipoleDir = sub(molecule.dipole.to, molecule.dipole.from);
-        const projection = (copy, point) => {
-          const mid = scenePoint(dipoleMid, copy);
-          const dir = rotateZDeg(dipoleDir, copy.rotation);
-          return dot(sub(point, mid), dir);
-        };
-        const fromProjection = projection(fromCopy, fromPoint);
-        const toProjection = projection(toCopy, toPoint);
-        check(
-          fromProjection * toProjection < 0,
-          p(`imf.scene.contacts[${contactIndex}] 的取向力应连接偶极两端（δ+ 与 δ−），不能是同号端`),
-        );
-      }
-    });
-  }
+  validateIntermolecularForce(molecule.imf, molecule, atoms, check, p);
 
   if (molecule.cameraDirection !== undefined) check(isFiniteVec(molecule.cameraDirection) && length(molecule.cameraDirection) > 0, p('cameraDirection 必须是非零三维向量'));
   if (molecule.viewLimits !== undefined) {
@@ -325,6 +343,10 @@ for (const [index, molecule] of MOLECULES.entries()) {
 // ---------------------------------------------------------------------------
 
 for (const [index, species] of ORGANIC_SPECIES.entries()) {
+  if (species === null || typeof species !== 'object' || Array.isArray(species)) {
+    check(false, `ORGANIC_SPECIES[${index}] 必须是对象`);
+    continue;
+  }
   const p = (message) => `${species.id ?? '(missing id)'} ${species.formula ?? ''}: ${message}`;
   const kind = species.kind;
 
@@ -500,10 +522,7 @@ for (const [index, species] of ORGANIC_SPECIES.entries()) {
   }
 
   if (species.imf !== undefined) {
-    check(['hydrogen', 'dipole', 'dispersion'].includes(species.imf.type), p('imf.type 不合法'));
-    check(typeof species.imf.short === 'string' && species.imf.short.length > 0, p('imf.short 不能为空'));
-    check(Array.isArray(species.imf.scene?.copies) && species.imf.scene.copies.length === 2, p('imf.scene 必须声明两个副本'));
-    check(Array.isArray(species.imf.scene?.contacts) && species.imf.scene.contacts.length > 0, p('imf.scene 至少声明一个接触点'));
+    validateIntermolecularForce(species.imf, species, atoms, check, p);
   }
 
   if (species.cameraDirection !== undefined) check(isFiniteVec(species.cameraDirection) && length(species.cameraDirection) > 0, p('cameraDirection 必须是非零三维向量'));
