@@ -32,13 +32,17 @@ export function LogoMark({ className = '' }: { className?: string }) {
 export function ModeSwitch({
   value,
   onChange,
+  hasIntermolecular = true,
 }: {
   value: ViewMode;
   onChange: (mode: ViewMode) => void;
+  /** Hide the intermolecular view when a species has no reviewed IMF scene. */
+  hasIntermolecular?: boolean;
 }) {
+  const modes = hasIntermolecular ? VIEW_MODES : VIEW_MODES.filter((mode) => mode !== 'intermolecular');
   return (
     <div className="mode-switch" role="group" aria-label="模型视图">
-      {VIEW_MODES.map((mode) => (
+      {modes.map((mode) => (
         <button
           key={mode}
           type="button"
@@ -135,7 +139,7 @@ export function ViewerCaption({
   } else if (viewMode === 'cloud') {
     note = '电子云与孤对电子为教学示意，并非量化计算结果';
   } else if (viewMode === 'intermolecular') {
-    note = molecule.imf.sceneNote;
+    note = molecule.imf?.sceneNote ?? '分子间作用力示意';
   } else if (showDipole && molecule.dipole) {
     note = '橙色箭头表示偶极矩方向：δ+ → δ−';
   } else if (molecule.id === 'h2o' && showLonePairs) {

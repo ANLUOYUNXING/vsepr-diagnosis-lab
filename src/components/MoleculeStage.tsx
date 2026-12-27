@@ -9,13 +9,13 @@ import {
   type Dipole,
   type ElementSymbol,
   type LonePair,
-  type MoleculeData,
+  type StructureViewData,
   type Vec3,
   type ViewMode,
 } from '../data/molecules';
 
 export interface MoleculeStageProps {
-  molecule: MoleculeData;
+  molecule: StructureViewData;
   viewMode: ViewMode;
   showAngles?: boolean;
   showLonePairs?: boolean;
@@ -52,7 +52,7 @@ interface StageRuntime {
   content: THREE.Group | null;
   handles: LayerHandles;
   fit: FitInfo | null;
-  currentMolecule: MoleculeData | null;
+  currentMolecule: StructureViewData | null;
   mode: ViewMode;
   sceneKey: string;
   viewportWidth: number;
@@ -293,7 +293,7 @@ function transformPoint(local: THREE.Vector3, origin: THREE.Vector3, rotationZ: 
     .add(target);
 }
 
-function addBallStickBody(root: THREE.Group, molecule: MoleculeData, includeAromaticRing: boolean) {
+function addBallStickBody(root: THREE.Group, molecule: StructureViewData, includeAromaticRing: boolean) {
   const positions = molecule.atoms.map((atom) => toVector(atom.position));
 
   molecule.atoms.forEach((atom, index) => {
@@ -312,21 +312,27 @@ function addBallStickBody(root: THREE.Group, molecule: MoleculeData, includeArom
     );
   });
 
-  if (molecule.isAromatic && includeAromaticRing) {
-    const ring = new THREE.Mesh(
-      new THREE.TorusGeometry(1.035, 0.026, 12, 112),
-      new THREE.MeshBasicMaterial({ color: PI_RING, toneMapped: false }),
-    );
-    ring.renderOrder = 2;
-    root.add(ring);
+  if (includeAromaticRing) {
+    for (const aromaticRing of molecule.aromaticRings ?? []) {
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(aromaticRing.radius, 0.026, 12, 112),
+        new THREE.MeshBasicMaterial({ color: PI_RING, toneMapped: false }),
+      );
+      ring.position.copy(toVector(aromaticRing.center));
+      if (aromaticRing.normal) {
+        ring.quaternion.setFromUnitVectors(Z_AXIS, toVector(aromaticRing.normal).normalize());
+      }
+      ring.renderOrder = 2;
+      root.add(ring);
+    }
   }
 }
 
-function buildAngleLayer(molecule: MoleculeData): THREE.Group {
+function buildAngleLayer(molecule: StructureViewData): THREE.Group {
   const group = new THREE.Group();
   const positions = molecule.atoms.map((atom) => toVector(atom.position));
 
-  molecule.angles.forEach((mark: AngleMark) => {
+  (molecule.angles ?? []).forEach((mark: AngleMark) => {
     const center = positions[mark.b];
     const u = positions[mark.a].clone().sub(center).normalize();
     const v = positions[mark.c].clone().sub(center).normalize();
@@ -386,12 +392,12 @@ function buildAngleLayer(molecule: MoleculeData): THREE.Group {
 }
 
 function buildLonePairLayer(
-  molecule: MoleculeData,
+  molecule: StructureViewData,
   style: 'ball-stick' | 'cloud',
 ): THREE.Group | null {
-  if (molecule.lonePairs.length === 0) return null;
+  const lonePairs = molecule.lonePairs ?? [];
+  if (lonePairs.length === 0) return null;
   const group = new THREE.Group();
-  const origin = toVector(molecule.atoms[molecule.centerAtomIndex].position);
   const cloud = style === 'cloud';
   const offset = cloud ? 0.61 : 0.56;
   const length = cloud ? 0.58 : 0.44;
@@ -399,7 +405,10 @@ function buildLonePairLayer(
   const beadMaterial = new THREE.MeshBasicMaterial({ color: '#F3FFC4', toneMapped: false });
   const shellMaterial = createCloudMaterial('#E5FF78', cloud ? 0.97 : 0.88);
 
-  molecule.lonePairs.forEach((pair: LonePair, index: number) => {
+  lonePairs.forEach((pair: LonePair, index: number) => {
+    const centerIndex = pair.centerAtomIndex ?? molecule.centerAtomIndex;
+    if (centerIndex === undefined || molecule.atoms[centerIndex] === undefined) return;
+    const origin = toVector(molecule.atoms[centerIndex].position);
     const direction = toVector(pair.direction).normalize();
     const shell = new THREE.Mesh(new THREE.SphereGeometry(1, 36, 24), shellMaterial);
     shell.scale.set(width, length, width);
@@ -418,7 +427,7 @@ function buildLonePairLayer(
     const labelPosition = origin
       .clone()
       .addScaledVector(direction, offset + length + (cloud ? 0.08 : 0.16));
-    const labelText = molecule.lonePairs.length > 1 ? `孤对电子 ${index + 1}` : '孤对电子';
+    const labelText = lonePairs.length > 1 ? `孤对电子 ${index + 1}` : '孤对电子';
     group.add(createViewerLabel(labelText, labelPosition, 'lp-label'));
   });
 
@@ -461,7 +470,7 @@ function buildDipoleLayer(dipole: Dipole | undefined): THREE.Group | null {
   return group;
 }
 
-function buildCloudBody(group: THREE.Group, molecule: MoleculeData) {
+function buildCloudBody(group: THREE.Group, molecule: StructureViewData) {
   const random = seededRandom(seedFromString(molecule.id));
   const glowTexture = createGlowTexture();
   const positions = molecule.atoms.map((atom) => toVector(atom.position));
@@ -522,9 +531,9 @@ function buildCloudBody(group: THREE.Group, molecule: MoleculeData) {
     );
   });
 
-  if (molecule.isAromatic) {
+  for (const aromaticRing of molecule.aromaticRings ?? []) {
     const ring = new THREE.Mesh(
-      new THREE.TorusGeometry(1.035, 0.022, 10, 104),
+      new THREE.TorusGeometry(aromaticRing.radius, 0.022, 10, 104),
       new THREE.MeshBasicMaterial({
         color: PI_RING,
         transparent: true,
@@ -532,6 +541,10 @@ function buildCloudBody(group: THREE.Group, molecule: MoleculeData) {
         toneMapped: false,
       }),
     );
+    ring.position.copy(toVector(aromaticRing.center));
+    if (aromaticRing.normal) {
+      ring.quaternion.setFromUnitVectors(Z_AXIS, toVector(aromaticRing.normal).normalize());
+    }
     ring.renderOrder = 3;
     group.add(ring);
   }
@@ -598,7 +611,7 @@ interface RotatedCopy {
 
 function addRotatedCopy(
   root: THREE.Group,
-  molecule: MoleculeData,
+  molecule: StructureViewData,
   origin: THREE.Vector3,
   rotationZ: number,
   target: THREE.Vector3,
@@ -614,14 +627,16 @@ function addRotatedCopy(
   return { pivot, rotationZ, target, origin };
 }
 
-function atomWorldPosition(copy: RotatedCopy, molecule: MoleculeData, atomIndex: number): THREE.Vector3 {
+function atomWorldPosition(copy: RotatedCopy, molecule: StructureViewData, atomIndex: number): THREE.Vector3 {
   const local = toVector(molecule.atoms[atomIndex].position);
   return transformPoint(local, copy.origin, copy.rotationZ, copy.target);
 }
 
-function buildIntermolecularScene(molecule: MoleculeData): THREE.Group {
+function buildIntermolecularScene(molecule: StructureViewData): THREE.Group {
   const group = new THREE.Group();
-  const { copies, contacts } = molecule.imf.scene;
+  const scene = molecule.imf?.scene;
+  if (!scene) return group;
+  const { copies, contacts } = scene;
 
   const placedCopies = copies.map((copy) =>
     addRotatedCopy(
@@ -640,13 +655,13 @@ function buildIntermolecularScene(molecule: MoleculeData): THREE.Group {
       group,
       atomWorldPosition(placedCopies[fromCopy], molecule, fromAtom),
       atomWorldPosition(placedCopies[toCopy], molecule, toAtom),
-      index === 0 ? molecule.imf.contactLabel : '',
+      index === 0 ? molecule.imf?.contactLabel ?? '' : '',
     );
   });
 
   return group;
 }
-function buildContent(molecule: MoleculeData, mode: ViewMode): { content: THREE.Group; handles: LayerHandles } {
+function buildContent(molecule: StructureViewData, mode: ViewMode): { content: THREE.Group; handles: LayerHandles } {
   const handles: LayerHandles = { angles: null, lonePairs: null, dipole: null };
   const content = new THREE.Group();
 
@@ -714,7 +729,7 @@ function updateLayerVisibility(runtime: StageRuntime, layers: LayerState) {
   }
 }
 
-function cameraDirectionFor(molecule: MoleculeData, mode: ViewMode): THREE.Vector3 {
+function cameraDirectionFor(molecule: StructureViewData, mode: ViewMode): THREE.Vector3 {
   if (mode === 'intermolecular') {
     return new THREE.Vector3(0.03, 0.1, 1).normalize();
   }
@@ -765,7 +780,7 @@ function resizeStage(runtime: StageRuntime, refit: boolean) {
   if (refit && runtime.fit) frameContent(runtime);
 }
 
-function rebuildScene(runtime: StageRuntime, molecule: MoleculeData, mode: ViewMode, layers: LayerState) {
+function rebuildScene(runtime: StageRuntime, molecule: StructureViewData, mode: ViewMode, layers: LayerState) {
   const key = `${molecule.id}:${mode}`;
   if (runtime.sceneKey === key) {
     updateLayerVisibility(runtime, layers);

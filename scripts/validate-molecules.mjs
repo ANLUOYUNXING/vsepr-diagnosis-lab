@@ -2,6 +2,7 @@
 // Run with: pnpm validate:data  (or: node scripts/validate-molecules.mjs)
 // Node 24 can import the TypeScript data module directly (types are stripped).
 import { ELEMENTS, MOLECULES } from '../src/data/molecules.ts';
+import { ORGANIC_SPECIES } from '../src/data/organicSpecies.ts';
 
 const failures = [];
 const check = (condition, message) => {
@@ -53,6 +54,42 @@ const allowedValences = {
   F: [1],
   B: [3],
   S: [2, 4, 6],
+  Cl: [1],
+  Br: [1],
+  I: [1],
+  P: [3, 5],
+};
+
+/** Shared aromatic-ring checks for both legacy VSEPR molecules and new organic species. */
+const getAromaticAtomIndices = (rings) => {
+  const indices = new Set();
+  for (const ring of rings ?? []) {
+    for (const atomIndex of ring?.atomIndices ?? []) indices.add(atomIndex);
+  }
+  return indices;
+};
+
+const checkAromaticRings = (rings, atoms, check, p) => {
+  if (rings === undefined) return;
+  if (!Array.isArray(rings)) {
+    check(false, p('aromaticRings 必须是数组'));
+    return;
+  }
+  rings.forEach((ring, ringIndex) => {
+    const prefix = `aromaticRings[${ringIndex}]`;
+    const validAtoms =
+      Array.isArray(ring.atomIndices) &&
+      ring.atomIndices.length >= 5 &&
+      new Set(ring.atomIndices).size === ring.atomIndices.length &&
+      ring.atomIndices.every((atomIndex) => Number.isInteger(atomIndex) && atoms[atomIndex] !== undefined);
+    check(validAtoms, p(`${prefix}.atomIndices 必须是至少 5 个互不重复的有效原子索引`));
+    check(isFiniteVec(ring.center), p(`${prefix}.center 必须是三维有限向量`));
+    check(
+      ring.normal === undefined || (isFiniteVec(ring.normal) && length(ring.normal) > 1e-6),
+      p(`${prefix}.normal 必须是非零三维有限向量或不写`),
+    );
+    check(typeof ring.radius === 'number' && Number.isFinite(ring.radius) && ring.radius > 0, p(`${prefix}.radius 必须是正数`));
+  });
 };
 
 const seenIds = new Set();
@@ -116,13 +153,17 @@ for (const [index, molecule] of MOLECULES.entries()) {
     check(visited.size === atoms.length, p(`原子图应连通，但有 ${atoms.length - visited.size} 个原子未连接`));
   }
 
-  // Valence sanity (aromatic carbons are represented with localised alternating single bonds).
+  checkAromaticRings(molecule.aromaticRings, atoms, check, p);
+  const aromaticAtomIndices = getAromaticAtomIndices(molecule.aromaticRings);
+
+  // Valence sanity: legacy benzene-ring carbons may carry three single-bond
+  // neighbours plus the declared aromatic ring; other atoms use standard valences.
   atoms.forEach((atom, atomIndex) => {
     const used = bonds
       .filter((bond) => bond.a === atomIndex || bond.b === atomIndex)
       .reduce((sum, bond) => sum + bond.order, 0);
     const allowed = [...(allowedValences[atom.element] ?? [])];
-    if (molecule.isAromatic && atom.element === 'C') allowed.push(3);
+    if (aromaticAtomIndices.has(atomIndex) && atom.element === 'C') allowed.push(3);
     if (allowed.length > 0) {
       check(allowed.includes(used), p(`atom[${atomIndex}] ${atom.element} 的键级和为 ${used}，允许 ${allowed.join('/')}（如为特殊价态请在审核中说明）`));
     }
@@ -201,7 +242,10 @@ for (const [index, molecule] of MOLECULES.entries()) {
   const scene = molecule.imf?.scene;
   check(Array.isArray(scene?.copies) && scene.copies.length === 2, p('imf.scene 必须声明两个副本'));
   check(Array.isArray(scene?.contacts) && scene.contacts.length > 0, p('imf.scene 至少声明一个接触点'));
-  if (scene && Array.isArray(scene.copies) && Array.isArray(scene.contacts)) {
+  // Only check contact geometry after the two-copy precondition passed.
+  // Otherwise an invalid short `copies` array would leave an undefined copy
+  // and crash scenePoint() instead of reporting readable validation errors.
+  if (scene && Array.isArray(scene.copies) && scene.copies.length === 2 && Array.isArray(scene.contacts)) {
     scene.copies.forEach((copy, copyIndex) => {
       check(typeof copy.rotation === 'number' && Number.isFinite(copy.rotation), p(`imf.scene.copies[${copyIndex}].rotation 必须是有限数字（度）`));
       check(isFiniteVec(copy.origin), p(`imf.scene.copies[${copyIndex}].origin 必须是三维有限向量`));
@@ -229,6 +273,10 @@ for (const [index, molecule] of MOLECULES.entries()) {
 
       const fromCopy = scene.copies[contact.from[0]];
       const toCopy = scene.copies[contact.to[0]];
+      if (!fromCopy || !toCopy) {
+        check(false, p(`imf.scene.contacts[${contactIndex}] 引用了不存在的副本`));
+        return;
+      }
       const fromPoint = scenePoint(atoms[contact.from[1]].position, fromCopy);
       const toPoint = scenePoint(atoms[contact.to[1]].position, toCopy);
       check(Math.hypot(...sub(fromPoint, toPoint)) > 0.5, p(`imf.scene.contacts[${contactIndex}] 两端距离过近，疑似重叠`));
@@ -268,6 +316,200 @@ for (const [index, molecule] of MOLECULES.entries()) {
       const polar = Math.acos(molecule.cameraDirection[1] / length(molecule.cameraDirection));
       check(polar >= molecule.viewLimits.minPolarAngle && polar <= molecule.viewLimits.maxPolarAngle, p('默认视角的极角不在 viewLimits 内'));
     }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Organic textbook species (non-legacy records). The list is empty in S0;
+// the contract and its validation are ready for the chapter batches.
+// ---------------------------------------------------------------------------
+
+for (const [index, species] of ORGANIC_SPECIES.entries()) {
+  const p = (message) => `${species.id ?? '(missing id)'} ${species.formula ?? ''}: ${message}`;
+  const kind = species.kind;
+
+  check(typeof species.id === 'string' && /^[a-z0-9]+$/.test(species.id), p('id 必须是小写字母 + 数字'));
+  check(!seenIds.has(species.id), p('id 重复或与旧 VSEPR 库冲突'));
+  seenIds.add(species.id);
+  check(typeof species.name === 'string' && species.name.length > 0, p('name 不能为空'));
+  check(typeof species.formula === 'string' && species.formula.length > 0, p('formula 不能为空'));
+  check(['molecule', 'ion', 'repeat-unit', 'fragment'].includes(kind), p('kind 不合法'));
+  if (species.aliases !== undefined) {
+    check(Array.isArray(species.aliases) && species.aliases.every((alias) => typeof alias === 'string' && alias.length > 0), p('aliases 必须是非空字符串数组'));
+  }
+  check(typeof species.smiles === 'string' && species.smiles.trim().length > 0, p('smiles 必须是非空 canonical isomeric SMILES'));
+  check(typeof species.structureSource === 'string' && species.structureSource.trim().length > 0, p('structureSource 必须写明结构来源（页码/图号/审校）'));
+  check(['draft', 'machine-checked', 'reviewed'].includes(species.reviewStatus), p('reviewStatus 不合法'));
+  const generator = species.coordinateGenerator;
+  check(generator && typeof generator.tool === 'string' && generator.tool.length > 0, p('coordinateGenerator.tool 不能为空'));
+  check(generator && typeof generator.version === 'string' && generator.version.length > 0, p('coordinateGenerator.version 不能为空'));
+  if (generator?.seed !== undefined) check(Number.isInteger(generator.seed), p('coordinateGenerator.seed 必须是整数'));
+  if (generator?.method !== undefined) check(typeof generator.method === 'string' && generator.method.length > 0, p('coordinateGenerator.method 必须是非空字符串'));
+  if (generator?.params !== undefined) check(typeof generator.params === 'string' && generator.params.length > 0, p('coordinateGenerator.params 必须是非空字符串'));
+  check(Array.isArray(species.availableViews) && species.availableViews.length > 0, p('availableViews 至少声明一个可用视图'));
+  if (Array.isArray(species.availableViews)) {
+    check(species.availableViews.every((view) => ['ball-stick', 'space-filling', 'cloud', 'intermolecular'].includes(view)), p('availableViews 含未知视图'));
+    check(new Set(species.availableViews).size === species.availableViews.length, p('availableViews 不能重复'));
+    if (species.availableViews.includes('intermolecular')) {
+      check(species.imf !== undefined, p('声明了 intermolecular 视图就必须有审校过的 imf 场景'));
+    }
+  }
+  check(Number.isInteger(species.chapter) && species.chapter >= 1 && species.chapter <= 5, p('chapter 必须是 1–5'));
+  check(typeof species.family === 'string' && species.family.length > 0, p('family 不能为空'));
+  check(
+    Array.isArray(species.functionalGroups) && species.functionalGroups.every((group) => typeof group === 'string' && group.length > 0),
+    p('functionalGroups 必须是字符串数组'),
+  );
+  check(Array.isArray(species.textbookRefs) && species.textbookRefs.length > 0, p('textbookRefs 至少一条'));
+  (species.textbookRefs ?? []).forEach((ref, refIndex) => {
+    check(Number.isInteger(ref.chapter) && ref.chapter >= 1 && ref.chapter <= 5, p(`textbookRefs[${refIndex}].chapter 必须是 1–5`));
+    check(Number.isInteger(ref.printedPage) && ref.printedPage > 0, p(`textbookRefs[${refIndex}].printedPage 必须是正整数`));
+    check(Array.isArray(ref.contexts) && ref.contexts.length > 0, p(`textbookRefs[${refIndex}].contexts 至少一项`));
+    check(
+      (ref.contexts ?? []).every((context) => ['正文', '实验', '插图', '资料卡片', '习题', '整理提升'].includes(context)),
+      p(`textbookRefs[${refIndex}].contexts 含未知出现形式`),
+    );
+  });
+  if (kind === 'repeat-unit' || kind === 'fragment') {
+    check(typeof species.summary === 'string' && species.summary.length > 0, p('repeat-unit / fragment 必须写 summary，明确说明不是完整单分子'));
+  }
+  if (species.charge !== undefined) check(Number.isInteger(species.charge), p('charge 必须是整数'));
+
+  const { atoms, bonds } = species;
+  check(Array.isArray(atoms) && atoms.length >= 2, p('至少需要 2 个原子'));
+  check(Array.isArray(bonds) && bonds.length >= 1, p('至少需要 1 根键'));
+  if (!Array.isArray(atoms) || !Array.isArray(bonds)) continue;
+
+  if (Array.isArray(species.atomMapping)) {
+    const mappedAtoms = new Set();
+    species.atomMapping.forEach((entry, mapIndex) => {
+      const validEntry =
+        entry &&
+        Number.isInteger(entry.atomIndex) &&
+        atoms[entry.atomIndex] !== undefined &&
+        Number.isInteger(entry.smilesAtomIndex) &&
+        entry.smilesAtomIndex >= 0;
+      check(validEntry, p(`atomMapping[${mapIndex}] 必须是 { atomIndex, smilesAtomIndex } 且索引有效`));
+      if (validEntry) {
+        check(!mappedAtoms.has(entry.atomIndex), p(`atomMapping[${mapIndex}] 的 atomIndex 重复`));
+        mappedAtoms.add(entry.atomIndex);
+      }
+    });
+    check(mappedAtoms.size === atoms.length, p(`atomMapping 应覆盖全部 ${atoms.length} 个原子，实际 ${mappedAtoms.size} 个`));
+  } else {
+    check(false, p('atomMapping 必须是数组并覆盖全部原子'));
+  }
+
+  atoms.forEach((atom, atomIndex) => {
+    check(Object.hasOwn(ELEMENTS, atom.element), p(`atom[${atomIndex}] 的元素 ${atom.element} 未在 ELEMENTS 中定义`));
+    check(isFiniteVec(atom.position), p(`atom[${atomIndex}] 的坐标必须是 3 个有限数字`));
+  });
+
+  const bondKeys = new Set();
+  const adjacency = Array.from({ length: atoms.length }, () => new Set());
+  bonds.forEach((bond, bondIndex) => {
+    check(Number.isInteger(bond.a) && Number.isInteger(bond.b) && atoms[bond.a] !== undefined && atoms[bond.b] !== undefined, p(`bond[${bondIndex}] 索引越界`));
+    check(bond.a !== bond.b, p(`bond[${bondIndex}] 不能连接同一个原子`));
+    check([1, 2, 3].includes(bond.order), p(`bond[${bondIndex}] order 必须为 1/2/3`));
+    if (atoms[bond.a] !== undefined && atoms[bond.b] !== undefined) {
+      const key = [bond.a, bond.b].sort((x, y) => x - y).join('-');
+      check(!bondKeys.has(key), p(`bond[${bondIndex}] 重复（${key}）`));
+      bondKeys.add(key);
+      adjacency[bond.a].add(bond.b);
+      adjacency[bond.b].add(bond.a);
+    }
+  });
+
+  if (atoms.length > 0) {
+    const visited = new Set([0]);
+    const queue = [0];
+    while (queue.length > 0) {
+      const current = queue.shift();
+      for (const next of adjacency[current]) {
+        if (!visited.has(next)) {
+          visited.add(next);
+          queue.push(next);
+        }
+      }
+    }
+    check(visited.size === atoms.length, p(`原子图应连通，但有 ${atoms.length - visited.size} 个原子未连接`));
+  }
+
+  checkAromaticRings(species.aromaticRings, atoms, check, p);
+  const aromaticAtoms = getAromaticAtomIndices(species.aromaticRings);
+  if (!species.charge) {
+    atoms.forEach((atom, atomIndex) => {
+      const used = bonds
+        .filter((bond) => bond.a === atomIndex || bond.b === atomIndex)
+        .reduce((sum, bond) => sum + bond.order, 0);
+      const allowed = [...(allowedValences[atom.element] ?? [])];
+      if (aromaticAtoms.has(atomIndex) && atom.element === 'C') allowed.push(3);
+      if (allowed.length > 0) {
+        check(allowed.includes(used), p(`atom[${atomIndex}] ${atom.element} 的键级和为 ${used}，允许 ${allowed.join('/')}`));
+      }
+    });
+  }
+
+  // Formula ↔ atom inventory only applies to complete finite molecules/ions.
+  // Fragments and repeat units intentionally carry a representative formula.
+  if (kind === 'molecule' || kind === 'ion') {
+    const formulaCounts = parseFormula(species.formula);
+    const atomCounts = {};
+    for (const atom of atoms) atomCounts[atom.element] = (atomCounts[atom.element] ?? 0) + 1;
+    check(
+      JSON.stringify(Object.entries(formulaCounts).sort()) === JSON.stringify(Object.entries(atomCounts).sort()),
+      p(`formula ${species.formula} 与 atoms 的元素数量不一致`),
+    );
+  }
+
+  const centers = species.vseprCenters;
+  if (centers !== undefined) {
+    check(Array.isArray(centers), p('vseprCenters 必须是数组'));
+  }
+  if (Array.isArray(centers)) {
+    check(centers.length > 0, p('vseprCenters 若声明，至少给一个中心'));
+    const centerIndices = new Set();
+    centers.forEach((center, centerIndex) => {
+      const validCenter = Number.isInteger(center.atomIndex) && atoms[center.atomIndex] !== undefined;
+      check(validCenter, p(`vseprCenters[${centerIndex}].atomIndex 越界`));
+      check(!centerIndices.has(center.atomIndex), p(`vseprCenters[${centerIndex}].atomIndex 重复`));
+      centerIndices.add(center.atomIndex);
+      check(typeof center.label === 'string' && center.label.length > 0, p(`vseprCenters[${centerIndex}].label 不能为空`));
+      check(Number.isInteger(center.bondingDomains) && center.bondingDomains >= 0, p(`vseprCenters[${centerIndex}].bondingDomains 非负整数`));
+      check(Number.isInteger(center.lonePairCount) && center.lonePairCount >= 0, p(`vseprCenters[${centerIndex}].lonePairCount 非负整数`));
+      check(typeof center.electronGeometry === 'string' && center.electronGeometry.length > 0, p(`vseprCenters[${centerIndex}].electronGeometry 不能为空`));
+      check(typeof center.shape === 'string' && center.shape.length > 0, p(`vseprCenters[${centerIndex}].shape 不能为空`));
+      if (!validCenter) return;
+      const incident = bonds.filter((bond) => bond.a === center.atomIndex || bond.b === center.atomIndex).length;
+      check(center.bondingDomains === incident, p(`vseprCenters[${centerIndex}].bondingDomains=${center.bondingDomains}，实际连了 ${incident} 根键`));
+      const pairsAtCenter = (species.lonePairs ?? []).filter((pair) => (pair.centerAtomIndex ?? (centers.length === 1 ? center.atomIndex : undefined)) === center.atomIndex).length;
+      check(center.lonePairCount === pairsAtCenter, p(`vseprCenters[${centerIndex}].lonePairCount=${center.lonePairCount}，实际 ${pairsAtCenter} 对`));
+    });
+    (species.angles ?? []).forEach((mark, markIndex) => {
+      check(atoms[mark.a] !== undefined && atoms[mark.b] !== undefined && atoms[mark.c] !== undefined, p(`angles[${markIndex}] 的原子索引越界`));
+      check(centerIndices.has(mark.b), p(`angles[${markIndex}].b 应是已声明 VSEPR 中心之一`));
+    });
+    (species.lonePairs ?? []).forEach((pair, pairIndex) => {
+      const centerIndex = pair.centerAtomIndex ?? (centers.length === 1 ? centers[0].atomIndex : undefined);
+      check(centerIndex !== undefined && centerIndices.has(centerIndex), p(`lonePairs[${pairIndex}] 必须指向已声明的 VSEPR 中心`));
+      check(isFiniteVec(pair.direction) && length(pair.direction) > 1e-6, p(`lonePairs[${pairIndex}].direction 必须是非零三维向量`));
+    });
+  } else {
+    check((species.angles ?? []).length === 0, p('未声明 vseprCenters 时不应带 angles'));
+    check((species.lonePairs ?? []).length === 0, p('未声明 vseprCenters 时不应带 lonePairs'));
+  }
+
+  if (species.imf !== undefined) {
+    check(['hydrogen', 'dipole', 'dispersion'].includes(species.imf.type), p('imf.type 不合法'));
+    check(typeof species.imf.short === 'string' && species.imf.short.length > 0, p('imf.short 不能为空'));
+    check(Array.isArray(species.imf.scene?.copies) && species.imf.scene.copies.length === 2, p('imf.scene 必须声明两个副本'));
+    check(Array.isArray(species.imf.scene?.contacts) && species.imf.scene.contacts.length > 0, p('imf.scene 至少声明一个接触点'));
+  }
+
+  if (species.cameraDirection !== undefined) check(isFiniteVec(species.cameraDirection) && length(species.cameraDirection) > 0, p('cameraDirection 必须是非零三维向量'));
+  if (species.viewLimits !== undefined && species.cameraDirection !== undefined) {
+    const polar = Math.acos(species.cameraDirection[1] / length(species.cameraDirection));
+    check(polar >= species.viewLimits.minPolarAngle && polar <= species.viewLimits.maxPolarAngle, p('默认视角的极角不在 viewLimits 内'));
   }
 }
 

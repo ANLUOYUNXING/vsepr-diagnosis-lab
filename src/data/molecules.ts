@@ -1,21 +1,15 @@
-export type ElementSymbol = 'H' | 'C' | 'N' | 'O' | 'F' | 'B' | 'S';
+export type ElementSymbol = 'H' | 'C' | 'N' | 'O' | 'F' | 'B' | 'S' | 'Cl' | 'Br' | 'I' | 'P';
 
 export type Vec3 = [number, number, number];
 
 export type ViewMode = 'ball-stick' | 'space-filling' | 'cloud' | 'intermolecular';
 
-export type MoleculeId =
-  | 'h2o'
-  | 'nh3'
-  | 'ch4'
-  | 'co2'
-  | 'bf3'
-  | 'so2'
-  | 'c2h4'
-  | 'c2h2'
-  | 'c6h6'
-  | 'ch2o'
-  | 'sf6';
+/**
+ * Legacy name kept for compatibility. Catalogue ids are plain strings so that
+ * textbook batches do not have to edit a handwritten union for every species;
+ * the data gate and the runtime lookup enforce uniqueness/existence instead.
+ */
+export type MoleculeId = string;
 
 export interface ElementInfo {
   name: string;
@@ -85,6 +79,38 @@ export const ELEMENTS: Record<ElementSymbol, ElementInfo> = {
     ballRadius: 0.58,
     vdwRadius: 1.8,
   },
+  Cl: {
+    name: '氯',
+    color: '#2FAF65',
+    cloudColor: '#7CE6A0',
+    bondColor: '#7DD69A',
+    ballRadius: 0.44,
+    vdwRadius: 1.75,
+  },
+  Br: {
+    name: '溴',
+    color: '#A94D2E',
+    cloudColor: '#D9926F',
+    bondColor: '#C98A6D',
+    ballRadius: 0.5,
+    vdwRadius: 1.85,
+  },
+  I: {
+    name: '碘',
+    color: '#8A4BC2',
+    cloudColor: '#C39AE6',
+    bondColor: '#B18BD0',
+    ballRadius: 0.58,
+    vdwRadius: 1.98,
+  },
+  P: {
+    name: '磷',
+    color: '#E97724',
+    cloudColor: '#FFB36B',
+    bondColor: '#F2A26D',
+    ballRadius: 0.52,
+    vdwRadius: 1.8,
+  },
 };
 
 export interface Atom {
@@ -100,6 +126,19 @@ export interface Bond {
 
 export interface LonePair {
   direction: Vec3;
+  /** Optional for legacy data: the atom carrying this lone pair. Falls back to the molecule's single center. */
+  centerAtomIndex?: number;
+}
+
+export interface AromaticRing {
+  /** Atom indices around the delocalised ring (used for validation and aromatic-atom valence). */
+  atomIndices: number[];
+  /** Centre of the ring in the same coordinates as the atom positions. */
+  center: Vec3;
+  /** Plane normal; defaults to +Z when omitted. */
+  normal?: Vec3;
+  /** Radius of the drawn torus, not the atom-centre radius. */
+  radius: number;
 }
 
 export interface AngleMark {
@@ -160,6 +199,29 @@ export interface ViewLimits {
   maxPolarAngle: number;
 }
 
+/**
+ * Structural subset shared by the legacy VSEPR molecules and organic species.
+ * It is everything the 3D stage needs; teaching/diagnostic fields live in the
+ * VSEPR-specific record or in an OrganicSpecies record.
+ */
+export interface StructureViewData {
+  id: string;
+  name: string;
+  formula: string;
+  atoms: Atom[];
+  bonds: Bond[];
+  angles?: AngleMark[];
+  lonePairs?: LonePair[];
+  /** Legacy single-centre fallback for lone-pair placement. */
+  centerAtomIndex?: number;
+  dipole?: Dipole;
+  highlight?: Highlight;
+  cameraDirection?: Vec3;
+  viewLimits?: ViewLimits;
+  imf?: IntermolecularForce;
+  aromaticRings?: AromaticRing[];
+}
+
 export interface MoleculeData {
   id: MoleculeId;
   order: string;
@@ -193,7 +255,7 @@ export interface MoleculeData {
   takeaway: string;
   imf: IntermolecularForce;
   isMultiCenter?: boolean;
-  isAromatic?: boolean;
+  aromaticRings?: AromaticRing[];
 }
 
 export const LIBRARY_CATEGORY_LABEL = {
@@ -461,7 +523,9 @@ export const MOLECULES: MoleculeData[] = [
       },
     },
     isMultiCenter: true,
-    isAromatic: true,
+    aromaticRings: [
+      { atomIndices: [0, 1, 2, 3, 4, 5], center: [0, 0, 0], normal: [0, 0, 1], radius: 1.035 },
+    ],
   },
   {
     id: 'h2o',
