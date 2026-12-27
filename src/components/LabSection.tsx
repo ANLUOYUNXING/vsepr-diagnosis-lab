@@ -94,71 +94,23 @@ export function LabSection({
         {standalone ? (
           <MoleculePageHeading molecule={molecule} />
         ) : (
-          <>
-            <div className="section-head">
-          <div>
-            <span className="eyebrow">
-              <span className="eyebrow-number">01</span>
-              互动诊断台
-              <span className="eyebrow-en">VSEPR LAB</span>
-            </span>
-            <h2 className="section-title" id="lab-heading">
-              亲手转一圈，
-              <br />
-              比背十遍更有用。
-            </h2>
-          </div>
-          <p className="section-lede">
-            选一个分子，切换模型，拖动旋转。右侧「结构诊断单」会同步更新，把电子域、构型、键角与极性一次讲清楚。
-          </p>
-        </div>
-
-            <div className="molecule-library">
-          <div className="library-top">
-            <div className="library-title">
-              <span>选择分子</span>
-              <span className="library-hint">点一下，模型与诊断同步更新</span>
-            </div>
-            <div className="library-legend" aria-label="分子分类图例">
-              <span>
-                <i className="tab-category-dot tab-category-dot--organic" aria-hidden="true" />
-                有机化学基础
+          <div className="section-head">
+            <div>
+              <span className="eyebrow">
+                <span className="eyebrow-number">3D</span>
+                高中化学 · 交互式 3D 学习工具
+                <span className="eyebrow-en">VSEPR LAB</span>
               </span>
-              <span>
-                <i className="tab-category-dot tab-category-dot--structure" aria-hidden="true" />
-                物质结构与性质
-              </span>
+              <h1 className="section-title" id="lab-heading">
+                把分子，
+                <br />
+                转过来看。
+              </h1>
             </div>
+            <p className="section-lede">
+              空间想象跟不上？把分子转起来。面向高中「有机化学基础」与「物质结构与性质」，拖动、缩放、切换图层，看清电子域、键角与分子间作用力。
+            </p>
           </div>
-
-          <div className="library-grid" role="group" aria-label="选择要诊断的分子">
-            {MOLECULES.map((item) => {
-              const active = item.id === selectedId;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  className={`molecule-tab${active ? ' is-active' : ''}`}
-                  aria-pressed={active}
-                  onClick={() => onSelect(item.id)}
-                  title={`${item.name} ${item.formula} · ${LIBRARY_CATEGORY_LABEL[item.category]}`}
-                >
-                  <span className="tab-order">{item.order}</span>
-                  <span className="tab-main">
-                    <span className="tab-formula">{item.formula}</span>
-                    <span className="tab-name">{item.name}</span>
-                  </span>
-                  <i
-                    className={`tab-category-dot tab-category-dot--${item.category}`}
-                    aria-hidden="true"
-                  />
-                  <span className="sr-only">{LIBRARY_CATEGORY_LABEL[item.category]}</span>
-                </button>
-              );
-            })}
-          </div>
-            </div>
-          </>
         )}
 
         <div className="workbench" id="workbench">
@@ -393,6 +345,55 @@ export function LabSection({
             )}
           </aside>
         </div>
+
+
+        {!standalone && (
+          <div className="molecule-library">
+            <div className="library-top">
+              <div className="library-title">
+                <span>选择分子</span>
+                <span className="library-hint">点一下，模型与诊断同步更新</span>
+              </div>
+              <div className="library-legend" aria-label="分子分类图例">
+                <span>
+                  <i className="tab-category-dot tab-category-dot--organic" aria-hidden="true" />
+                  有机化学基础
+                </span>
+                <span>
+                  <i className="tab-category-dot tab-category-dot--structure" aria-hidden="true" />
+                  物质结构与性质
+                </span>
+              </div>
+            </div>
+
+            <div className="library-grid" role="group" aria-label="选择要诊断的分子">
+              {MOLECULES.map((item) => {
+                const active = item.id === selectedId;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className={`molecule-tab${active ? ' is-active' : ''}`}
+                    aria-pressed={active}
+                    onClick={() => onSelect(item.id)}
+                    title={`${item.name} ${item.formula} · ${LIBRARY_CATEGORY_LABEL[item.category]}`}
+                  >
+                    <span className="tab-order">{item.order}</span>
+                    <span className="tab-main">
+                      <span className="tab-formula">{item.formula}</span>
+                      <span className="tab-name">{item.name}</span>
+                    </span>
+                    <i
+                      className={`tab-category-dot tab-category-dot--${item.category}`}
+                      aria-hidden="true"
+                    />
+                    <span className="sr-only">{LIBRARY_CATEGORY_LABEL[item.category]}</span>
+                  </button>
+                );
+              })}
+            </div>
+              </div>
+        )}
 
         {standalone && (
           <nav className="molecule-pager" aria-label="浏览其他分子">

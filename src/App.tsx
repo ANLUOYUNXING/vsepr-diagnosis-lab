@@ -3,7 +3,6 @@ import { MOLECULE_BY_ID, type MoleculeId, type ViewMode } from './data/molecules
 import { moleculeIdFromHash, moleculePageHash } from './lib/moleculeRoutes';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
-import { Hero } from './components/Hero';
 import { LabSection } from './components/LabSection';
 import { MethodSection } from './components/MethodSection';
 import { QuizSection } from './components/QuizSection';
@@ -126,7 +125,7 @@ export default function App() {
           />
         ) : (
           <>
-            <Hero />
+            <span id="top" aria-hidden="true" />
             <LabSection
               selectedId={selectedId}
               onSelect={setSelectedId}
