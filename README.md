@@ -2,7 +2,9 @@
 
 面向高中化学「有机化学基础」与「物质结构与性质」的交互式 3D 学习网页。首版为纯前端、无需登录的单页站点，重点解决“空间结构抽象、只能死记构型”的学习痛点。
 
-**当前版本：v1.2.0（顶部分子搜索 + 分子专属展示页）** · [GitHub Release](https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/tag/v1.2.0) · [更新日志](CHANGELOG.md)
+**当前版本：v1.3.0（一个连续 3D 工作台 + 数据声明的分子间场景）** · [GitHub Release](https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/tag/v1.3.0) · [更新日志](CHANGELOG.md)
+
+> v1.3.0 把主页收束为一个**共享状态的 3D 工作台**：首屏就是可拖动模型（手机 390×844 一屏内完整可见），旧的首屏迷你预览台已合并进正式工作台，页面只保留一个 WebGL 实例。`imf.scene` 以数据声明 11 个分子的分子间场景与接触端点，`validate:data` 同步校验；正文对比度提高到 5.44:1，装饰性英文小字与巨型水印已移除。
 
 > v1.2.0 在站点顶部加入**无历史记录的即时搜索**（11 个已有分子，可按名称 / 分子式 / 构型搜索，键盘可操作），并为每个分子提供**可分享的独立展示页**：`https://anluoyunxing.github.io/vsepr-diagnosis-lab/#/molecule/<id>`（如 `#/molecule/ch2o`、`#/molecule/h2o`）。搜索和专属页自动从 `MOLECULES` 数据派生，无需手动索引。
 
@@ -53,6 +55,7 @@
 ## 首版内容
 
 - **11 个精选分子**：CH₄、C₂H₄、C₂H₂、C₆H₆、H₂O、NH₃、CO₂、SO₂、BF₃、SF₆、**甲醛 CH₂O**。
+- **一个连续 3D 工作台（v1.3.0）**：首屏从上到下为短标题 → 分子选择条 → 可拖动模型 → 结构诊断单；首屏、分子条与诊断单共用同一套状态。手机 390×844 不滚动即可看到完整模型并拖动；整页只有一个 WebGL canvas。
 - **顶部即时搜索（无搜索历史）**：按名称、分子式（`H₂O` / `H2O` / `h2o` 等价）、构型或分类搜索现有 11 个分子；支持 `↑↓` / `Enter` / `Esc` 和点击；不写 localStorage / sessionStorage，也不把输入写进 URL。聚焦空输入框显示全部 11 个模型。
 - **每个分子一个专属展示页**：`#/molecule/<id>`，只显示该分子的 3D Workbench 和完整诊断单；有返回全部模型、复制专属链接、上一个 / 下一个分子导航；直接访问、刷新、分享链接、浏览器前进后退均可用；页面标题随分子变化。主页诊断单底部有「单独打开该分子的专属展示页」入口。
 - **4 种可视化模型**：
@@ -95,7 +98,7 @@ pnpm preview
 ## 部署、长期使用与更新
 
 - **正式站点**：GitHub Pages，地址 <https://anluoyunxing.github.io/vsepr-diagnosis-lab/>；仓库 <https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab>。
-- **当前版本**：`v1.2.0`。Git 标签、Release、网站页脚与 `package.json` 版本号保持一致；查看 [Release v1.2.0](https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/tag/v1.2.0) 和 [CHANGELOG.md](CHANGELOG.md)。
+- **当前版本**：`v1.3.0`。Git 标签、Release、网站页脚与 `package.json` 版本号保持一致；查看 [Release v1.3.0](https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/tag/v1.3.0) 和 [CHANGELOG.md](CHANGELOG.md)。
 - **自动部署工作流**：`.github/workflows/deploy.yml`。每次 push 到 `main` 或手动触发 `workflow_dispatch` 时，GitHub Actions 会依次执行 `pnpm install --frozen-lockfile`、`pnpm validate:data`、`pnpm typecheck`、`pnpm build`，然后上传 Pages 构建产物并部署。
 - **日常更新**：
 
@@ -223,6 +226,7 @@ pnpm preview
 - v1.0.3 NH₃ 视角校验：默认视角及俯仰上下限处，3 个 H 均位于 N 下方；水平旋转 360°、缩放、复位、键盘旋转与图层开关正常。NH₃ 的 H—N—H = 107.30°，3 个 N—H 键长均为 1.012 Å，孤对方向沿 C₃ 轴指向三个 H 所在平面的反侧；坐标未改变，只收紧了俯仰观察范围。
 - v1.1.0 甲醛 CH₂O 校验：`pnpm validate:data` 11 个分子通过（H—C—H 坐标 119.99°，理想 120°，容差内）；球棍、电子云、空间填充、分子间（专属取向力示意：Oδ−···Hδ+ 两端）均逐一截图检查；诊断单特征键角、sp²、AX₃、偶极标签与手机 390px 布局正常，无控制台错误/4xx。新增 skill 与案例见 [新增分子案例-甲醛](docs/新增分子案例-甲醛.md)。
 - v1.2.0 顶部搜索与专属页校验：1440 / 1200 / 1024 / 1000 / 961 / 960 / 820 / 700 / 681 / 680 / 560 / 430 / 390 / 360 / 320px 的 Header 无重叠、无横向溢出（品牌、搜索、导航、CTA 各区域边界已测量）；搜索只匹配现有分子库且 `localStorage.length=0`、`sessionStorage.length=0`；点击结果或键盘 Enter 进入 `#/molecule/<id>`；直接 URL 加载、刷新、剪贴板复制、上一/下一、返回全部模型与 `#lab` 滚动、浏览器后退均通过；`title`、诊断单、四视图、手机专属页布局均正常，无 console error / pageerror / 4xx。
+- v1.3.0 单一工作台与数据声明校验：`node scripts/validate-molecules.mjs` 通过（11 个分子，新增 imf.scene 的副本/接触索引/距离/H 键与偶极两端检查）；`tsc -b` 与 `vite build` 通过。真实浏览器 390×844：canvas=1，舞台 y=440–810 完整在首屏内，无横向溢出、0 条 console error；点 NH₃ 后诊断单 aria-label 为「氨的结构诊断单」，aria-pressed 仍为 NH₃，canvas=1；拖动前后截图哈希不同；1280×800 下舞台 y=417–777 完整在首屏；320/360/390/430/680/768/1024/1366/1440 宽度无横向溢出；11 个分子在「分子间」视图轮播正常，SO₂ 的取向力虚线为 Sδ+ → 两个 Oδ−。
 
 ![手机端（顶部搜索 + 3D 模型）](docs/preview-mobile.png)
 

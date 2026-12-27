@@ -1,7 +1,30 @@
 # 更新日志
 
-本项目遵循语义化版本号。当前版本为 **v1.2.0**。
+本项目遵循语义化版本号。当前版本为 **v1.3.0**。
 
+## [1.3.0] - 2026-12-27
+
+### 模型优先：一个连续的 3D 工作台
+
+- 主页不再渲染独立的 Hero 迷你预览台：首屏改为唯一的 `LabSection`，由 `App` 的 `selectedId / viewMode / 图层` 同时驱动模型、分子条与诊断单；首屏选中的分子进入工作台后保持不变。
+- 首屏顺序：短标题 → 分子选择条 → 可拖动模型 → 结构诊断单。手机 390×844 下模型舞台位于 y=440–810，完整落在首屏内且可拖；桌面 1280×800 下舞台位于 y=417–777；整页只保留一个 WebGL canvas（旧 Hero 组件与未使用的 `HERO_MOLECULE_IDS` 导出已删除）。
+- 首屏标题改为「把分子，转过来看。」；手机端标题压为单行、分子条排成两行，桌面端一行 11 个分子。
+- 可读性：`--muted` 由 #65766d 调整为 #53655c，正文对比度由 4.22:1 提高到 5.44:1；手机关键小字提级；移除装饰性英文眉题、巨型 VSEPR 水印和 STEP 水印，保留真实步骤编号。
+- 修正页面 `og:description` 中仍写“10 个高频分子”的过期信息（改为 11）。
+
+### 分子间场景改为数据声明
+
+- `MoleculeData.imf.scene` 声明两个副本的旋转 / 原点 / 目标与虚线接触原子对（全部 11 个分子），`MoleculeStage` 不再按 `molecule.id` 分特判；H₂O、NH₃、CH₂O 原有摆位数值迁入数据。
+- SO₂ 取向力修正：原先按最近原子误配的 O—O / S—S 接触，改为 Sδ+ → 两个 Oδ− 的接触。
+- `validate:data` 增加：副本坐标合法性、接触索引、接触距离、氢键应为 H 与 N/O/F、偶极型取向力两端必须落在偶极轴的两侧（投影异号）。
+
+### 验证与发布
+
+- `pnpm validate:data`、`pnpm typecheck`、`pnpm build` 通过。
+- 真实浏览器 390×844 / 360×800 / 320×700 无横向溢出，canvas=1，console error=0；点 NH₃ 后诊断单为“氨”、`aria-pressed` 仍为 NH₃；拖动前后截图哈希变化；11 个分子逐一在分子间视图正常切换；桌面 1280×800 下模型舞台完整在首屏内。
+- GitHub Actions：validate:data、typecheck、build、deploy 全部成功；线上站点复验为 v1.3.0。
+- GitHub Release：<https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/tag/v1.3.0>
+- 线上网站：<https://anluoyunxing.github.io/vsepr-diagnosis-lab/>
 ## [1.2.0] - 2026-12-27
 
 ### 新增：顶部搜索栏（无搜索历史）
