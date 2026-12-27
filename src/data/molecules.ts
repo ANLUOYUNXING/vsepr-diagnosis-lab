@@ -897,6 +897,6 @@ export const MOLECULE_BY_ID: Record<MoleculeId, MoleculeData> = Object.fromEntri
   MOLECULES.map((molecule) => [molecule.id, molecule]),
 ) as Record<MoleculeId, MoleculeData>;
 
-export function getUniqueElements(molecule: MoleculeData): ElementSymbol[] {
+export function getUniqueElements(molecule: Pick<MoleculeData, 'atoms'>): ElementSymbol[] {
   return Array.from(new Set(molecule.atoms.map((atom) => atom.element)));
 }

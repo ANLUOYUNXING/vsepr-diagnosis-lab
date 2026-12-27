@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
 import { MOLECULE_BY_ID, type MoleculeId, type ViewMode } from './data/molecules';
+import { ORGANIC_SPECIES_BY_ID } from './data/organicSpecies';
 import { moleculeIdFromHash, moleculePageHash } from './lib/moleculeRoutes';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { LabSection } from './components/LabSection';
 import { MethodSection } from './components/MethodSection';
+import { OrganicSpeciesSection } from './components/OrganicSpeciesSection';
 import { QuizSection } from './components/QuizSection';
 
 function anchorFromHash(hash: string): string | null {
@@ -44,6 +46,9 @@ export default function App() {
 
       setIsMoleculePage(false);
       setPendingAnchor(anchorFromHash(window.location.hash));
+      // Organic species live on their own hash pages; returning home falls back
+      // to the legacy home workbench instead of passing an unknown id to it.
+      setSelectedId((current) => (ORGANIC_SPECIES_BY_ID[current] ? 'h2o' : current));
     };
 
     const initialFrame = window.requestAnimationFrame(syncRoute);
@@ -67,9 +72,11 @@ export default function App() {
   }, [isMoleculePage, pendingAnchor]);
 
   useEffect(() => {
-    document.title = isMoleculePage
-      ? `${MOLECULE_BY_ID[selectedId].name} ${MOLECULE_BY_ID[selectedId].formula} · 构见 VSEPR 诊断器`
-      : '构见 · 分子结构 VSEPR 诊断器';
+    const entry = ORGANIC_SPECIES_BY_ID[selectedId] ?? MOLECULE_BY_ID[selectedId];
+    document.title =
+      isMoleculePage && entry
+        ? `${entry.name} ${entry.formula} · 构见 VSEPR 诊断器`
+        : '构见 · 分子结构 VSEPR 诊断器';
   }, [isMoleculePage, selectedId]);
 
   const openMoleculePage = (id: MoleculeId) => {
@@ -102,6 +109,9 @@ export default function App() {
     }, 80);
   };
 
+  const organicSpecies = ORGANIC_SPECIES_BY_ID[selectedId];
+  const homeSelectedId = organicSpecies ? 'h2o' : selectedId;
+
   return (
     <div className="app">
       <Header
@@ -110,24 +120,28 @@ export default function App() {
       />
       <main>
         {isMoleculePage ? (
-          <LabSection
-            selectedId={selectedId}
-            onSelect={openMoleculePage}
-            viewMode={viewMode}
-            onViewModeChange={setViewMode}
-            showAngles={showAngles}
-            onShowAnglesChange={setShowAngles}
-            showLonePairs={showLonePairs}
-            onShowLonePairsChange={setShowLonePairs}
-            showDipole={showDipole}
-            onShowDipoleChange={setShowDipole}
-            standalone
-          />
+          organicSpecies ? (
+            <OrganicSpeciesSection species={organicSpecies} />
+          ) : (
+            <LabSection
+              selectedId={selectedId}
+              onSelect={openMoleculePage}
+              viewMode={viewMode}
+              onViewModeChange={setViewMode}
+              showAngles={showAngles}
+              onShowAnglesChange={setShowAngles}
+              showLonePairs={showLonePairs}
+              onShowLonePairsChange={setShowLonePairs}
+              showDipole={showDipole}
+              onShowDipoleChange={setShowDipole}
+              standalone
+            />
+          )
         ) : (
           <>
             <span id="top" aria-hidden="true" />
             <LabSection
-              selectedId={selectedId}
+              selectedId={homeSelectedId}
               onSelect={setSelectedId}
               viewMode={viewMode}
               onViewModeChange={setViewMode}

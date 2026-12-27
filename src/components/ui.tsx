@@ -5,6 +5,7 @@ import {
   subscript,
   vseprNotation,
   type MoleculeData,
+  type StructureViewData,
   type ViewMode,
 } from '../data/molecules';
 
@@ -33,16 +34,19 @@ export function ModeSwitch({
   value,
   onChange,
   hasIntermolecular = true,
+  modes,
 }: {
   value: ViewMode;
   onChange: (mode: ViewMode) => void;
   /** Hide the intermolecular view when a species has no reviewed IMF scene. */
   hasIntermolecular?: boolean;
+  /** Explicit view capability list (used by organic species). */
+  modes?: ViewMode[];
 }) {
-  const modes = hasIntermolecular ? VIEW_MODES : VIEW_MODES.filter((mode) => mode !== 'intermolecular');
+  const visibleModes = modes ?? (hasIntermolecular ? VIEW_MODES : VIEW_MODES.filter((mode) => mode !== 'intermolecular'));
   return (
     <div className="mode-switch" role="group" aria-label="模型视图">
-      {modes.map((mode) => (
+      {visibleModes.map((mode) => (
         <button
           key={mode}
           type="button"
@@ -80,7 +84,7 @@ export function VseprNotation({
   );
 }
 
-export function ElementLegend({ molecule }: { molecule: MoleculeData }) {
+export function ElementLegend({ molecule }: { molecule: Pick<StructureViewData, 'atoms'> }) {
   const elements = getUniqueElements(molecule);
   return (
     <div className="viewer-legend" aria-label="原子颜色图例">

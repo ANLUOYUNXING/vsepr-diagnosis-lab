@@ -5,6 +5,7 @@ import {
   type MoleculeData,
   type MoleculeId,
 } from '../data/molecules';
+import { ORGANIC_SPECIES_BY_ID } from '../data/organicSpecies';
 
 /**
  * Hash-based molecule pages work on GitHub Pages without a server rewrite.
@@ -18,7 +19,10 @@ export function moleculeIdFromHash(hash: string): MoleculeId | null {
   const match = /^#\/molecule\/([a-z0-9]+)\/?$/.exec(hash);
   if (!match) return null;
   const id = match[1] as MoleculeId;
-  return Object.prototype.hasOwnProperty.call(MOLECULE_BY_ID, id) ? id : null;
+  return Object.prototype.hasOwnProperty.call(MOLECULE_BY_ID, id) ||
+    Object.prototype.hasOwnProperty.call(ORGANIC_SPECIES_BY_ID, id)
+    ? id
+    : null;
 }
 
 const normalizeSearch = (value: string) => value.normalize('NFKC').toLowerCase().replace(/\s+/g, '');
