@@ -1,10 +1,12 @@
-# Organic species sources (first textbook batch)
+# Organic species sources (reviewed textbook batches)
 
 `batch-1.json` is the reviewed input for the first set of textbook hydrocarbons
-(19 records). It was seeded by the independently reviewed 19-item manifest
-under the project review workspace; only rows whose review checklist is
-`checked` may be entered here. Draft candidates and any unresolved structures
-stay out of this file.
+(19 records); `batch-2.json` holds the reviewed chapter-3 derivatives batch (30
+records). Each was seeded by an independently reviewed manifest under the
+project review workspace; only rows whose review checklist is `checked` may be
+entered here. Draft candidates and any unresolved structures stay out of these
+files. The generator reads all `batch-*.json` files by default and emits one
+deterministically ordered array.
 
 ## Regenerate the static data
 
@@ -17,7 +19,8 @@ VSEPR_RDKIT_PATH=/path/to/rdkit python scripts/build-organic-species.py
 VSEPR_RDKIT_PATH=/path/to/rdkit python scripts/build-organic-species.py --check
 ```
 
-- `--source` (default `scripts/organic-sources/batch-1.json`) selects the source JSON.
+- `--source` (repeatable) selects specific source JSON files; default = all
+  `scripts/organic-sources/batch-*.json`.
 - `--out` (default `src/data/organicSpeciesData.ts`) selects the generated TypeScript.
 - Input `smiles` may be any valid isomeric SMILES. The generator canonicalises it
   first, then generates coordinates from the canonical molecule so that
@@ -36,9 +39,11 @@ VSEPR_RDKIT_PATH=/path/to/rdkit python scripts/build-organic-species.py --check
 
 - `reviewStatus: "reviewed"` is used only for rows independently cleared by the
   reviewer. The catalogue shows legacy 11 + reviewed organic records only.
-- `availableViews` is explicit: the first hydrocarbon batch offers `ball-stick`,
-  `space-filling` and `cloud`; it does **not** claim an IMF scene or a faked
-  single-centre VSEPR diagnosis. No `vseprCenters` are invented for these 19.
+- `availableViews` is explicit: the reviewed batches offer `ball-stick`,
+  `space-filling` and `cloud`; they do **not** claim an IMF scene or a faked
+  single-centre VSEPR diagnosis. No `vseprCenters` are invented for these
+  records. `nameStatus` and the page-note UI preserve reviewed inference labels
+  (for example 结构推断名), and cyclohexane keeps its chair-snapshot caveat.
 - `textbookRefs` preserve chapter/section/printed page, PDF page, evidence note and
   normalised occurrence categories; the original occurrence wording remains in
   the review workspace inventory.
@@ -47,5 +52,4 @@ VSEPR_RDKIT_PATH=/path/to/rdkit python scripts/build-organic-species.py --check
   particular is not the only valid conformation. Cis/trans-2-butene use their
   explicit E/Z isomeric SMILES and are separate species.
 - `inventoryId` is kept only in the source file where the product id had to be
-  made hash-safe (`nbutane`, `1butene`, etc.); it is not emitted into the runtime
-  contract.
+  made hash-safe; it is not emitted into the runtime contract.
