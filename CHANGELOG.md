@@ -1,6 +1,26 @@
 # 更新日志
 
-本项目遵循语义化版本号。当前版本为 **v1.5.0**。
+本项目遵循语义化版本号。当前版本为 **v1.6.0**。
+
+## [1.6.0] - 2026-12-27
+
+### 第二批 30 个已核销烃的衍生物
+
+- 模型库由 30 个增至 **60 个**：原有 11 个基础 VSEPR 模型 + 第一批 19 个烃类 + 第二批 **30 个烃的衍生物**。
+- 卤代烃 7：溴乙烷、氯乙烷、溴苯、一氯甲烷、二氯甲烷、三氯甲烷、四氯化碳。醇、酚、醚 8：甲醇、乙醇、1-丙醇、2-丙醇、乙二醇、苯酚、二甲醚、乙醚。醛、酮及芳香醇 5：乙醛、丙酮、丙烯醛、苯甲醛、苯甲醇。羧酸及酯 7：乙酸、丙酸、正丁酸、苯甲酸、丙烯酸、乙酸乙酯、丙酸甲酯。胺及酰胺 3：甲胺、乙酰胺、尿素。
+- 第二批 30 条全部来自独立审查员逐条 `checked` 的 manifest；72 条 occurrence 均保留出处（此清单覆盖第 1–2 章相关出处，**尚未并入第 3 章全部 occurrence，不代表第 3 章或全书完成**）。未核销草稿不进入产品。
+- 6 个非教材原文直写名称保留 `nameStatus` 并在物种页/卡片显示推断标记：丙烯醛、苯甲醛、苯甲醇、乙二醇、丙酸甲酯为 `inferred_from_structure`（页面「结构推断名」）；丙酸为 `inferred_from_formula`（页面「推断名」）。一氯甲烷 `textbook_alias_merged` 保留“氯甲烷 / 氯代甲烷”别名；溴苯归入卤代烃。
+- 所有新物种使用共享 3D 舞台 + 通用结构卡，不伪造 VSEPR 诊断；`availableViews` 为 `ball-stick / space-filling / cloud`，无「分子间」视图、无 `vseprCenters`。目录新增「第三章 烃的衍生物 30」：第一节 卤代烃 7、第二节 醇 酚 8、第三节 醛 酮 5、第四节 羧酸 羧酸衍生物 10。
+- 官能团筛选更新为：卤代烃 7、醇 6、酚 1、醚 2、醛 3、酮 1、羧酸 5、酯 2、胺 1、酰胺 2（另保留前批的烷烃/烯烃/炔烃/芳香烃/二烯烃/环烷烃/顺反异构）。
+
+### 多批次离线生成器
+
+- `scripts/build-organic-species.py` 现在默认读取全部 `scripts/organic-sources/batch-*.json`（也支持可重复的 `--source`），把两批 49 条合并排序生成 `src/data/organicSpeciesData.ts`，并校验跨来源 id 唯一；`--check` 可复核，最终 combined sha256 为 `6cbc09ff8f69…`。
+- 新增 `scripts/organic-sources/batch-2.json`：只含检查通过的 30 条；保留来源 `inventoryId`、canonical isomeric SMILES、InChIKey、原子映射、每环 aromaticRings、坐标生成参数和 `availableViews`。生成器仍以 RDKit 2026.09.3、ETKDGv3 seed 42 + MMFF94 maxIters 600 固化坐标。
+- 校验：`pnpm validate:data` 通过（11 个旧模型 + 19 个首批 + 30 个第二批 = 60 个上线模型；`Organic species check passed — 49 reviewed records.`）；`pnpm typecheck`、`pnpm build` 通过。
+- 浏览器：目录 60 条 = 已有基础模型 11 + 第二章 烃 19 + 第三章 烃的衍生物 30；第二阶段 30 个新物种页逐条打开并切换 3 个声明视图（90 次），旧 30 条回归通过；单 canvas、console 0、无横向溢出。
+- GitHub Release：<https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/tag/v1.6.0>
+- 线上网站：<https://anluoyunxing.github.io/vsepr-diagnosis-lab/>
 
 ## [1.5.0] - 2026-12-27
 
