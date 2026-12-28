@@ -1,6 +1,41 @@
 # 更新日志
 
-本项目遵循语义化版本号。当前版本为 **v1.3.0**。
+本项目遵循语义化版本号。当前版本为 **v1.4.0**。
+
+## [1.4.0] - 2026-12-27
+
+### 通用有机物种契约（本次未新增教材物种）
+
+- **模型库仍是原有 11 个分子**；本版本发布的是通用有机物种的数据底座、分子目录与搜索、校验器修复。`ORGANIC_SPECIES` 保持为空，教材物种须经清单核销、逐条审校后分批录入。
+- 新增共享结构类型 `StructureViewData`：3D 舞台可接受没有单中心 VSEPR、没有分子间场景的有机结构；`imf` 改为可选能力，无可靠两副本场景时不显示「分子间」按钮/视图。
+- 元素扩展 `Cl / Br / I / P`（补全名称、颜色、云色、键色、球半径与范德华半径及价态校验）。
+- 芳香环由全局 `isAromatic` 改为 `aromaticRings` 每环声明（`atomIndices / center / normal / radius`）；苯迁移为等价环数据，球棍与电子云渲染按环数据画离域环。支持多个芳香环。
+- 新增 `OrganicSpeciesData` 契约：`kind`（`molecule / ion / repeat-unit / fragment`）、章/节、family、functionalGroups、textbookRefs、availableViews、可选 `vseprCenters[]`、summary、stereo；同时记录 `smiles`、`structureSource`、覆盖全部原子的 `atomMapping`、`coordinateGenerator`（工具/版本/参数/seed）、`reviewStatus`，SMILES 不作为唯一事实来源。
+- `ModeSwitch` 支持显式 `availableViews` 能力列表；`LonePair.centerAtomIndex` 支持多中心孤对的归属；`MoleculeStage` 按每个孤对的中心定位。
+- 新增通用有机物种页 `OrganicSpeciesSection` 与结构概览卡 `SpeciesOverviewCard`：没有 VSEPR 时不伪造诊断单；`repeat-unit / fragment` 明确标注不是完整分子；只显示声明的视图。当前没有正式有机数据，因此公共目录只展示旧 11 个模型。
+- `MoleculeId` 放宽为字符串别名；新的有机物种 id 由数据集校验唯一性，`#/molecule/<id>` 路由可解析 organic id。
+
+### 教材分子目录与搜索
+
+- 首页旧的 11 个平铺按钮换成「正在看 X｜教材分子目录」收起态触发条：桌面为居中弹层，手机为底部抽屉（92dvh）。可按章、节、官能团筛选；支持名称、别名、化学式、类别搜索；计数实时计算。
+- 目录只收旧 11 个（中立分组「已有基础模型」，清单未核销前不硬塞章节）与 `reviewStatus === 'reviewed'` 的有机物种；`draft / machine-checked` 不进公共目录。教材新物种数据尚未录入。
+- 键盘与无障碍：焦点陷阱、Esc、↑↓ / Enter、`aria-current` / `aria-pressed` / `aria-live`；手机打开聚焦 dialog（不自动弹键盘）；选中后焦点回触发条、body 滚动恢复；打开/关闭保留滚动位置。
+- 顶部即时搜索改读公共目录（旧 11 + reviewed 有机），覆盖名称、别名、分子式、类别、官能团；选择 organic 结果进入其 `#/molecule/<id>` 通用物种页，legacy 结果仍在原工作台更新；不写浏览器存储。
+- 手机 390×844 触发条 52px、完整 viewer（含 caption）留在首屏；1280×800 触发条 56px、完整 viewer 在首屏。整页仍只有一个 WebGL canvas。
+
+### 校验器扩展与修复
+
+- `validate:data` 扩展：新元素、芳香环（索引/中心/法向量/半径）、每物种 kind/章节/family/functionalGroups/textbookRefs、溯源字段（SMILES/来源/原子映射/生成器/审校状态）、视图能力、可选多中心 VSEPR、重复单元/片段必须说明不是完整单分子等。
+- 旧 11 个分子与有机物种共用同一份 IMF 校验（副本、接触端点、距离、氢键 H↔N/O/F、取向力两端投影异号）。修复畸形 `scene.copies` / 端点导致的异常：长度不为 2、缺字段、`origin/target/rotation`、原子坐标或偶极向量非法时，只输出记录级错误并跳过几何计算，不抛 TypeError。
+- 修复 `aromaticRings` 中 null / 非对象条目和 `copies/contacts` null 项造成的 validator 崩溃。
+
+### 验证与发布
+
+- 发布前本地 `pnpm validate:data`（11 个分子）、`pnpm typecheck`、`pnpm build` 通过。
+- 真实浏览器回归：1280×800 与 390×844 目录收起/打开、筛选、搜索、键盘选择、焦点返回、Esc、单 canvas、无横向溢出、console error=0；旧 11 个分子 × 4 视图切换无回归。
+- 曾用临时 RDKit 压力夹具（不提交、不进入 `ORGANIC_SPECIES`）验证 Cl/Br/I、取代/多环芳烃、多中心多官能团、手性氨基酸、糖环、repeat-unit、fragment 的契约与渲染；恢复空数据后再次通过校验与构建。
+- GitHub Release：<https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/tag/v1.4.0>
+- 线上网站：<https://anluoyunxing.github.io/vsepr-diagnosis-lab/>
 
 ## [1.3.0] - 2026-12-27
 

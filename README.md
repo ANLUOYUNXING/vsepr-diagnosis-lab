@@ -2,9 +2,11 @@
 
 面向高中化学「有机化学基础」与「物质结构与性质」的交互式 3D 学习网页。首版为纯前端、无需登录的单页站点，重点解决“空间结构抽象、只能死记构型”的学习痛点。
 
-**当前版本：v1.3.0（一个连续 3D 工作台 + 数据声明的分子间场景）** · [GitHub Release](https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/tag/v1.3.0) · [更新日志](CHANGELOG.md)
+**当前版本：v1.4.0（通用有机物种契约 + 教材分子目录）** · [GitHub Release](https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/tag/v1.4.0) · [更新日志](CHANGELOG.md)
 
-> v1.3.0 把主页收束为一个**共享状态的 3D 工作台**：首屏就是可拖动模型（手机 390×844 一屏内完整可见），旧的首屏迷你预览台已合并进正式工作台，页面只保留一个 WebGL 实例。`imf.scene` 以数据声明 11 个分子的分子间场景与接触端点，`validate:data` 同步校验；正文对比度提高到 5.44:1，装饰性英文小字与巨型水印已移除。
+> v1.4.0 发布**通用有机物种数据底座与教材分子目录**：首页分子条改为「正在看 X｜教材分子目录」的收起态触发条，桌面弹层 / 手机底部抽屉，可按章、节、官能团筛选并用名称、别名、分子式搜索；顶部搜索也读取同一份目录数据。新增 `OrganicSpeciesData` 契约（可选多中心 VSEPR / IMF、按环声明的芳香环、Cl/Br/I/P 元素、来源与审校状态、可用视图）和通用物种页兜底；校验器同步扩展并修复畸形 IMF 输入导致的崩溃。**本次没有新增教材化合物**：`ORGANIC_SPECIES` 仍为空，模型库仍为原有 11 个分子，目录中只有中立的「已有基础模型」组。
+
+> v1.3.0 曾把主页收束为一个**共享状态的 3D 工作台**：首屏就是可拖动模型（手机 390×844 一屏内完整可见），页面只保留一个 WebGL 实例。`imf.scene` 以数据声明 11 个分子的分子间场景与接触端点；正文对比度提高到 5.44:1，装饰性英文小字与巨型水印已移除。
 
 > v1.2.0 在站点顶部加入**无历史记录的即时搜索**（11 个已有分子，可按名称 / 分子式 / 构型搜索，键盘可操作），并为每个分子提供**可分享的独立展示页**：`https://anluoyunxing.github.io/vsepr-diagnosis-lab/#/molecule/<id>`（如 `#/molecule/ch2o`、`#/molecule/h2o`）。搜索和专属页自动从 `MOLECULES` 数据派生，无需手动索引。
 
@@ -56,7 +58,9 @@
 
 - **11 个精选分子**：CH₄、C₂H₄、C₂H₂、C₆H₆、H₂O、NH₃、CO₂、SO₂、BF₃、SF₆、**甲醛 CH₂O**。
 - **一个连续 3D 工作台（v1.3.0）**：首屏从上到下为短标题 → 分子选择条 → 可拖动模型 → 结构诊断单；首屏、分子条与诊断单共用同一套状态。手机 390×844 不滚动即可看到完整模型并拖动；整页只有一个 WebGL canvas。
-- **顶部即时搜索（无搜索历史）**：按名称、分子式（`H₂O` / `H2O` / `h2o` 等价）、构型或分类搜索现有 11 个分子；支持 `↑↓` / `Enter` / `Esc` 和点击；不写 localStorage / sessionStorage，也不把输入写进 URL。聚焦空输入框显示全部 11 个模型。
+- **教材分子目录（v1.4.0）**：点击「正在看 X｜教材分子目录」打开目录；桌面为居中弹层，手机为底部抽屉（92dvh）。按章、节、官能团筛选，按名称 / 别名 / 分子式搜索；计数实时从数据计算。当前只展示旧 11 个模型的中立组「已有基础模型」，尚未录入正式教材新物种。
+- **通用有机物种契约（v1.4.0，数据底座）**：`OrganicSpeciesData` 支持 `molecule / ion / repeat-unit / fragment`、按环声明的 `aromaticRings`、可选多中心 `vseprCenters[]` 与可选 IMF、`availableViews`、教材出处、SMILES、结构来源、原子映射、坐标生成器版本与审校状态。没有 VSEPR 的有机物种走通用结构卡与共享 3D 舞台，不伪造单中心结论；`ORGANIC_SPECIES=[]`，待教材清单核销后分批录入。
+- **顶部即时搜索（无搜索历史）**：读取公共目录数据（旧 11 + reviewed 有机），按名称、别名、分子式、官能团或类别搜索；支持 `↑↓` / `Enter` / `Esc` 和点击；不写 localStorage / sessionStorage，也不把输入写进 URL。
 - **每个分子一个专属展示页**：`#/molecule/<id>`，只显示该分子的 3D Workbench 和完整诊断单；有返回全部模型、复制专属链接、上一个 / 下一个分子导航；直接访问、刷新、分享链接、浏览器前进后退均可用；页面标题随分子变化。主页诊断单底部有「单独打开该分子的专属展示页」入口。
 - **4 种可视化模型**：
   - 球棍模型：球体、化学键、键角、孤对电子、偶极矩。
@@ -98,7 +102,7 @@ pnpm preview
 ## 部署、长期使用与更新
 
 - **正式站点**：GitHub Pages，地址 <https://anluoyunxing.github.io/vsepr-diagnosis-lab/>；仓库 <https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab>。
-- **当前版本**：`v1.3.0`。Git 标签、Release、网站页脚与 `package.json` 版本号保持一致；查看 [Release v1.3.0](https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/tag/v1.3.0) 和 [CHANGELOG.md](CHANGELOG.md)。
+- **当前版本**：`v1.4.0`。Git 标签、Release、网站页脚与 `package.json` 版本号保持一致；查看 [Release v1.4.0](https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/tag/v1.4.0) 和 [CHANGELOG.md](CHANGELOG.md)。
 - **自动部署工作流**：`.github/workflows/deploy.yml`。每次 push 到 `main` 或手动触发 `workflow_dispatch` 时，GitHub Actions 会依次执行 `pnpm install --frozen-lockfile`、`pnpm validate:data`、`pnpm typecheck`、`pnpm build`，然后上传 Pages 构建产物并部署。
 - **日常更新**：
 
@@ -130,8 +134,10 @@ pnpm preview
 │  ├─ components/
 │  │  ├─ Header.tsx / Footer.tsx
 │  │  ├─ MoleculeSearch.tsx     # 顶部即时搜索（无历史记录）
+│  │  ├─ MoleculeCatalog.tsx / .css # 教材分子目录触发条 + 桌面弹层 / 手机底部抽屉
+│  │  ├─ OrganicSpeciesSection.tsx # 通用有机物种页（按 availableViews 渲染）
+│  │  ├─ SpeciesOverviewCard.tsx   # 无单中心 VSEPR 时的通用结构卡
 │  │  ├─ MoleculePageHeading.tsx # 分子专属页标题与复制链接
-│  │  ├─ Hero.tsx
 │  │  ├─ LabSection.tsx         # 主页分子库 + 专属页 Workbench
 │  │  ├─ MethodSection.tsx
 │  │  ├─ QuizSection.tsx
@@ -139,8 +145,10 @@ pnpm preview
 │  │  └─ ui.tsx                 # 模式切换、VSEPR 记号、图例等
 │  ├─ data/
 │  │  ├─ molecules.ts           # 11 个分子的坐标、键、构型与诊断文案
+│  │  ├─ organicSpecies.ts      # OrganicSpeciesData 契约与 ORGANIC_SPECIES（当前为空）
 │  │  └─ quiz.ts                # 5 道诊断题
 │  ├─ lib/
+│  │  ├─ catalog.ts             # 目录数据整形、章节 / 官能团 / 搜索筛选
 │  │  └─ moleculeRoutes.ts      # 搜索匹配 + 分子专属 hash 路由
 │  ├─ App.tsx
 │  ├─ main.tsx
@@ -167,6 +175,7 @@ pnpm preview
 - 调整题库：编辑 `src/data/quiz.ts` 的 `QUIZ_QUESTIONS`。
 - 调整视觉样式：主要变量在 `src/styles.css` 顶部的 `:root` 中。
 - 调整 3D 表现：渲染逻辑在 `src/components/MoleculeStage.tsx` 中，围绕 `buildContent`、`buildCloudBody`、`buildIntermolecularScene` 等函数组织。
+- 录入教材有机物种：先核销教材清单并完成审校，再按 `OrganicSpeciesData` 写入 `src/data/organicSpecies.ts` 的 `ORGANIC_SPECIES`（当前为空；本轮发布未录）。只有 `reviewStatus === 'reviewed'` 的记录会进入公共目录。
 
 ### 录入一个新分子的完整流程（Skill）
 
@@ -227,6 +236,7 @@ pnpm preview
 - v1.1.0 甲醛 CH₂O 校验：`pnpm validate:data` 11 个分子通过（H—C—H 坐标 119.99°，理想 120°，容差内）；球棍、电子云、空间填充、分子间（专属取向力示意：Oδ−···Hδ+ 两端）均逐一截图检查；诊断单特征键角、sp²、AX₃、偶极标签与手机 390px 布局正常，无控制台错误/4xx。新增 skill 与案例见 [新增分子案例-甲醛](docs/新增分子案例-甲醛.md)。
 - v1.2.0 顶部搜索与专属页校验：1440 / 1200 / 1024 / 1000 / 961 / 960 / 820 / 700 / 681 / 680 / 560 / 430 / 390 / 360 / 320px 的 Header 无重叠、无横向溢出（品牌、搜索、导航、CTA 各区域边界已测量）；搜索只匹配现有分子库且 `localStorage.length=0`、`sessionStorage.length=0`；点击结果或键盘 Enter 进入 `#/molecule/<id>`；直接 URL 加载、刷新、剪贴板复制、上一/下一、返回全部模型与 `#lab` 滚动、浏览器后退均通过；`title`、诊断单、四视图、手机专属页布局均正常，无 console error / pageerror / 4xx。
 - v1.3.0 单一工作台与数据声明校验：`node scripts/validate-molecules.mjs` 通过（11 个分子，新增 imf.scene 的副本/接触索引/距离/H 键与偶极两端检查）；`tsc -b` 与 `vite build` 通过。真实浏览器 390×844：canvas=1，舞台 y=440–810 完整在首屏内，无横向溢出、0 条 console error；点 NH₃ 后诊断单 aria-label 为「氨的结构诊断单」，aria-pressed 仍为 NH₃，canvas=1；拖动前后截图哈希不同；1280×800 下舞台 y=417–777 完整在首屏；320/360/390/430/680/768/1024/1366/1440 宽度无横向溢出；11 个分子在「分子间」视图轮播正常，SO₂ 的取向力虚线为 Sδ+ → 两个 Oδ−。
+- v1.4.0 通用有机物种契约与目录：`pnpm validate:data`（11 个分子）、`pnpm typecheck`、`pnpm build` 通过；真实浏览器 1280×800 / 390×844 下新目录触发条、桌面弹层 / 手机底部抽屉、搜索与筛选、键盘选择 / Esc / 焦点返回、单 canvas、无横向溢出、console error=0；旧 11 个分子 × 4 视图切换无回归。`ORGANIC_SPECIES=[]`，未录任何未核销教材物种；输入校验对畸形 IMF 向量只报错不崩溃。
 
 ![手机端（顶部搜索 + 3D 模型）](docs/preview-mobile.png)
 
