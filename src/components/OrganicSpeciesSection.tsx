@@ -90,6 +90,29 @@ export function OrganicSpeciesSection({ species }: { species: OrganicSpeciesData
               `${species.formula} 的交互式结构模型${viewModes.length > 0 ? `，支持${viewModes.map((view) => VIEW_MODE_LABEL[view]).join(' / ')}视图` : ''}。`}
           </p>
         </div>
+        {(species.stereoStatus === 'unspecified' || (species.kind === 'repeat-unit' && species.repeatUnit) || species.kind === 'fragment') && (
+          <div className="species-disclosure-notes">
+            {species.stereoStatus === 'unspecified' && (
+              <p className="species-disclosure-note" role="note">
+                <strong>立体化学未指定</strong>
+                {species.stereoNote ?? '教材没有指定该分子的手性/顺反构型；这里只展示未指定构型的键线式，不生成三维模型。'}
+              </p>
+            )}
+            {species.kind === 'repeat-unit' && species.repeatUnit && (
+              <p className="species-disclosure-note" role="note">
+                <strong>重复单元 · 不代表完整高分子</strong>
+                {species.repeatUnit.bracketLabel}
+                {species.repeatUnit.note ? ` ${species.repeatUnit.note}` : ' 仅表示高分子的重复单元，省略了端基与聚合度。'}
+              </p>
+            )}
+            {species.kind === 'fragment' && (
+              <p className="species-disclosure-note" role="note">
+                <strong>示意片段 · 不代表完整生物大分子</strong>
+                {species.summary || '这里只展示生物大分子的示意片段，不是完整的蛋白质或核酸。'}
+              </p>
+            )}
+          </div>
+        )}
 
         <div className="workbench" id="workbench">
           <div className="lab-viewer" ref={viewerRef}>

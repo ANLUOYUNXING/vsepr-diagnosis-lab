@@ -59,6 +59,7 @@ const allowedValences = {
   Br: [1],
   I: [1],
   P: [3, 5],
+  Si: [4],
 };
 
 /** Shared aromatic-ring checks for both legacy VSEPR molecules and new organic species. */
@@ -395,12 +396,15 @@ for (const [index, species] of ORGANIC_SPECIES.entries()) {
   check(typeof species.smiles === 'string' && species.smiles.trim().length > 0, p('smiles 必须是非空 canonical isomeric SMILES'));
   check(typeof species.structureSource === 'string' && species.structureSource.trim().length > 0, p('structureSource 必须写明结构来源（页码/图号/审校）'));
   check(['draft', 'machine-checked', 'reviewed'].includes(species.reviewStatus), p('reviewStatus 不合法'));
-  const generator = species.coordinateGenerator;
-  check(generator && typeof generator.tool === 'string' && generator.tool.length > 0, p('coordinateGenerator.tool 不能为空'));
-  check(generator && typeof generator.version === 'string' && generator.version.length > 0, p('coordinateGenerator.version 不能为空'));
-  if (generator?.seed !== undefined) check(Number.isInteger(generator.seed), p('coordinateGenerator.seed 必须是整数'));
-  if (generator?.method !== undefined) check(typeof generator.method === 'string' && generator.method.length > 0, p('coordinateGenerator.method 必须是非空字符串'));
-  if (generator?.params !== undefined) check(typeof generator.params === 'string' && generator.params.length > 0, p('coordinateGenerator.params 必须是非空字符串'));
+  const skeletalOnly = Array.isArray(species.availableViews) && species.availableViews.length === 1 && species.availableViews[0] === 'skeletal';
+  if (!skeletalOnly) {
+    const generator = species.coordinateGenerator;
+    check(generator && typeof generator.tool === 'string' && generator.tool.length > 0, p('coordinateGenerator.tool 不能为空'));
+    check(generator && typeof generator.version === 'string' && generator.version.length > 0, p('coordinateGenerator.version 不能为空'));
+    if (generator?.seed !== undefined) check(Number.isInteger(generator.seed), p('coordinateGenerator.seed 必须是整数'));
+    if (generator?.method !== undefined) check(typeof generator.method === 'string' && generator.method.length > 0, p('coordinateGenerator.method 必须是非空字符串'));
+    if (generator?.params !== undefined) check(typeof generator.params === 'string' && generator.params.length > 0, p('coordinateGenerator.params 必须是非空字符串'));
+  }
   check(Array.isArray(species.availableViews) && species.availableViews.length > 0, p('availableViews 至少声明一个可用视图'));
   if (Array.isArray(species.availableViews)) {
     check(species.availableViews.every((view) => ['skeletal', 'ball-stick', 'space-filling', 'cloud', 'intermolecular'].includes(view)), p('availableViews 含未知视图'));
@@ -431,6 +435,46 @@ for (const [index, species] of ORGANIC_SPECIES.entries()) {
     check(typeof species.summary === 'string' && species.summary.length > 0, p('repeat-unit / fragment 必须写 summary，明确说明不是完整单分子'));
   }
   if (species.charge !== undefined) check(Number.isInteger(species.charge), p('charge 必须是整数'));
+  const unspecified = species.stereoStatus === 'unspecified';
+  if (species.stereoStatus !== undefined) check(unspecified, p('stereoStatus 目前只允许 unspecified'));
+  if (unspecified) {
+    check(skeletalOnly, p('stereoStatus=unspecified 的记录必须严格 availableViews=[skeletal]'));
+    check(kind === 'molecule', p('stereoStatus=unspecified 只能用于 molecule（repeat-unit/fragment另有规则）'));
+    check(typeof species.stereoNote === 'string' && species.stereoNote.trim().length > 0, p('stereoStatus=unspecified 必须写 stereoNote'));
+    check(!/[@/\\]/.test(species.smiles), p('stereoStatus=unspecified 的 SMILES 不得含 @ / \\ 立体描述符'));
+  }
+  if (kind === 'repeat-unit' || kind === 'fragment') {
+    check(skeletalOnly, p(`${kind} 必须严格 availableViews=[skeletal]`));
+  }
+
+  // 2D-only records: stereo-unspecified small molecules and honest polymer
+  // repeat units. They must not carry 3D coordinates or a coordinate generator.
+  if (skeletalOnly) {
+    check(['molecule', 'ion', 'repeat-unit', 'fragment'].includes(kind), p('skeletal-only 记录只允许 molecule/ion/repeat-unit/fragment'));
+    check(Array.isArray(species.atoms) && species.atoms.length === 0, p('skeletal-only 记录不得携带三维原子/坐标（atoms 必须为空）'));
+    check(Array.isArray(species.bonds) && species.bonds.length === 0, p('skeletal-only 记录不得携带三维键（bonds 必须为空）'));
+    check(!species.coordinateGenerator, p('skeletal-only 记录不得带 coordinateGenerator'));
+    check(!Array.isArray(species.atomMapping) || species.atomMapping.length === 0, p('skeletal-only 记录的 atomMapping 必须为空/省略'));
+    check((species.vseprCenters ?? []).length === 0, p('skeletal-only 记录不得带 vseprCenters'));
+    check((species.aromaticRings ?? []).length === 0, p('skeletal-only 记录不得带 aromaticRings'));
+    check((species.stereo ?? []).length === 0, p('skeletal-only 记录不得带 stereo 标记'));
+    check((species.angles ?? []).length === 0 && (species.lonePairs ?? []).length === 0, p('skeletal-only 记录不得带 angles/lonePairs'));
+    check(!species.imf && !species.cameraDirection && !species.viewLimits, p('skeletal-only 记录不得带三维视图字段'));
+    if (kind === 'molecule') {
+      check(species.stereoStatus === 'unspecified', p('skeletal-only molecule 必须声明 stereoStatus=unspecified'));
+      check(typeof species.stereoNote === 'string' && species.stereoNote.trim().length > 0, p('stereoStatus=unspecified 必须写 stereoNote'));
+    }
+    if (kind === 'repeat-unit') {
+      check(typeof species.repeatUnit === 'object' && species.repeatUnit !== null, p('repeat-unit 必须带 repeatUnit'));
+      if (species.repeatUnit) {
+        check(typeof species.repeatUnit.openBondSmiles === 'string' && species.repeatUnit.openBondSmiles.length > 0, p('repeatUnit.openBondSmiles 不能为空'));
+        check(species.repeatUnit.openBondSmiles === species.smiles, p('repeatUnit.openBondSmiles 应与 smiles 一致'));
+        check(typeof species.repeatUnit.bracketLabel === 'string' && species.repeatUnit.bracketLabel.length > 0, p('repeatUnit.bracketLabel 不能为空'));
+        if (species.repeatUnit.note !== undefined) check(typeof species.repeatUnit.note === 'string' && species.repeatUnit.note.length > 0, p('repeatUnit.note 必须非空'));
+      }
+    }
+    continue;
+  }
 
   const { atoms, bonds } = species;
   check(Array.isArray(atoms) && atoms.length >= 2, p('至少需要 2 个原子'));
@@ -506,6 +550,10 @@ for (const [index, species] of ORGANIC_SPECIES.entries()) {
         .reduce((sum, bond) => sum + bond.order, 0);
       const allowed = [...(allowedValences[atom.element] ?? [])];
       if (aromaticAtoms.has(atomIndex) && atom.element === 'C') allowed.push(3);
+      // Aromatic N may be pyridine-like (two aromatic bonds, no H) or
+      // pyrrole-like ([nH], two aromatic bonds plus an implicit H). Both are
+      // normal reviewed heteroaromatic purines/pyrimidines/nucleosides.
+      if (aromaticAtoms.has(atomIndex) && atom.element === 'N') allowed.push(2, 3);
       // Charge-separated Lewis forms used by the reviewed textbook records:
       // nitro N+ has four bonds, O− has one bond. Any other unusual charged
       // valence still fails until explicitly reviewed and added here.

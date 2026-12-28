@@ -106,8 +106,8 @@ export interface OrganicSpeciesData extends StructureViewData {
   /** Human-verifiable structural provenance (textbook page/figure; reviewer). */
   structureSource: string;
   /** Maps the frozen atom array to the canonical SMILES atoms. */
-  atomMapping: AtomMappingEntry[];
-  coordinateGenerator: CoordinateGenerator;
+  atomMapping?: AtomMappingEntry[];
+  coordinateGenerator?: CoordinateGenerator;
   reviewStatus: ReviewStatus;
   /** Views this record is allowed to offer. Legacy MoleculeData implies all four. */
   availableViews: ViewMode[];
@@ -121,6 +121,20 @@ export interface OrganicSpeciesData extends StructureViewData {
   /** true = the entry is an illustrative fragment rather than a complete molecule. */
   summary?: string;
   stereo?: SpeciesStereoLabel[];
+  /**
+   * The textbook does not specify every stereogenic element (chirality and/or
+   * E/Z). Such a record is shown only as an unspecified bond-line formula:
+   * `availableViews` is exactly `['skeletal']`, `atoms`/`bonds` stay empty,
+   * and the page must display `stereoNote` before the formula.
+   */
+  stereoStatus?: 'unspecified';
+  stereoNote?: string;
+  /**
+   * A polymer repeat unit (kind === 'repeat-unit'), not a complete molecule.
+   * The open valences are represented by wildcard atoms in `smiles`; the
+   * bracketed label is shown alongside the bond-line depiction.
+   */
+  repeatUnit?: { openBondSmiles: string; bracketLabel: string; note?: string; chainAtoms?: string };
   charge?: number;
   vseprCenters?: VseprCenter[];
   /** Optional annotation marks for declared centres. */

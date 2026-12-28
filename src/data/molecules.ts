@@ -1,4 +1,4 @@
-export type ElementSymbol = 'H' | 'C' | 'N' | 'O' | 'F' | 'B' | 'S' | 'Cl' | 'Br' | 'I' | 'P';
+export type ElementSymbol = 'H' | 'C' | 'N' | 'O' | 'F' | 'B' | 'S' | 'Cl' | 'Br' | 'I' | 'P' | 'Si';
 
 export type Vec3 = [number, number, number];
 
@@ -110,6 +110,14 @@ export const ELEMENTS: Record<ElementSymbol, ElementInfo> = {
     bondColor: '#F2A26D',
     ballRadius: 0.52,
     vdwRadius: 1.8,
+  },
+  Si: {
+    name: '硅',
+    color: '#7D8C93',
+    cloudColor: '#B8CAD1',
+    bondColor: '#C4D2D7',
+    ballRadius: 0.58,
+    vdwRadius: 2.1,
   },
 };
 

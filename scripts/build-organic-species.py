@@ -19,6 +19,7 @@ import hashlib
 import json
 import math
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -29,6 +30,9 @@ SUBSCRIPT = str.maketrans("0123456789", "₀₁₂₃₄₅₆₇₈₉")
 FIELDS_PASSTHROUGH = (
     "aliases",
     "stereo",
+    "stereoStatus",
+    "stereoNote",
+    "repeatUnit",
     "summary",
     "charge",
     "section",
@@ -64,6 +68,13 @@ def bump_formula(formula: str) -> str:
 def normalise_formula(value: str) -> str:
     return bump_formula(value).replace(" ", "")
 
+def formula_counts(value: str) -> dict[str, int]:
+    """Element counts: accept any conventional ordering (COCl2 vs CCl2O)."""
+    counts: dict[str, int] = {}
+    for symbol, number in re.findall(r"([A-Z][a-z]?)(\d*)", normalise_formula(value)):
+        counts[symbol] = counts.get(symbol, 0) + (int(number) if number else 1)
+    return counts
+
 
 def canonical_smiles(Chem, smiles: str) -> tuple[str, object]:
     parsed = Chem.MolFromSmiles(smiles)
@@ -83,10 +94,61 @@ def canonical_smiles(Chem, smiles: str) -> tuple[str, object]:
 def generate(record: dict, seed: int, Chem, rdBase, AllChem, rdMolDescriptors, rdInchi) -> dict:
     smiles, base = canonical_smiles(Chem, record["smiles"])
     computed_formula = rdMolDescriptors.CalcMolFormula(base)
-    if "formula" in record and normalise_formula(record["formula"]) != computed_formula:
-        raise ValueError(
-            f"{record['id']}: source formula {record['formula']!r} != RDKit formula {computed_formula!r}"
-        )
+    kind = record["kind"]
+    views = record["availableViews"]
+    skeletal_only = views == ["skeletal"]
+    unspecified = record.get("stereoStatus") == "unspecified"
+    if (unspecified or kind in ("repeat-unit", "fragment")) and not skeletal_only:
+        raise ValueError(f"{record['id']}: unspecified stereo / repeat-unit / fragment records must be skeletal-only")
+    if skeletal_only and kind == "molecule" and not unspecified:
+        raise ValueError(f"{record['id']}: skeletal-only molecule must declare stereoStatus='unspecified'")
+    if unspecified and any(char in smiles for char in "@/\\"):
+        raise ValueError(f"{record['id']}: stereo-unspecified SMILES must not contain stereodescriptors @ / \\")
+    if kind == "repeat-unit":
+        repeat_unit = record.get("repeatUnit")
+        if not isinstance(repeat_unit, dict) or repeat_unit.get("openBondSmiles") != smiles:
+            raise ValueError(f"{record['id']}: repeat-unit must have repeatUnit.openBondSmiles equal to canonical smiles")
+        if "*" not in smiles or not record.get("formula"):
+            raise ValueError(f"{record['id']}: repeat-unit must use open-valence '*' SMILES and carry an explicit formula")
+    if kind in ("molecule", "ion"):
+        if "formula" in record and formula_counts(record["formula"]) != formula_counts(computed_formula):
+            raise ValueError(
+                f"{record['id']}: source formula {record['formula']!r} != RDKit formula {computed_formula!r}"
+            )
+        formula = display_formula(computed_formula)
+    else:
+        # Repeat units / fragments carry a representative formula such as
+        # (C2H3Cl)ₙ; the wildcard-capped RDKit molecule is a drawing device.
+        formula = display_formula(record.get("formula", computed_formula))
+
+    if skeletal_only:
+        # A stereo-unspecified or repeat-unit record intentionally has no
+        # three-dimensional model: never compute/retain coordinates for it.
+        out = {
+            "id": record["id"],
+            "name": record["name"],
+            "formula": formula,
+            "kind": kind,
+            "chapter": record["chapter"],
+            "section": record.get("section", ""),
+            "family": record["family"],
+            "functionalGroups": record["functionalGroups"],
+            "textbookRefs": record["textbookRefs"],
+            "summary": record.get("summary", ""),
+            "smiles": smiles,
+            "structureSource": record["structureSource"],
+            "reviewStatus": record["reviewStatus"],
+            "availableViews": views,
+            "atoms": [],
+            "bonds": [],
+        }
+        for field in FIELDS_PASSTHROUGH:
+            if field in record and record[field] not in ("", None, []):
+                out[field] = record[field]
+        return out
+
+    if kind not in ("molecule", "ion"):
+        raise ValueError(f"{record['id']}: {kind} records must be skeletal-only (availableViews=['skeletal'])")
     inchi_key = rdInchi.MolToInchiKey(base)
     if not inchi_key:
         raise RuntimeError(f"{record['id']}: failed to compute InChIKey")
@@ -95,12 +157,21 @@ def generate(record: dict, seed: int, Chem, rdBase, AllChem, rdMolDescriptors, r
     params = AllChem.ETKDGv3()
     params.randomSeed = seed
     code = AllChem.EmbedMolecule(mol, params)
-    if code != 0:
-        raise RuntimeError(f"{record['id']}: EmbedMolecule failed ({code})")
     method = "ETKDGv3"
+    if code != 0:
+        # Very large flexible molecules (e.g. triglycerides) can exhaust the
+        # standard distance-geometry starts. Retry deterministically with a
+        # random coordinate initialisation before declaring failure.
+        params.useRandomCoords = True
+        params.maxIterations = 200
+        code = AllChem.EmbedMolecule(mol, params)
+        if code != 0:
+            raise RuntimeError(f"{record['id']}: EmbedMolecule failed ({code})")
+        method = "ETKDGv3 randomCoords + MMFF94 maxIters=600"
     if AllChem.MMFFHasAllMoleculeParams(mol):
         code = AllChem.MMFFOptimizeMolecule(mol, maxIters=600)
-        method += " + MMFF94 maxIters=600"
+        if "MMFF94" not in method:
+            method += " + MMFF94 maxIters=600"
         if code not in (0, 1):
             raise RuntimeError(f"{record['id']}: MMFFOptimizeMolecule failed ({code})")
     else:
@@ -163,7 +234,7 @@ def generate(record: dict, seed: int, Chem, rdBase, AllChem, rdMolDescriptors, r
     out = {
         "id": record["id"],
         "name": record["name"],
-        "formula": display_formula(computed_formula),
+        "formula": formula,
         "kind": record["kind"],
         "chapter": record["chapter"],
         "section": record.get("section", ""),

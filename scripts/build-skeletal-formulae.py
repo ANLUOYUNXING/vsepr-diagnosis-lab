@@ -41,11 +41,14 @@ LEGACY_ORGANIC = [
 
 # Bright, stage-aware element colours (RDKit RGB values, 0..1).
 ATOM_PALETTE = {
+    0: (0.85, 0.955, 0.36, 1.0),     # * open-valence marker for repeat units
     1: (0.965, 0.945, 0.898, 1.0),   # H
     6: (0.886, 0.914, 0.835, 1.0),   # C / carbon skeleton
     7: (0.616, 0.722, 1.0, 1.0),     # N
     8: (1.0, 0.592, 0.506, 1.0),     # O
     9: (0.541, 0.875, 0.627, 1.0),   # F
+    11: (0.72, 0.76, 1.0, 1.0),      # Na
+    14: (0.68, 0.78, 0.79, 1.0),     # Si
     15: (0.953, 0.647, 0.337, 1.0),  # P
     16: (0.965, 0.831, 0.349, 1.0),  # S
     17: (0.424, 0.835, 0.58, 1.0),   # Cl
@@ -182,14 +185,16 @@ def main() -> int:
         for record in source.get("records", []):
             if record.get("reviewStatus") != "reviewed":
                 raise SystemExit(f"{source_path.name}: record {record.get('id')} is not reviewed; refusing to generate")
-            organic.append((record["id"], record["name"], record["smiles"]))
+            organic.append((record["id"], record["name"], record["smiles"], record.get("kind", "molecule")))
         inputs.append((source_path.name, raw))
 
-    ids = {item_id for item_id, _, _ in organic} | {item["id"] for item in LEGACY_ORGANIC}
+    ids = {item_id for item_id, _, _, _ in organic} | {item["id"] for item in LEGACY_ORGANIC}
     if len(ids) != len(organic) + len(LEGACY_ORGANIC):
         raise SystemExit("duplicate id between organic records and legacy organic models")
     depictions = []
-    for item_id, name, smiles in sorted(organic):
+    for item_id, name, smiles, kind in sorted(organic):
+        kind_label = "重复单元" if kind == "repeat-unit" else "示意片段" if kind == "fragment" else ""
+        alt = f"{name}{kind_label}的键线式" + ("（* 为开放端）" if kind == "repeat-unit" else "")
         depictions.append({
             "id": item_id,
             "svg": draw_skeletal(Chem, rdDepictor, rdMolDraw2D, smiles),
@@ -197,7 +202,7 @@ def main() -> int:
             "height": HEIGHT,
             "viewBox": VIEWBOX,
             "sourceSmiles": smiles,
-            "alt": f"{name}的键线式",
+            "alt": alt,
             "generator": generator,
         })
     for item in LEGACY_ORGANIC:
