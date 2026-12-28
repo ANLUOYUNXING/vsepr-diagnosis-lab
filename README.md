@@ -4,7 +4,7 @@
 
 **当前版本：v1.10.0（全书余量 126 条已核销：模型库 264）** · [GitHub Release](https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/tag/v1.10.0) · [更新日志](CHANGELOG.md)
 
-> v1.10.0 按独立审查员最终签核的 `v1.10-fullbook-candidates.review-manifest.normalized.json`（126/126 `checked`，0 returned）一次性录入**全书余量 126 个条目**，模型库由 138 增至 **264**：新增覆盖第一章 3、第二章 +9（累计 57）、第三章 +22（累计 81）、第四章 +35（累计 36）、第五章 +57（累计 76）。新增 = **49 个确定结构四视图分子 + 32 个立体未指定仅键线式小分子 + 1 个离子盐仅键线式（丙烯酸钠）+ 44 个高分子重复单元仅键线式**；糖类（葡萄糖链式/α、β-D-吡喃葡萄糖/果糖/核糖/脱氧核糖/木糖/蔗糖/麦芽糖/乳糖/木糖醇/阿斯巴甜）、氨基酸、核酸碱基/核苷/AMP/ADP/ATP、天然产物/油脂，以及 44 个 repeat-unit（含淀粉/纤维素/糖原/甲壳质/壳聚糖、加聚/缩聚/共聚习题结构等）随清单并入；具体 126 条及排除台账见 `vsepr-review/inventory/v1.10-fullbook-candidates.review-manifest.normalized.json`（work area）与 CHANGELOG。纯不命名材料、蛋白质/核酸大分子、交联网络与本次未准确建模项在 excluded（11组，不计入模型数）；**不声称全宇宙/教材每一物质，且不将排除项算已建模**。
+> v1.10.0 按独立审查员最终签核的 `v1.10-fullbook-candidates.review-manifest.normalized.json`（126/126 `checked`，0 returned）一次性录入**全书余量 126 个条目**，模型库由 138 增至 **264**：新增覆盖第一章 3、第二章 +9（累计 57）、第三章 +22（累计 81）、第四章 +35（累计 36）、第五章 +57（累计 76）。新增 = **48 个确定结构四视图分子 + 33 个立体未指定仅键线式小分子 + 1 个离子盐仅键线式（丙烯酸钠）+ 44 个高分子重复单元仅键线式**；糖类（葡萄糖链式/α、β-D-吡喃葡萄糖/果糖/核糖/脱氧核糖/木糖/蔗糖/麦芽糖/乳糖/木糖醇/阿斯巴甜）、氨基酸、核酸碱基/核苷/AMP/ADP/ATP、天然产物/油脂，以及 44 个 repeat-unit（含淀粉/纤维素/糖原/甲壳质/壳聚糖、加聚/缩聚/共聚习题结构等）随清单并入；具体 126 条及排除台账见 `vsepr-review/inventory/v1.10-fullbook-candidates.review-manifest.normalized.json`（work area）与 CHANGELOG。纯不命名材料、蛋白质/核酸大分子、交联网络与本次未准确建模项在 excluded（11组，不计入模型数）；**不声称全宇宙/教材每一物质，且不将排除项算已建模**。
 
 > v1.9.0 录入**第四批 20 个经独立复核的教材模型**，模型库由 118 个增至 **138 个**：第四章 生物大分子 1 条（甘氨酸，第二节 蛋白质）；第五章 合成高分子 19 条（第一节 合成高分子的基本方法 14：乙酸乙烯酯、4-甲基苯乙烯、丙烯酰胺、1,1-二氯乙烯、5-羟基戊酸、戊二酸、1,3-丙二醇、间苯二甲酸、1,4-丁二醇、丁二酸、1,6-己二醇、己二酸、对苯二甲酸、二氟一氯甲烷；第二节 高分子材料 5：己二胺、癸二酸、癸二胺、6-氨基己酸、对苯二胺）。20条名称、结构、SMILES、分子式与页码均经独立审查员逐页看图 checked；新模型同样默认显示键线式。清单为第4–5章首批少量候选，**不代表第4–5章或全书完成**；23条 defer 与未核销条目不进入。
 
@@ -75,13 +75,13 @@
 - **键线式数据（v1.8.0 起，v1.10.0 含 258 条）**：258 条静态键线式（253 reviewed organic + 5 legacy organic）由离线 `scripts/build-skeletal-formulae.py` 从 canonical isomeric SMILES 生成到 `src/data/skeletalFormulas.ts`；每条带 `svg`、`sourceSmiles`、`alt`、`width/height/viewBox` 与 RDKit 生成器元数据，`--check` 可复现。253 条 reviewed organic 的 `availableViews` 首位均为 `skeletal`；5 条 legacy 有机模型同样使用键线式首位。键线式单独懒加载成 chunk，不在首页首屏加载。
 - **顶部即时搜索（无搜索历史）**：读取公共目录数据（旧 11 + reviewed 有机），按名称、别名、分子式、官能团或类别搜索；支持 `↑↓` / `Enter` / `Esc` 和点击；不写 localStorage / sessionStorage，也不把输入写进 URL。
 - **每个分子一个专属展示页**：`#/molecule/<id>`；旧 11 个显示完整 VSEPR 诊断单与上一个/下一个导航，新 253 个显示共享模型舞台 + 通用结构卡（教材出处、官能团与审校说明）。直接访问、刷新、分享链接、浏览器前进后退均可用；页面标题随分子变化。
-- **可视化模型**：**258 个有机展示条目**把「键线式」排在第一位并默认选中；键线式是可缩放（100%–250%）的矢量图，不是截图。253 条 reviewed 中 176 条（含 v1.10 的 49 条）提供键线式/球棍/空间填充/电子云；其余 77 条仅键线式（32 立体未指定小分子、1 钠盐离子、44 高分子重复单元），页面在模型舞台上方明确披露。旧 11 个提供球棍、空间填充、电子云、分子间；6 个 legacy 非有机模型保持原 4 视图且不出现键线式。
+- **可视化模型**：**258 个有机展示条目**把「键线式」排在第一位并默认选中；键线式是可缩放（100%–250%）的矢量图，不是截图。253 条 reviewed 中 175 条（含 v1.10 的 48 条）提供键线式/球棍/空间填充/电子云；其余 78 条仅键线式（33 立体未指定小分子、1 钠盐离子、44 高分子重复单元），页面在模型舞台上方明确披露。旧 11 个提供球棍、空间填充、电子云、分子间；6 个 legacy 非有机模型保持原 4 视图且不出现键线式。
   - 键线式：折点与端点代表碳原子，碳上的氢通常省略；杂原子符号、多重键、环、形式电荷与已确定的顺反构型显式标出。
   - 球棍模型：球体、化学键、键角、孤对电子、偶极矩。
   - 空间填充模型：按范德华半径近似呈现。
   - 电子云模型：原子电子云、成键骨架、孤对电子云（教学示意）。
   - 分子间作用力：相邻分子的氢键、取向力或色散力示意。
-- **结构诊断单 / 通用结构卡**：旧 11 个的 VSEPR 诊断单给出记号、电子域计数、构型、杂化、键角、极性与推理过程；新 253 个不伪造单中心 VSEPR，改为通用结构卡，显示名称、式、类别、教材出处与摘要。所有推断名按 `nameStatus` 标记。v1.10 的 32 条未指定立体化学分子在页头显示「立体化学未指定」提示条，44 条 repeat-unit 显示「重复单元 · 不代表完整高分子」提示条及括号式，1 条离子盐仅键线式显示「离子」。
+- **结构诊断单 / 通用结构卡**：旧 11 个的 VSEPR 诊断单给出记号、电子域计数、构型、杂化、键角、极性与推理过程；新 253 个不伪造单中心 VSEPR，改为通用结构卡，显示名称、式、类别、教材出处与摘要。所有推断名按 `nameStatus` 标记。v1.10 的 33 条未指定立体化学分子在页头显示「立体化学未指定」提示条，44 条 repeat-unit 显示「重复单元 · 不代表完整高分子」提示条及括号式，1 条离子盐仅键线式显示「离子」。
 - **3D 操作**：拖动旋转、滚轮缩放、双击复位、全屏查看；聚焦模型后可用方向键旋转、`+` / `-` 缩放、`R` 复位。NH₃ 为防后方 H 被 N 遮挡造成误读，上下俯仰限制在标准观察区，仍可左右 360° 旋转与缩放。
 - **键线式操作**：缩放按钮 100%–250%、复位到适合窗口；放大后可在舞台内滚动查看。切回球棍等 3D 视图后，原有图层开关、复位、图例与旋转交互正常。
 - **三步诊断法**：数电子域 → 定电子对构型 → 去掉孤对看外形，并总结“孤对越多，键角越小”。
@@ -258,7 +258,7 @@ pnpm preview
 ## 已做的验证
 
 - `pnpm typecheck` 通过。
-- `pnpm validate:data` 通过：11 个旧分子的 id/顺序、键与常见价态、连通性、成键域/孤对计数、公式组成、角度标注与坐标（≤0.05°）、极性与 dipole、viewLimits 均一致；253 个已核销有机物种的章节来源、canonical SMILES/InChIKey、原子映射、坐标、芳香环、价态、视图能力与审校字段也通过（其中 77 条 skeletal-only 严格无三维坐标/生成器）。
+- `pnpm validate:data` 通过：11 个旧分子的 id/顺序、键与常见价态、连通性、成键域/孤对计数、公式组成、角度标注与坐标（≤0.05°）、极性与 dipole、viewLimits 均一致；253 个已核销有机物种的章节来源、canonical SMILES/InChIKey、原子映射、坐标、芳香环、价态、视图能力与审校字段也通过（其中 78 条 skeletal-only 严格无三维坐标/生成器）。
 - `pnpm build` 通过。
 - 使用本机 Edge 与 Playwright 做了端到端检查：
   - 首屏分子切换、四种模型切换、全屏与复位；
@@ -284,7 +284,7 @@ pnpm preview
 - v1.7.0 第三批 58 个已核销教材模型：`pnpm validate:data` 通过（11 个旧模型 + 107 个 reviewed 有机物种）、`pnpm typecheck`、`pnpm build` 通过；`scripts/build-organic-species.py --check` 通过，三来源 combined sha256 一致。真实浏览器：目录 118 条 = 已有基础模型 11 + 第二章 烃 48（第一节 20 / 第二节 14 / 第三节 14）+ 第三章 烃的衍生物 59（第一节卤代烃 18 / 第二节醇 酚 13 / 第三节醛 酮 7 / 第四节羧酸 羧酸衍生物 21）；新批 58 个物种页逐条打开并切换 3 个声明视图（174 次），旧 49 organic ×3 = 147 次、旧 11 ×4 = 44 次回归通过；单 canvas、console 0、无「分子间」按钮；1280×800 与 390×844 无横向溢出、390×844 新批 stage 下沿 ≤812；nitrobenzene/TNT 带电荷分离的 formalCharge、油酸 Z 与 1,2,4-三甲苯的 nameNote 在页面验证。
 - v1.8.0 键线式首视图：`pnpm validate:data` 通过（11 旧 + 107 reviewed + `Skeletal formula check passed — 112 depictions (107 reviewed organic + 5 legacy organic).`）、`pnpm typecheck`、`pnpm build`、两个生成器 `--check` 通过。`src/data/skeletalFormulas.ts` 由 RDKit 2026.09.3 MolDraw2DSVG + CoordGen 从 canonical isomeric SMILES 生成（107 organic + CH₄/C₂H₄/C₂H₂/C₆H₆/CH₂O；不含 6 个非有机）。真实浏览器：107 organic 默认+首位键线式、SVG 在舞台内、无 canvas、无横溢；112 有机条目手机 390×844 全部默认键线式；107 organic ×4 视图=428 次切换、legacy 5×5 + 非有机6×4=49 次切换 problems=[]；缩放 100→125→100；3D 切回 canvas1/图层恢复；首页不加载 SkeletalFormula chunk，仅打开有机页懒加载。
 - v1.9.0 第四批 20 个已核销第4–5章模型：`pnpm validate:data` 通过（11 旧 + 127 reviewed + `Organic species check passed — 127 reviewed records.` + `Skeletal formula check passed — 132 depictions (127 reviewed organic + 5 legacy organic).`）、`pnpm typecheck`、`pnpm build`、两个生成器 `--check` 通过（organic combined sha `1e828d66c726…`；skeletal input sha `68e94823f7b7…`）。真实浏览器：目录 138 条 = 已有基础模型 11 + 第二章 48 + 第三章 59 + 第四章 1（甘氨酸）+ 第五章 19（第一节 14 / 第二节 5）；20 个新物种页逐条默认键线式并完成 4 视图切换 80 checks、legacy/旧有机回归通过、手机 390×844 新 20 页无横溢且 SVG 在舞台内；旧 132 键线式含新增 20 全部覆盖。
-- v1.10.0 全书余量：`pnpm validate:data` 通过（11旧 + 253 reviewed + `Organic species check passed — 253 reviewed records.` + `Skeletal formula check passed — 258 depictions (253 reviewed organic + 5 legacy organic).`）；`pnpm typecheck`、`pnpm build`、两个生成器 `--check` 通过（organic combined sha `b033c38df173…`；skeletal input sha `90b49a9b8be9…`）。真实浏览器：目录 264 rows = 已有基础11 + 第一章3 + 第二章57 + 第三章81 + 第四章36 + 第五章76；v1.10 新增126页面全量：49条四视图×4+77条skeletal-only（32立体未指定+44重复单元+1离子）=322 checks problems=[]；390×844 新126全默认键线式、SVG在舞台内、无横溢、披露条可见；原有138模型回归仍通过。独立审查员对归一版126/126最终 `checked`，signoff JSON 已存。
+- v1.10.0 全书余量：`pnpm validate:data` 通过（11旧 + 253 reviewed + `Organic species check passed — 253 reviewed records.` + `Skeletal formula check passed — 258 depictions (253 reviewed organic + 5 legacy organic).`）；`pnpm typecheck`、`pnpm build`、两个生成器 `--check` 通过（organic combined sha `b0c9c105d133…`；skeletal input sha `ae557b1831e3…`）。真实浏览器：目录 264 rows = 已有基础11 + 第一章3 + 第二章57 + 第三章81 + 第四章36 + 第五章76；v1.10 新增126页面全量：126页默认检查+48条四视图×4=318 checks problems=[]（含33立体未指定+44重复单元+1离子仅键线式披露/无canvas检查）；390×844 新126全默认键线式、SVG在舞台内、无横溢、披露条可见；原有138模型回归仍通过。独立审查员对归一版126/126最终 `checked`，signoff JSON 已存。
 
 ![手机端（顶部搜索 + 3D 模型）](docs/preview-mobile.png)
 

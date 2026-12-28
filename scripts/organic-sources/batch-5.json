@@ -2139,7 +2139,7 @@
       "id": "lactose",
       "name": "乳糖",
       "formula": "C12H22O11",
-      "smiles": "OC[C@H]1O[C@@H](O[C@H]2[C@H](O)[C@@H](O)[C@H](O)O[C@@H]2CO)[C@H](O)[C@@H](O)[C@H]1O",
+      "smiles": "OCC1OC(OC2C(CO)OC(O)C(O)C2O)C(O)C(O)C1O",
       "kind": "molecule",
       "chapter": 4,
       "section": "第一节 糖类",
@@ -2156,21 +2156,20 @@
           "printedPage": 106,
           "pdfPage": 111,
           "contexts": [
-            "正文"
+            "资料卡片"
           ],
-          "evidence": "p106 资料卡片『乳糖』；C12H22O11；水解可产生乳酸"
+          "evidence": "p106 资料卡片《乳糖》：主要存在于哺乳动物乳汁中；经发酵产生的乳酸是酸奶酸味的主要来源。教材仅给名称/性质，未给结构式。"
         }
       ],
-      "summary": "C₁₂H₂₂O₁₁，教材中出现于第4章；结构由教材图/文与 PubChem 标准异构SMILES核对。",
-      "structureSource": "教材图/文与 PubChem CID 6134（lactose）标准结构核对；RDKit 2026.09.3",
+      "summary": "C₁₂H₂₂O₁₁；教材只给名称/性质，未指定立体化学；这里只展示未指定构型的键线式，不生成三维模型。",
+      "structureSource": "教材p106仅给名称/性质，未给结构式；乳糖连接式按独立research标准二糖连接去除全部立体描述符（connectivity-only），RDKit 2026.09.3 核式量。不声称教材图指定立体。",
       "availableViews": [
-        "skeletal",
-        "ball-stick",
-        "space-filling",
-        "cloud"
+        "skeletal"
       ],
       "reviewStatus": "reviewed",
-      "nameStatus": "textbook_name"
+      "nameStatus": "textbook_name",
+      "stereoStatus": "unspecified",
+      "stereoNote": "乳糖含多个手性中心（含还原端异头碳）；教材p106只给名称与性质，未指定构型。这里只展示未指定构型的键线式，不生成三维模型。"
     },
     {
       "id": "lysine",
