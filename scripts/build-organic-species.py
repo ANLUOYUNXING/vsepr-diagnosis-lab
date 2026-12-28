@@ -219,6 +219,23 @@ def main() -> int:
     for source_path in source_paths:
         raw = source_path.read_text(encoding="utf-8")
         sources.append((source_path, raw, json.loads(raw)))
+    # Publication guard: never silently turn an unreviewed/draft record into
+    # runtime data. Both the batch and every individual record must be reviewed.
+    for source_path, _raw, source in sources:
+        if source.get("reviewStatus") != "reviewed":
+            raise SystemExit(
+                f"{source_path.name}: source reviewStatus must be 'reviewed' "
+                f"(got {source.get('reviewStatus')!r}); refusing to generate"
+            )
+        records = source.get("records")
+        if not isinstance(records, list) or not records:
+            raise SystemExit(f"{source_path.name}: source has no records; refusing to generate")
+        for record in records:
+            if record.get("reviewStatus") != "reviewed":
+                raise SystemExit(
+                    f"{source_path.name}: record {record.get('id', '?')} reviewStatus must be "
+                    f"'reviewed' (got {record.get('reviewStatus')!r}); refusing to generate"
+                )
     Chem, rdBase, AllChem, rdMolDescriptors, rdInchi = import_rdkit()
 
     generated = []

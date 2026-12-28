@@ -15,7 +15,8 @@
 
 ### 多批次离线生成器
 
-- `scripts/build-organic-species.py` 现在默认读取全部 `scripts/organic-sources/batch-*.json`（也支持可重复的 `--source`），把两批 49 条合并排序生成 `src/data/organicSpeciesData.ts`，并校验跨来源 id 唯一；`--check` 可复核，最终 combined sha256 为 `6cbc09ff8f69…`。
+- `scripts/build-organic-species.py` 现在默认读取全部 `scripts/organic-sources/batch-*.json`（也支持可重复的 `--source`），把两批 49 条合并排序生成 `src/data/organicSpeciesData.ts`，并校验跨来源 id 唯一；`--check` 可复核，最终 combined sha256 为 `6e10f91e7588…`。
+- 生成器在写出数据前强制检查 **source 与每条 record 的 `reviewStatus` 均为 `reviewed`**；遇到 draft、machine-checked 或其他状态立即失败，绝不静默生成运行时数据。
 - 新增 `scripts/organic-sources/batch-2.json`：只含检查通过的 30 条；保留来源 `inventoryId`、canonical isomeric SMILES、InChIKey、原子映射、每环 aromaticRings、坐标生成参数和 `availableViews`。生成器仍以 RDKit 2026.09.3、ETKDGv3 seed 42 + MMFF94 maxIters 600 固化坐标。
 - 校验：`pnpm validate:data` 通过（11 个旧模型 + 19 个首批 + 30 个第二批 = 60 个上线模型；`Organic species check passed — 49 reviewed records.`）；`pnpm typecheck`、`pnpm build` 通过。
 - 浏览器：目录 60 条 = 已有基础模型 11 + 第二章 烃 19 + 第三章 烃的衍生物 30；第二阶段 30 个新物种页逐条打开并切换 3 个声明视图（90 次），旧 30 条回归通过；单 canvas、console 0、无横向溢出。

@@ -2,6 +2,7 @@
   "schema": 1,
   "batch": "second-hydrocarbon-derivatives",
   "seed": 42,
+  "reviewStatus": "reviewed",
   "records": [
     {
       "id": "bromoethane",

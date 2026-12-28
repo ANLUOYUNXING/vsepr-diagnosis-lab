@@ -38,7 +38,10 @@ VSEPR_RDKIT_PATH=/path/to/rdkit python scripts/build-organic-species.py --check
 ## Data/editorial boundaries
 
 - `reviewStatus: "reviewed"` is used only for rows independently cleared by the
-  reviewer. The catalogue shows legacy 11 + reviewed organic records only.
+  reviewer. Both the source batch and every record must carry
+  `reviewStatus: "reviewed"`; the generator exits with a clear error for drafts,
+  machine-checked rows or any other status. The catalogue shows legacy 11 +
+  reviewed organic records only.
 - `availableViews` is explicit: the reviewed batches offer `ball-stick`,
   `space-filling` and `cloud`; they do **not** claim an IMF scene or a faked
   single-centre VSEPR diagnosis. No `vseprCenters` are invented for these
