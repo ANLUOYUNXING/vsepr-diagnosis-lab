@@ -2,11 +2,13 @@
 
 `batch-1.json` is the reviewed input for the first set of textbook hydrocarbons
 (19 records); `batch-2.json` holds the reviewed chapter-3 derivatives batch (30
-records). Each was seeded by an independently reviewed manifest under the
-project review workspace; only rows whose review checklist is `checked` may be
-entered here. Draft candidates and any unresolved structures stay out of these
-files. The generator reads all `batch-*.json` files by default and emits one
-deterministically ordered array.
+records); `batch-3.json` holds the third reviewed textbook batch (58 records,
+including remaining ch1–2 items and more chapter-3 entries). Each was seeded by
+an independently reviewed manifest under the project review workspace; only
+rows whose review checklist is `checked` may be entered here. Draft candidates,
+`defer` rows and any unresolved structures stay out of these files. The
+generator reads all `batch-*.json` files by default and emits one
+deterministically ordered array (19 + 30 + 58 = 107 reviewed records).
 
 ## Regenerate the static data
 
@@ -32,6 +34,11 @@ VSEPR_RDKIT_PATH=/path/to/rdkit python scripts/build-organic-species.py --check
   parent's SMILES atom index.
 - `aromaticRings` is per ring (`atomIndices`, `center`, `normal`, `radius`);
   aromatic ring bonds are stored as single bonds plus the ring declaration.
+- Nonzero per-atom formal charge is preserved as optional `Atom.formalCharge`
+  (for example the charge-separated nitro group in nitrobenzene/TNT). The
+  validator checks integer formal charges, their sum against `species.charge`,
+  and the reviewed N+ (four-valent) / O− (one-valent) valence cases. Other
+  unusual charged valences still fail.
 - Regenerating with the same source, seed and RDKit version produces byte-identical
   output. Run `--check` after edits; do not hand-edit the generated file.
 
@@ -47,6 +54,9 @@ VSEPR_RDKIT_PATH=/path/to/rdkit python scripts/build-organic-species.py --check
   single-centre VSEPR diagnosis. No `vseprCenters` are invented for these
   records. `nameStatus` and the page-note UI preserve reviewed inference labels
   (for example 结构推断名), and cyclohexane keeps its chair-snapshot caveat.
+  An optional reviewed `nameNote` overrides the generic inference note; the
+  first use is the corrected printed name of 1,2,4-trimethylbenzene (p49 says
+  1,3,4-). Oleic acid keeps its Z double bond and a 顺式 / Z stereo label.
 - `textbookRefs` preserve chapter/section/printed page, PDF page, evidence note and
   normalised occurrence categories; the original occurrence wording remains in
   the review workspace inventory.

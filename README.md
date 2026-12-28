@@ -2,7 +2,9 @@
 
 面向高中化学「有机化学基础」与「物质结构与性质」的交互式 3D 学习网页。首版为纯前端、无需登录的单页站点，重点解决“空间结构抽象、只能死记构型”的学习痛点。
 
-**当前版本：v1.6.0（第二批 30 个已核销烃的衍生物）** · [GitHub Release](https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/tag/v1.6.0) · [更新日志](CHANGELOG.md)
+**当前版本：v1.7.0（第三批 58 个已核销教材模型）** · [GitHub Release](https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/tag/v1.7.0) · [更新日志](CHANGELOG.md)
+
+> v1.7.0 录入**第三批 58 个经独立复核的教材模型**，模型库由 60 个增至 **118 个**。第二章补全 29 条（第一节烷烃 13、第二节烯烃 炔烃 6、第三节芳香烃 10）；第三章补全 29 条（第一节卤代烃 11、第二节醇 酚 5、第三节醛 酮 2、第四节羧酸 羧酸衍生物 11）。新增硝基化合物、磺酸、腈等类别；硝基苯/TNT 用 `formalCharge` 保留电荷分离式，油酸保留 Z 双键并显示「顺式 / Z」，1,2,4-三甲苯的题面错名纠正由 `nameNote` 说明。23 条 `defer` 未进入数据；完整名单和边界见 [CHANGELOG v1.7.0](CHANGELOG.md)。这次只完成第三批核销范围，**不代表第三章或全书完成**。
 
 > v1.6.0 录入**第二批 30 个经独立复核的烃的衍生物**，模型库由 30 个增至 **60 个**：卤代烃 7（溴乙烷、氯乙烷、溴苯、一氯甲烷、二氯甲烷、三氯甲烷、四氯化碳）、醇/酚/醚 8（甲醇、乙醇、1-丙醇、2-丙醇、乙二醇、苯酚、二甲醚、乙醚）、醛/酮/芳香醇 5（乙醛、丙酮、丙烯醛、苯甲醛、苯甲醇）、羧酸/酯 7（乙酸、丙酸、正丁酸、苯甲酸、丙烯酸、乙酸乙酯、丙酸甲酯）、胺/酰胺 3（甲胺、乙酰胺、尿素）。目录新增「第三章 烃的衍生物 30」，按第一节卤代烃 7 → 第二节醇 酚 8 → 第三节醛 酮 5 → 第四节羧酸 羧酸衍生物 10 排列。生成器改为读取全部已核销 batch 来源。第二批清单核对的是第 1–2 章相关出处，**未并入第 3 章全部 occurrence，且不代表第 3 章或全书完成**；未核销草稿未进入产品。
 
@@ -60,18 +62,18 @@
 
 ## 首版内容
 
-- **模型库 60 个分子**：原有 11 个基础 VSEPR 模型（CH₄、C₂H₄、C₂H₂、C₆H₆、H₂O、NH₃、CO₂、SO₂、BF₃、SF₆、甲醛 CH₂O）+ 第一批 19 个已核销烃类（v1.5.0，完整名单见更新日志）+ 第二批 30 个已核销烃的衍生物（卤代烃 7、醇/酚/醚 8、醛/酮/芳香醇 5、羧酸/酯 7、胺/酰胺 3；完整名单见 [CHANGELOG v1.6.0](CHANGELOG.md)）。两批 49 条都来自独立复核的 `checked` 清单；其余草稿、待定条目和后续章节不算已覆盖。
+- **模型库 118 个分子**：原有 11 个基础 VSEPR 模型（CH₄、C₂H₄、C₂H₂、C₆H₆、H₂O、NH₃、CO₂、SO₂、BF₃、SF₆、甲醛 CH₂O）+ 第一批 19 个已核销烃类（v1.5.0）+ 第二批 30 个已核销烃的衍生物（v1.6.0）+ 第三批 58 个已核销教材模型（v1.7.0，含更多烷烃/烯烃/芳香烃/卤代烃/醇酚/醛酮/羧酸酯/胺酰胺，以及硝基苯、TNT、苯磺酸、丙烯腈等；完整名单见 [CHANGELOG v1.7.0](CHANGELOG.md)）。三批共 107 条都来自独立复核的 `checked` 清单；23 条 defer、其余草稿和未核销条目不算已覆盖。
 - **一个连续 3D 工作台（v1.3.0）**：首屏从上到下为短标题 → 分子选择条 → 可拖动模型 → 结构诊断单；首屏、分子条与诊断单共用同一套状态。手机 390×844 不滚动即可看到完整模型并拖动；整页只有一个 WebGL canvas。
-- **教材分子目录（v1.4.0 起，v1.6.0 已有三组）**：点击「正在看 X｜教材分子目录」打开目录；桌面为居中弹层，手机为底部抽屉（92dvh）。按章、节、官能团筛选，按名称 / 别名 / 分子式搜索；计数实时从数据计算。现在共 60 条：中立组「已有基础模型 11」+「第二章 烃 19」（第一节 7、第二节 8、第三节 4）+「第三章 烃的衍生物 30」（第一节卤代烃 7、第二节醇 酚 8、第三节醛 酮 5、第四节羧酸 羧酸衍生物 10）。
-- **通用有机物种契约（v1.4.0 数据底座，v1.6.0 已录入 49 条）**：`OrganicSpeciesData` 支持 `molecule / ion / repeat-unit / fragment`、按环声明的 `aromaticRings`、可选多中心 `vseprCenters[]` 与可选 IMF、`availableViews`、教材出处、canonical isomeric SMILES、InChIKey、结构来源、原子映射、坐标生成器版本、nameStatus 与审校状态。没有 VSEPR 的有机物种走通用结构卡与共享 3D 舞台，不伪造单中心结论。当前 `ORGANIC_SPECIES` 包含两批已核销并由 `scripts/build-organic-species.py` 生成的 49 条记录（19 烃类 + 30 烃的衍生物）；其余未核销草稿不入产品。
+- **教材分子目录（v1.4.0 起，v1.7.0 已有三组）**：点击「正在看 X｜教材分子目录」打开目录；桌面为居中弹层，手机为底部抽屉（92dvh）。按章、节、官能团筛选，按名称 / 别名 / 分子式搜索；计数实时从数据计算。现在共 118 条：中立组「已有基础模型 11」+「第二章 烃 48」（第一节 20、第二节 14、第三节 14）+「第三章 烃的衍生物 59」（第一节卤代烃 18、第二节醇 酚 13、第三节醛 酮 7、第四节羧酸 羧酸衍生物 21）。
+- **通用有机物种契约（v1.4.0 数据底座，v1.7.0 已录入 107 条）**：`OrganicSpeciesData` 支持 `molecule / ion / repeat-unit / fragment`、按环声明的 `aromaticRings`、可选多中心 `vseprCenters[]` 与可选 IMF、`availableViews`、教材出处、canonical isomeric SMILES、InChIKey、结构来源、原子映射、坐标生成器版本、nameStatus 与审校状态。v1.7.0 为硝基电荷分离式增加可选 `Atom.formalCharge`，并增加可选 `nameNote` 保存审核后的名称纠正说明。没有 VSEPR 的有机物种走通用结构卡与共享 3D 舞台，不伪造单中心结论。当前 `ORGANIC_SPECIES` 包含三批已核销并由 `scripts/build-organic-species.py` 生成的 107 条记录（19 + 30 + 58）；其余未核销草稿不入产品。
 - **顶部即时搜索（无搜索历史）**：读取公共目录数据（旧 11 + reviewed 有机），按名称、别名、分子式、官能团或类别搜索；支持 `↑↓` / `Enter` / `Esc` 和点击；不写 localStorage / sessionStorage，也不把输入写进 URL。
-- **每个分子一个专属展示页**：`#/molecule/<id>`；旧 11 个显示完整 VSEPR 诊断单与上一个/下一个导航，新 49 个显示共享 3D 舞台 + 通用结构卡（教材出处、官能团与审校说明）。直接访问、刷新、分享链接、浏览器前进后退均可用；页面标题随分子变化。
-- **可视化模型**：旧 11 个提供 4 种视图（球棍、空间填充、电子云、分子间）；新 49 个按 `availableViews` 只提供球棍、空间填充、电子云，不显示「分子间」。
+- **每个分子一个专属展示页**：`#/molecule/<id>`；旧 11 个显示完整 VSEPR 诊断单与上一个/下一个导航，新 107 个显示共享 3D 舞台 + 通用结构卡（教材出处、官能团与审校说明）。直接访问、刷新、分享链接、浏览器前进后退均可用；页面标题随分子变化。
+- **可视化模型**：旧 11 个提供 4 种视图（球棍、空间填充、电子云、分子间）；新 107 个按 `availableViews` 只提供球棍、空间填充、电子云，不显示「分子间」。
   - 球棍模型：球体、化学键、键角、孤对电子、偶极矩。
   - 空间填充模型：按范德华半径近似呈现。
   - 电子云模型：原子电子云、成键骨架、孤对电子云（教学示意）。
   - 分子间作用力：相邻分子的氢键、取向力或色散力示意。
-- **结构诊断单 / 通用结构卡**：旧 11 个的 VSEPR 诊断单给出记号、电子域计数、构型、杂化、键角、极性与推理过程；新 49 个不伪造单中心 VSEPR，改为通用结构卡，显示名称、式、类别、教材出处与摘要。异戊二烯、丙炔、丙烯醛、苯甲醛、苯甲醇、乙二醇、丙酸甲酯标「结构推断名」，丙酸标「推断名」；环己烷注明模型只是椅式构象快照。
+- **结构诊断单 / 通用结构卡**：旧 11 个的 VSEPR 诊断单给出记号、电子域计数、构型、杂化、键角、极性与推理过程；新 107 个不伪造单中心 VSEPR，改为通用结构卡，显示名称、式、类别、教材出处与摘要。所有推断名按 `nameStatus` 标记；第三批新增 13 条（例如 `inferred_from_reaction` 的丙烯腈、`inferred_from_formula` 的二氯二氟甲烷）。`1,2,4-三甲苯` 通过 `nameNote` 说明题面误写「1,3,4-三甲苯」并按结构修正；油酸保留 Z 构型并显示「顺式 / Z」。旧批的异戊二烯、丙炔、丙烯醛、苯甲醛、苯甲醇、乙二醇、丙酸甲酯、丙酸标记保持；环己烷注明椅式构象快照。
 - **3D 操作**：拖动旋转、滚轮缩放、双击复位、全屏查看；聚焦模型后可用方向键旋转、`+` / `-` 缩放、`R` 复位。NH₃ 为防后方 H 被 N 遮挡造成误读，上下俯仰限制在标准观察区，仍可左右 360° 旋转与缩放。
 - **三步诊断法**：数电子域 → 定电子对构型 → 去掉孤对看外形，并总结“孤对越多，键角越小”。
 - **5 道即时诊断题**：选择后立刻显示正误、解析和答题抓手；可回看错题、重练，或一键跳回 3D 工坊验证对应分子。
@@ -83,6 +85,8 @@
 ![首批 19 个已核销烃类进入教材分子目录（第二章 烃）](docs/preview-first-batch-catalog.png)
 
 ![第二批 30 个已核销烃的衍生物进入教材分子目录（第三章）](docs/preview-second-batch-catalog.png)
+
+![第三批 58 个已核销教材模型进入教材分子目录](docs/preview-third-batch-catalog.png)
 
 ## 本地运行
 
@@ -105,12 +109,12 @@ pnpm build
 pnpm preview
 ```
 
-`pnpm validate:data` 会检查 11 个基础 VSEPR 分子的坐标与角度、电子域/孤对计数、价态、极性与偶极等，也会校验 49 个已核销有机物种的来源、视图能力、价态、坐标、原子映射与审校字段。预览地址默认为 `http://127.0.0.1:4173/`。也可以使用 `npm install`、`npm run dev` 和 `npm run build`。
+`pnpm validate:data` 会检查 11 个基础 VSEPR 分子的坐标与角度、电子域/孤对计数、价态、极性与偶极等，也会校验 107 个已核销有机物种的来源、视图能力、价态、坐标、原子映射与审校字段。预览地址默认为 `http://127.0.0.1:4173/`。也可以使用 `npm install`、`npm run dev` 和 `npm run build`。
 
 ## 部署、长期使用与更新
 
 - **正式站点**：GitHub Pages，地址 <https://anluoyunxing.github.io/vsepr-diagnosis-lab/>；仓库 <https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab>。
-- **当前版本**：`v1.6.0`。Git 标签、Release、网站页脚与 `package.json` 版本号保持一致；查看 [Release v1.6.0](https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/tag/v1.6.0) 和 [CHANGELOG.md](CHANGELOG.md)。
+- **当前版本**：`v1.7.0`。Git 标签、Release、网站页脚与 `package.json` 版本号保持一致；查看 [Release v1.7.0](https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/tag/v1.7.0) 和 [CHANGELOG.md](CHANGELOG.md)。
 - **自动部署工作流**：`.github/workflows/deploy.yml`。每次 push 到 `main` 或手动触发 `workflow_dispatch` 时，GitHub Actions 会依次执行 `pnpm install --frozen-lockfile`、`pnpm validate:data`、`pnpm typecheck`、`pnpm build`，然后上传 Pages 构建产物并部署。
 - **日常更新**：
 
@@ -154,7 +158,7 @@ pnpm preview
 │  ├─ data/
 │  │  ├─ molecules.ts           # 11 个分子的坐标、键、构型与诊断文案
 │  │  ├─ organicSpecies.ts      # OrganicSpeciesData 契约与 ORGANIC_SPECIES 导出
-│  │  ├─ organicSpeciesData.ts  # 由生成器写入的 49 条静态有机数据（勿手改）
+│  │  ├─ organicSpeciesData.ts  # 由生成器写入的 107 条静态有机数据（勿手改）
 │  │  └─ quiz.ts                # 5 道诊断题
 │  ├─ lib/
 │  │  ├─ catalog.ts             # 目录数据整形、章节 / 官能团 / 搜索筛选
@@ -171,7 +175,7 @@ pnpm preview
 │  ├─ git-publish.ps1           # 一键保存工具的 PowerShell 实现
 │  ├─ validate-molecules.mjs    # 分子/有机物种数据校验（pnpm validate:data）
 │  ├─ build-organic-species.py  # 离线 RDKit → 静态坐标生成器（运行时不用 RDKit）
-│  └─ organic-sources/          # 已核销批次来源 JSON 与生成说明（batch-1 烃类 19 + batch-2 衍生物 30）
+│  └─ organic-sources/          # 已核销批次来源 JSON 与生成说明（batch-1 19 + batch-2 30 + batch-3 58）
 ├─ 一键保存并发布.cmd             # 改完后双击：add → commit → push
 ├─ .deploy/                     # 本机部署凭据与管理链接（已忽略，勿公开）
 ├─ index.html
@@ -186,7 +190,7 @@ pnpm preview
 - 调整题库：编辑 `src/data/quiz.ts` 的 `QUIZ_QUESTIONS`。
 - 调整视觉样式：主要变量在 `src/styles.css` 顶部的 `:root` 中。
 - 调整 3D 表现：渲染逻辑在 `src/components/MoleculeStage.tsx` 中，围绕 `buildContent`、`buildCloudBody`、`buildIntermolecularScene` 等函数组织。
-- 录入教材有机物种：先核销教材清单并完成独立审校，再把只含 `checked` 条目的来源写入 `scripts/organic-sources/batch-*.json`，运行 `scripts/build-organic-species.py` 生成 `src/data/organicSpeciesData.ts`；不要手改生成文件。只有 `reviewStatus === 'reviewed'` 的记录会进入公共目录。当前两批共 49 条已核销（19 烃类 + 30 烃的衍生物）。
+- 录入教材有机物种：先核销教材清单并完成独立审校，再把只含 `checked` 条目的来源写入 `scripts/organic-sources/batch-*.json`，运行 `scripts/build-organic-species.py` 生成 `src/data/organicSpeciesData.ts`；不要手改生成文件。只有 `reviewStatus === 'reviewed'` 的记录会进入公共目录。当前三批共 107 条已核销（19 烃类 + 30 烃的衍生物 + 58 第三批教材模型）。
 
 ### 录入一个新分子的完整流程（Skill）
 
@@ -207,7 +211,7 @@ pnpm preview
 - 电子云与孤对电子是帮助建立空间直觉的概念示意，**不是**量子化学 / DFT 计算结果。
 - 分子间作用力画面只示意相邻分子的相对位置和主要作用类型，不对应真实分子间距；非极性分子的色散力方向本身没有固定取向。
 - SF₆ 的 sp³d² 杂化属于高中拓展内容，页面已作标记。
-- 当前模型库含原有 11 个 VSEPR 教学模型 + 首批 19 个已核销烃类 + 第二批 30 个已核销烃的衍生物；后续章节与未核销条目尚未录入。暂不支持在浏览器内自由输入分子式、画结构式或从外部数据库自动生成 3D 构型（RDKit 只在离线录入时使用，不进入运行时）。
+- 当前模型库含原有 11 个 VSEPR 教学模型 + 三批共 107 个已核销有机模型（首批 19 烃类、第二批 30 烃的衍生物、第三批 58 教材模型）；23 条 defer、后续章节与未核销条目尚未录入。暂不支持在浏览器内自由输入分子式、画结构式或从外部数据库自动生成 3D 构型（RDKit 只在离线录入时使用，不进入运行时）。
 - 首版为纯前端站点，没有账号、后端、学习进度持久化或教师端管理。
 
 ## 参考与启发
@@ -227,7 +231,7 @@ pnpm preview
 ## 已做的验证
 
 - `pnpm typecheck` 通过。
-- `pnpm validate:data` 通过：11 个旧分子的 id/顺序、键与常见价态、连通性、成键域/孤对计数、公式组成、角度标注与坐标（≤0.05°）、极性与 dipole、viewLimits 均一致；49 个已核销有机物种的章节来源、canonical SMILES/InChIKey、原子映射、坐标、芳香环、价态、视图能力与审校字段也通过。
+- `pnpm validate:data` 通过：11 个旧分子的 id/顺序、键与常见价态、连通性、成键域/孤对计数、公式组成、角度标注与坐标（≤0.05°）、极性与 dipole、viewLimits 均一致；107 个已核销有机物种的章节来源、canonical SMILES/InChIKey、原子映射、坐标、芳香环、价态、视图能力与审校字段也通过。
 - `pnpm build` 通过。
 - 使用本机 Edge 与 Playwright 做了端到端检查：
   - 首屏分子切换、四种模型切换、全屏与复位；
@@ -250,6 +254,7 @@ pnpm preview
 - v1.4.0 通用有机物种契约与目录：`pnpm validate:data`（11 个分子）、`pnpm typecheck`、`pnpm build` 通过；真实浏览器 1280×800 / 390×844 下新目录触发条、桌面弹层 / 手机底部抽屉、搜索与筛选、键盘选择 / Esc / 焦点返回、单 canvas、无横向溢出、console error=0；旧 11 个分子 × 4 视图切换无回归。`ORGANIC_SPECIES=[]`，未录任何未核销教材物种；输入校验对畸形 IMF 向量只报错不崩溃。
 - v1.5.0 首批 19 个已核销烃类：`pnpm validate:data` 通过（11 个旧模型 + 19 个 reviewed 有机物种）、`pnpm typecheck`、`pnpm build` 通过；`scripts/build-organic-species.py --check` 通过，同一来源重复生成 sha256 一致。真实浏览器：目录 30 条 = 已有基础模型 11 + 第二章 烃 19（第一节 7 / 第二节 8 / 第三节 4），官能团计数实时；19 个新物种页逐个打开并切换 3 个声明视图，单 canvas、console 0、无「分子间」按钮；顺/反-2-丁烯二面角约 0°/180°；1280×800 与 390×844 布局无横向溢出，390×844 新物种 stage 下沿 837px 仍在首屏内。异戊二烯/丙炔显示「结构推断名」，环己烷注明椅式构象快照。
 - v1.6.0 第二批 30 个已核销烃的衍生物：`pnpm validate:data` 通过（11 个旧模型 + 49 个 reviewed 有机物种）、`pnpm typecheck`、`pnpm build` 通过；`scripts/build-organic-species.py --check` 通过，两来源 combined sha256 一致。真实浏览器：目录 60 条 = 已有基础模型 11 + 第二章 烃 19 + 第三章 烃的衍生物 30（第一节卤代烃 7 / 第二节醇 酚 8 / 第三节醛 酮 5 / 第四节羧酸 羧酸衍生物 10）；30 个新物种页逐条打开并切换 3 个声明视图（90 次），旧 30 条回归通过；单 canvas、console 0、无「分子间」按钮；1280×800 与 390×844 无横向溢出。6 个推断名（丙烯醛、苯甲醛、苯甲醇、乙二醇、丙酸、丙酸甲酯）均有标记。
+- v1.7.0 第三批 58 个已核销教材模型：`pnpm validate:data` 通过（11 个旧模型 + 107 个 reviewed 有机物种）、`pnpm typecheck`、`pnpm build` 通过；`scripts/build-organic-species.py --check` 通过，三来源 combined sha256 一致。真实浏览器：目录 118 条 = 已有基础模型 11 + 第二章 烃 48（第一节 20 / 第二节 14 / 第三节 14）+ 第三章 烃的衍生物 59（第一节卤代烃 18 / 第二节醇 酚 13 / 第三节醛 酮 7 / 第四节羧酸 羧酸衍生物 21）；新批 58 个物种页逐条打开并切换 3 个声明视图（174 次），旧 49 organic ×3 = 147 次、旧 11 ×4 = 44 次回归通过；单 canvas、console 0、无「分子间」按钮；1280×800 与 390×844 无横向溢出、390×844 新批 stage 下沿 ≤812；nitrobenzene/TNT 带电荷分离的 formalCharge、油酸 Z 与 1,2,4-三甲苯的 nameNote 在页面验证。
 
 ![手机端（顶部搜索 + 3D 模型）](docs/preview-mobile.png)
 
