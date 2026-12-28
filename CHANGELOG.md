@@ -1,6 +1,19 @@
 # 更新日志
 
-本项目遵循语义化版本号。当前版本为 **v1.7.0**。
+本项目遵循语义化版本号。当前版本为 **v1.8.0**。
+
+## [1.8.0] - 2026-12-27
+
+### 有机条目默认显示键线式（同一模型舞台）
+
+- 范围：**112 个已上线有机条目** = 107 个 reviewed 有机物种 + 5 个 legacy 有机模型（CH₄、C₂H₄、C₂H₂、C₆H₆、CH₂O）。6 个 legacy 非有机模型（H₂O、NH₃、CO₂、SO₂、BF₃、SF₆）不加入键线式。模型库仍为 118，不新增未核销数据。
+- 新离线脚本 `scripts/build-skeletal-formulae.py` 从 canonical isomeric SMILES 经 RDKit 2026.09.3 `MolDraw2DSVG + CoordGen` 生成 `src/data/skeletalFormulas.ts`（112 条，`--check` 可复现）。每条含 `svg`（640×420，透明背景、暗底高对比元素配色、浅色键线）、`sourceSmiles`、`alt`、`viewBox`、生成器元数据；保留杂原子符号、多重键、环、形式电荷（N⁺/O⁻）与 Z/E 标记（油酸 Z、顺/反-2-丁烯）。
+- 107 个 reviewed organic 的 `availableViews` 首位加入 `skeletal`（`["skeletal","ball-stick","space-filling","cloud"]`）；`ViewMode` 增加 `skeletal`，`VIEW_MODE_LABEL.skeletal = '键线式'`。5 个 legacy 有机模型在 UI 中显式提供 `键线式/球棍/空间填充/电子云/分子间` 五视图；其余 6 个非有机仍为原四视图（球棍默认）。
+- UI：模型舞台视图切换首位是「键线式」，打开任何有机条目默认选中；直接在舞台内显示 SVG，不挂 Three.js canvas。支持 100%–250% 缩放、复位、滚动查看、键盘焦点与 alt；切回球棍/空间填充/电子云/分子间时原三维画布、图层开关、复位、图例、旋转交互保持；skeletal 时图层开关禁用并隐藏不适用的旋转提示。`SkeletalFormula` 为独立懒加载 chunk（约 397.6KB JS / 49.7KB gzip，CSS 2.41KB），首页首屏不加载，仅打开有机页时加载；主 bundle 仅增加接线约 4.6KB。
+- 数据校验扩展：`validate:data` 验证 112 条覆盖（107 organic + 5 legacy；6 非有机不含）、107 organic 的 `availableViews[0] === 'skeletal'`、各条 sourceSmiles 与 organic SMILES 一致、完整 inline SVG、透明背景、尺寸/生成器元数据、无脚本/事件等；输出 `Skeletal formula check passed — 112 depictions (107 reviewed organic + 5 legacy organic).`。`build-organic-species.py --check` 通过（107 records from 3 sources，combined sha `dd05e4f8cbe7…`）；`build-skeletal-formulae.py --check` 通过。
+- 真实浏览器验证：107 organic 全部默认键线式、首位按钮、SVG 在舞台内、无 canvas；112 organic 手机 390×844 全部默认键线式、无横溢、stage 下沿 ≤837；107 organic × 4 视图切换=428 checks、legacy 5 × 5 + 非有机 6 × 4=49 checks，均 problems=[]；缩放 100→125→100、3D 切回 canvas1/图层恢复、skeletal 时无 canvas；SPA 从油酸 3D 切到乙醇自动回默认键线式；首页不加载 SkeletalFormula chunk。`validate:data`、`typecheck`、`build` 通过。
+- GitHub Release：<https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/tag/v1.8.0>
+- 线上网站：<https://anluoyunxing.github.io/vsepr-diagnosis-lab/>
 
 ## [1.7.0] - 2026-12-27
 

@@ -19,6 +19,10 @@ The runtime site never loads RDKit. Coordinates are frozen into
 VSEPR_RDKIT_PATH=/path/to/rdkit python scripts/build-organic-species.py
 # validation / CI helper: compare generated output without writing
 VSEPR_RDKIT_PATH=/path/to/rdkit python scripts/build-organic-species.py --check
+
+# separate offline 2D skeletal atlas (107 reviewed organic + 5 legacy organic)
+VSEPR_RDKIT_PATH=/path/to/rdkit python scripts/build-skeletal-formulae.py
+VSEPR_RDKIT_PATH=/path/to/rdkit python scripts/build-skeletal-formulae.py --check
 ```
 
 - `--source` (repeatable) selects specific source JSON files; default = all
@@ -41,6 +45,13 @@ VSEPR_RDKIT_PATH=/path/to/rdkit python scripts/build-organic-species.py --check
   unusual charged valences still fail.
 - Regenerating with the same source, seed and RDKit version produces byte-identical
   output. Run `--check` after edits; do not hand-edit the generated file.
+- `scripts/build-skeletal-formulae.py` generates `src/data/skeletalFormulas.ts`
+  from the same canonical isomeric SMILES (RDKit `MolDraw2DSVG + CoordGen`,
+  640×420 transparent SVG, dark-stage palette, alt text and sourceSmiles).
+  It reads the reviewed organic batches plus the five fixed legacy organic
+  (CH₄/C₂H₄/C₂H₂/C₆H₆/CH₂O) SMILES and must emit exactly 112 depictions; the
+  six legacy inorganic models are excluded. `--check` verifies deterministic
+  output. The 107 organic records' `availableViews` start with `skeletal`.
 
 ## Data/editorial boundaries
 
@@ -49,10 +60,11 @@ VSEPR_RDKIT_PATH=/path/to/rdkit python scripts/build-organic-species.py --check
   `reviewStatus: "reviewed"`; the generator exits with a clear error for drafts,
   machine-checked rows or any other status. The catalogue shows legacy 11 +
   reviewed organic records only.
-- `availableViews` is explicit: the reviewed batches offer `ball-stick`,
-  `space-filling` and `cloud`; they do **not** claim an IMF scene or a faked
-  single-centre VSEPR diagnosis. No `vseprCenters` are invented for these
-  records. `nameStatus` and the page-note UI preserve reviewed inference labels
+- `availableViews` is explicit: every reviewed batch record offers `skeletal`
+  first, then `ball-stick`, `space-filling` and `cloud`; they do **not** claim
+  an IMF scene or a faked single-centre VSEPR diagnosis. No `vseprCenters` are
+  invented for these records. `nameStatus` and the page-note UI preserve
+  reviewed inference labels
   (for example 结构推断名), and cyclohexane keeps its chair-snapshot caveat.
   An optional reviewed `nameNote` overrides the generic inference note; the
   first use is the corrected printed name of 1,2,4-trimethylbenzene (p49 says
