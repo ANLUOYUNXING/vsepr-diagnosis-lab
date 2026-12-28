@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { MOLECULE_BY_ID, type MoleculeId, type ViewMode } from './data/molecules';
 import { ORGANIC_SPECIES_BY_ID } from './data/organicSpecies';
 import { moleculeIdFromHash, moleculePageHash } from './lib/moleculeRoutes';
+import { LEGACY_SKELETAL_IDS } from './lib/skeletalSupport';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { LabSection } from './components/LabSection';
@@ -14,6 +15,14 @@ function anchorFromHash(hash: string): string | null {
   return hash.startsWith('#') && !hash.startsWith('#/') ? hash.slice(1) : '';
 }
 
+/** New organic pages read their default from availableViews; legacy organic
+ *  models have no availableViews field, so their five reviewed ids live here. */
+function preferredViewFor(id: MoleculeId): ViewMode {
+  const organic = ORGANIC_SPECIES_BY_ID[id];
+  if (organic) return organic.availableViews[0] ?? 'ball-stick';
+  return LEGACY_SKELETAL_IDS.has(id) ? 'skeletal' : 'ball-stick';
+}
+
 export default function App() {
   const [selectedId, setSelectedId] = useState<MoleculeId>(
     () => moleculeIdFromHash(window.location.hash) ?? 'h2o',
@@ -21,7 +30,10 @@ export default function App() {
   const [isMoleculePage, setIsMoleculePage] = useState(
     () => moleculeIdFromHash(window.location.hash) !== null,
   );
-  const [viewMode, setViewMode] = useState<ViewMode>('ball-stick');
+  const [viewMode, setViewMode] = useState<ViewMode>(() => {
+    const id = moleculeIdFromHash(window.location.hash);
+    return id ? preferredViewFor(id) : 'ball-stick';
+  });
   const [showAngles, setShowAngles] = useState(true);
   const [showLonePairs, setShowLonePairs] = useState(true);
   const [showDipole, setShowDipole] = useState(false);
@@ -35,7 +47,7 @@ export default function App() {
       if (id) {
         setSelectedId(id);
         setIsMoleculePage(true);
-        setViewMode('ball-stick');
+        setViewMode(preferredViewFor(id));
         setShowAngles(true);
         setShowLonePairs(true);
         setShowDipole(false);
@@ -60,6 +72,15 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    if (isMoleculePage) return;
+    // Returning from an organic page can leave the shared legacy view state on
+    // 'skeletal' while the home workbench is showing a non-organic model.
+    if (viewMode === 'skeletal' && !LEGACY_SKELETAL_IDS.has(selectedId)) {
+      setViewMode('ball-stick');
+    }
+  }, [isMoleculePage, selectedId, viewMode]);
+
+  useEffect(() => {
     if (isMoleculePage || pendingAnchor === null) return;
     const frame = window.requestAnimationFrame(() => {
       if (pendingAnchor) {
@@ -81,7 +102,7 @@ export default function App() {
 
   const openMoleculePage = (id: MoleculeId) => {
     setSelectedId(id);
-    setViewMode('ball-stick');
+    setViewMode(preferredViewFor(id));
     setShowAngles(true);
     setShowLonePairs(true);
     setShowDipole(false);
@@ -99,12 +120,13 @@ export default function App() {
       openMoleculePage(id);
     } else {
       setSelectedId(id);
+      setViewMode(preferredViewFor(id));
     }
   };
 
   const openMoleculeFromQuiz = (id: MoleculeId) => {
     setSelectedId(id);
-    setViewMode('ball-stick');
+    setViewMode(preferredViewFor(id));
     setShowAngles(true);
     setShowLonePairs(true);
     setShowDipole(false);

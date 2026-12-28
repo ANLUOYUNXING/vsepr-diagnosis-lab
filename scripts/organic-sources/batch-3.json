@@ -33,6 +33,7 @@
       "summary": "环己醇属于醇，分子中含有羟基。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 4；结构线索：环己烷环上—OH；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -68,6 +69,7 @@
       "summary": "苯甲酸甲酯属于酯，分子中含有酯基。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 6；结构线索：C₆H₅—COOCH₃；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -113,6 +115,7 @@
       "summary": "对甲酚属于酚，分子中含有与苯环直接相连的羟基。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 6, 12；结构线索：对甲基苯酚（—CH₃与—OH对位）；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -172,6 +175,7 @@
       "summary": "1,2-二溴乙烷属于卤代烃，分子中含有卤素原子。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 8, 54, 58；结构线索：CH₂Br—CH₂Br；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -207,6 +211,7 @@
       "summary": "间二氯苯属于卤代烃，分子中含有卤素原子。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 9；结构线索：苯环1,3-二氯；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -252,6 +257,7 @@
       "summary": "邻二氯苯属于卤代烃，分子中含有卤素原子。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 9, 45；结构线索：苯环1,2-二氯；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -287,6 +293,7 @@
       "summary": "对二氯苯属于卤代烃，分子中含有卤素原子。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 9；结构线索：苯环1,4-二氯；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -322,6 +329,7 @@
       "summary": "二氯二氟甲烷属于卤代烃，分子中含有卤素原子。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 12；结构线索：CCl₂F₂；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -370,6 +378,7 @@
       "summary": "邻甲酚属于酚，分子中含有与苯环直接相连的羟基。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 12, 59；结构线索：邻甲基苯酚（苯环—CH₃与—OH邻位）；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -410,6 +419,7 @@
       "summary": "对乙酰氧基苯甲酸属于羧酸，同时含有酯基，具有羧酸和酯两类官能团的结构特征。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 12；结构线索：CH₃COO—C₆H₄—COOH（对位）；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -445,6 +455,7 @@
       "summary": "对溴苯酚属于酚，分子中含有与苯环直接相连的羟基。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 12；结构线索：Br—C₆H₄—OH（对位）；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -510,6 +521,7 @@
       "summary": "硬脂酸属于羧酸，分子中含有羧基。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 12, 74, 78, 79；结构线索：C₁₇H₃₅COOH；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -548,6 +560,7 @@
       "summary": "乙酰苯胺属于酰胺，分子中含有酰胺基。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 22；结构线索：C₆H₅NHCOCH₃；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -603,6 +616,7 @@
       "summary": "间二甲苯属于芳香烃，分子中含有苯环。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 26, 46, 49；结构线索：1,3-二甲苯；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -641,6 +655,7 @@
       "summary": "正庚烷属于烷烃，分子中只含碳碳单键。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 26；结构线索：CH₃(CH₂)₅CH₃；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -676,6 +691,7 @@
       "summary": "正己烷属于烷烃，分子中只含碳碳单键。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 26；结构线索：CH₃(CH₂)₄CH₃；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -731,6 +747,7 @@
       "summary": "邻二甲苯属于芳香烃，分子中含有苯环。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 26, 46, 49；结构线索：1,2-二甲苯；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -789,6 +806,7 @@
       "summary": "对二甲苯属于芳香烃，分子中含有苯环。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 26, 46, 49；结构线索：1,4-二甲苯；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -827,6 +845,7 @@
       "summary": "辛烷属于烷烃，分子中只含碳碳单键。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 29；结构线索：C₈H₁₈；汽油成分之一；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -862,6 +881,7 @@
       "summary": "十六烷属于烷烃，分子中只含碳碳单键。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 30；结构线索：CH₃(CH₂)₁₄CH₃；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -897,6 +917,7 @@
       "summary": "正壬烷属于烷烃，分子中只含碳碳单键。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 30；结构线索：CH₃(CH₂)₇CH₃；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -932,6 +953,7 @@
       "summary": "十八烷属于烷烃，分子中只含碳碳单键。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 30；结构线索：CH₃(CH₂)₁₆CH₃；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -977,6 +999,7 @@
       "summary": "十一烷属于烷烃，分子中只含碳碳单键。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 30, 33；结构线索：CH₃(CH₂)₉CH₃；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -1012,6 +1035,7 @@
       "summary": "2,2,3,3-四甲基丁烷属于烷烃，分子中只含碳碳单键。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 33；结构线索：(CH₃)₃CC(CH₃)₃；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -1047,6 +1071,7 @@
       "summary": "2,2-二甲基丁烷属于烷烃，分子中只含碳碳单键。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 33；结构线索：CH₃C(CH₃)₂CH₂CH₃；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -1082,6 +1107,7 @@
       "summary": "2,3,3-三甲基戊烷属于烷烃，分子中只含碳碳单键。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 33；结构线索：CH₃C(CH₃)₂CH(CH₃)CH₂CH₃（由题图结构推断）；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -1117,6 +1143,7 @@
       "summary": "2-甲基己烷属于烷烃，分子中只含碳碳单键。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 33；结构线索：CH₃CH(CH₃)(CH₂)₃CH₃；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -1152,6 +1179,7 @@
       "summary": "3-甲基戊烷属于烷烃，分子中只含碳碳单键。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 33；结构线索：CH₃CH₂CH(CH₃)CH₂CH₃；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -1187,6 +1215,7 @@
       "summary": "1-戊烯属于烯烃，分子中含有碳碳双键。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 35；结构线索：CH₂=CHCH₂CH₂CH₃；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -1222,6 +1251,7 @@
       "summary": "异丁烯属于烯烃，分子中含有碳碳双键。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 35；结构线索：CH₂=C(CH₃)₂；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -1300,6 +1330,7 @@
       "summary": "氯乙烯属于卤代烃，分子中含有卤素原子。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 35, 39, 54, 57, 58；结构线索：CH₂=CHCl；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -1335,6 +1366,7 @@
       "summary": "1,1,2,2-四溴乙烷属于卤代烃，分子中含有卤素原子。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 39；结构线索：Br₂CH—CHBr₂；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -1370,6 +1402,7 @@
       "summary": "2-甲基戊烷属于烷烃，分子中只含碳碳单键。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 40；结构线索：CH₃CH(CH₃)CH₂CH₂CH₃；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -1405,6 +1438,7 @@
       "summary": "2-甲基-2-丁烯属于烯烃，分子中含有碳碳双键。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 42；结构线索：CH₃CH=C(CH₃)₂；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -1440,6 +1474,7 @@
       "summary": "3-己酮属于酮，分子中含有酮羰基。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 42；结构线索：CH₃CH₂COCH₂CH₂CH₃；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -1475,6 +1510,7 @@
       "summary": "硝基苯属于硝基化合物，分子中含有硝基。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 44；结构线索：C₆H₅—NO₂；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -1510,6 +1546,7 @@
       "summary": "苯磺酸属于磺酸，分子中含有磺酸基。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 45；结构线索：C₆H₅—SO₃H；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -1555,6 +1592,7 @@
       "summary": "2,4,6-三硝基甲苯属于硝基化合物，分子中含有硝基。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 47, 51；结构线索：TNT；甲苯环上2,4,6-三硝基；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -1594,6 +1632,7 @@
       "summary": "1,2,3-三甲苯属于芳香烃，分子中含有苯环。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 49；结构线索：苯环1,2,3-三甲基；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -1629,6 +1668,7 @@
       "summary": "1,2,4-三甲苯属于芳香烃，分子中含有苯环。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 49；结构线索：苯环1,2,4-三甲基（源于选项结构）；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -1665,6 +1705,7 @@
       "summary": "氯化苄属于卤代烃，分子中含有卤素原子。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 49；结构线索：C₆H₅—CH₂Cl；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -1704,6 +1745,7 @@
       "summary": "对溴甲苯属于卤代烃，分子中含有卤素原子。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 49；结构线索：Br—C₆H₄—CH₃（对位）；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -1742,6 +1784,7 @@
       "summary": "3-甲基-1-丁烯属于烯烃，分子中含有碳碳双键。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 51；结构线索：CH₂=CH—CH(CH₃)—CH₃；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -1777,6 +1820,7 @@
       "summary": "丙烯腈属于腈，分子中含有氰基。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 52；结构线索：CH₂=CHCN；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -1822,6 +1866,7 @@
       "summary": "1-氯丙烷属于卤代烃，分子中含有卤素原子。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 54, 58；结构线索：CH₃CH₂CH₂Cl；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -1857,6 +1902,7 @@
       "summary": "1-氯丁烷属于卤代烃，分子中含有卤素原子。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 54；结构线索：CH₃CH₂CH₂CH₂Cl；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -1892,6 +1938,7 @@
       "summary": "1-氯戊烷属于卤代烃，分子中含有卤素原子。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 54；结构线索：CH₃CH₂CH₂CH₂CH₂Cl；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -1937,6 +1984,7 @@
       "summary": "1-溴丁烷属于卤代烃，分子中含有卤素原子。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 56, 58；结构线索：CH₃CH₂CH₂CH₂Br；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -1972,6 +2020,7 @@
       "summary": "四氟乙烯属于卤代烃，分子中含有卤素原子。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 57；结构线索：CF₂=CF₂；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -2047,6 +2096,7 @@
       "summary": "丙三醇属于醇，分子中含有羟基。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 59, 60, 67, 78, 79；结构线索：HOCH₂CH(OH)CH₂OH；丙三醇（甘油）；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -2105,6 +2155,7 @@
       "summary": "丙醛属于醛，分子中含有醛基。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 70, 71, 72；结构线索：CH₃CH₂CHO；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -2190,6 +2241,7 @@
       "summary": "甲酸属于羧酸，分子中含有羧基。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 71, 73, 74, 75, 83, 96；结构线索：HCOOH；p73展示甲酸分子结构；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -2258,6 +2310,7 @@
       "summary": "乙二酸属于羧酸，分子中含有羧基。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 73, 74, 75, 88；结构线索：HOOC—COOH；最简单二元羧酸；p73俗称草酸；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -2316,6 +2369,7 @@
       "summary": "油酸属于羧酸，分子中含有羧基。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 78, 79, 80；结构线索：C₁₇H₃₃COOH；p80标注顺-9-十八碳烯酸（油酸）；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -2361,6 +2415,7 @@
       "summary": "甲酸甲酯属于酯，分子中含有酯基。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 83；结构线索：HCOOCH₃；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -2406,6 +2461,7 @@
       "summary": "苯胺属于胺，分子中含有氨基。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 80, 81；结构线索：C₆H₅NH₂；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -2441,6 +2497,7 @@
       "summary": "苯甲酰胺属于酰胺，分子中含有酰胺基。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 81；结构线索：C₆H₅CONH₂；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -2476,6 +2533,7 @@
       "summary": "乙酸异戊酯属于酯，分子中含有酯基。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 77；结构线索：CH₃COOCH₂CH₂CH(CH₃)₂；香蕉气味示例；第三批 checked 清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"

@@ -138,7 +138,9 @@ export function ViewerCaption({
   showLonePairs?: boolean;
 }) {
   let note = '拖动旋转 · 滚轮缩放 · 双击复位';
-  if (viewMode === 'space-filling') {
+  if (viewMode === 'skeletal') {
+    note = '键线式：折点与端点代表碳原子，碳上的氢通常省略；杂原子、形式电荷与已确定的构型显式标出';
+  } else if (viewMode === 'space-filling') {
     note = '按范德华半径近似呈现，原子间会有重叠';
   } else if (viewMode === 'cloud') {
     note = '电子云与孤对电子为教学示意，并非量化计算结果';
@@ -149,7 +151,7 @@ export function ViewerCaption({
   } else if (molecule.id === 'h2o' && showLonePairs) {
     note = '两对孤对分别伸向 H—O—H 平面的前后两侧，与两根 O—H 键构成四面体电子域';
   }
-  if (molecule.viewLimits && viewMode !== 'intermolecular') {
+  if (molecule.viewLimits && viewMode !== 'intermolecular' && viewMode !== 'skeletal') {
     note = `${note}；俯仰视角已锁定，可左右拖动旋转`;
   }
 
@@ -159,7 +161,9 @@ export function ViewerCaption({
         <i aria-hidden="true" />
         {note}
       </span>
-      <span className="viewer-caption-aside">高中化学 · 教学近似模型</span>
+      <span className="viewer-caption-aside">
+        {viewMode === 'skeletal' ? '高中化学 · 结构式' : '高中化学 · 教学近似模型'}
+      </span>
     </div>
   );
 }

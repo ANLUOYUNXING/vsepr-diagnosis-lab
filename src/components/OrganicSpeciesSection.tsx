@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { Rotate3D, RotateCcw } from 'lucide-react';
 import { SPECIES_KIND_LABEL, type OrganicSpeciesData } from '../data/organicSpecies';
 import { VIEW_MODE_LABEL, type ViewMode } from '../data/molecules';
@@ -6,7 +6,12 @@ import { ElementLegend, ModeSwitch } from './ui';
 import { MoleculeStage } from './MoleculeStage';
 import { SpeciesOverviewCard } from './SpeciesOverviewCard';
 
+const SkeletalFormula = lazy(() => import('./SkeletalFormula'));
+
 function captionFor(species: OrganicSpeciesData, viewMode: ViewMode): string {
+  if (viewMode === 'skeletal') {
+    return '键线式：折点与端点代表碳原子，碳上的氢通常省略；杂原子、形式电荷与已确定的构型显式标出';
+  }
   if (viewMode === 'intermolecular') return species.imf?.sceneNote ?? '分子间作用力示意';
   if (viewMode === 'space-filling') return '按范德华半径近似呈现，原子间会有重叠';
   if (viewMode === 'cloud') return '电子云与孤对电子为教学示意，并非量化计算结果';
@@ -19,7 +24,15 @@ function captionFor(species: OrganicSpeciesData, viewMode: ViewMode): string {
  * wired for species pages; the public catalogue itself is populated in S2+.
  */
 export function OrganicSpeciesSection({ species }: { species: OrganicSpeciesData }) {
-  const firstView = species.availableViews[0] ?? 'ball-stick';
+  const hasSkeletal = species.availableViews.includes('skeletal');
+  const viewModes = useMemo<ViewMode[]>(
+    () =>
+      hasSkeletal
+        ? ['skeletal', ...species.availableViews.filter((mode) => mode !== 'skeletal')]
+        : species.availableViews,
+    [hasSkeletal, species.availableViews],
+  );
+  const firstView = viewModes[0] ?? 'ball-stick';
   const [viewMode, setViewMode] = useState<ViewMode>(firstView);
   const [resetSignal, setResetSignal] = useState(0);
   const [showAngles, setShowAngles] = useState(true);
@@ -28,11 +41,12 @@ export function OrganicSpeciesSection({ species }: { species: OrganicSpeciesData
   const viewerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    setViewMode(species.availableViews[0] ?? 'ball-stick');
+    setViewMode(viewModes[0] ?? 'ball-stick');
     setResetSignal((value) => value + 1);
-  }, [species.id, species.availableViews]);
+  }, [species.id, species.availableViews, hasSkeletal]);
 
   const layersAvailable = viewMode === 'ball-stick' || viewMode === 'cloud';
+  const isSkeletal = viewMode === 'skeletal' && hasSkeletal;
   const hasAngles = (species.angles?.length ?? 0) > 0;
   const hasLonePairs = (species.lonePairs?.length ?? 0) > 0;
   const hasDipole = Boolean(species.dipole);
@@ -73,14 +87,14 @@ export function OrganicSpeciesSection({ species }: { species: OrganicSpeciesData
           </div>
           <p className="section-lede">
             {species.summary ??
-              `${species.formula} 的交互式三维结构模型${species.availableViews.length > 0 ? `，支持${species.availableViews.map((view) => VIEW_MODE_LABEL[view]).join(' / ')}视图` : ''}。`}
+              `${species.formula} 的交互式结构模型${viewModes.length > 0 ? `，支持${viewModes.map((view) => VIEW_MODE_LABEL[view]).join(' / ')}视图` : ''}。`}
           </p>
         </div>
 
         <div className="workbench" id="workbench">
           <div className="lab-viewer" ref={viewerRef}>
             <div className="viewer-toolbar">
-              <ModeSwitch value={viewMode} onChange={setViewMode} modes={species.availableViews} />
+              <ModeSwitch value={viewMode} onChange={setViewMode} modes={viewModes} />
               {showAnyToggle && (
                 <div className="layer-toggles" role="group" aria-label="显示图层">
                   {hasAngles && (
@@ -126,32 +140,46 @@ export function OrganicSpeciesSection({ species }: { species: OrganicSpeciesData
               )}
             </div>
 
-            <div className="lab-stage stage-wrap">
-              <MoleculeStage
-                molecule={species}
-                viewMode={viewMode}
-                showAngles={showAngles && layersAvailable}
-                showLonePairs={showLonePairs && layersAvailable}
-                showDipole={showDipole && layersAvailable}
-                resetSignal={resetSignal}
-                variant="lab"
-              />
-              <div className="stage-actions">
-                <button
-                  type="button"
-                  className="stage-icon-button"
-                  aria-label="复位分子视角"
-                  title="复位视角"
-                  onClick={() => setResetSignal((value) => value + 1)}
+            <div className={`lab-stage stage-wrap${isSkeletal ? ' lab-stage--skeletal' : ''}`}>
+              {isSkeletal ? (
+                <Suspense
+                  fallback={
+                    <div className="skeletal-missing" role="status">
+                      正在展开键线式…
+                    </div>
+                  }
                 >
-                  <RotateCcw size={16} aria-hidden="true" />
-                </button>
-              </div>
-              <ElementLegend molecule={species} />
-              <div className="stage-hint">
-                <Rotate3D size={14} aria-hidden="true" />
-                拖动旋转 · 滚轮缩放
-              </div>
+                  <SkeletalFormula id={species.id} name={species.name} />
+                </Suspense>
+              ) : (
+                <>
+                  <MoleculeStage
+                    molecule={species}
+                    viewMode={viewMode}
+                    showAngles={showAngles && layersAvailable}
+                    showLonePairs={showLonePairs && layersAvailable}
+                    showDipole={showDipole && layersAvailable}
+                    resetSignal={resetSignal}
+                    variant="lab"
+                  />
+                  <div className="stage-actions">
+                    <button
+                      type="button"
+                      className="stage-icon-button"
+                      aria-label="复位分子视角"
+                      title="复位视角"
+                      onClick={() => setResetSignal((value) => value + 1)}
+                    >
+                      <RotateCcw size={16} aria-hidden="true" />
+                    </button>
+                  </div>
+                  <ElementLegend molecule={species} />
+                  <div className="stage-hint">
+                    <Rotate3D size={14} aria-hidden="true" />
+                    拖动旋转 · 滚轮缩放
+                  </div>
+                </>
+              )}
             </div>
 
             <div className="viewer-caption">
@@ -159,7 +187,9 @@ export function OrganicSpeciesSection({ species }: { species: OrganicSpeciesData
                 <i aria-hidden="true" />
                 {captionFor(species, viewMode)}
               </span>
-              <span className="viewer-caption-aside">高中化学 · 教学近似模型</span>
+              <span className="viewer-caption-aside">
+                {isSkeletal ? '高中化学 · 结构式' : '高中化学 · 教学近似模型'}
+              </span>
             </div>
           </div>
 

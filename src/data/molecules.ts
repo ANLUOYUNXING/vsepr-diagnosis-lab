@@ -2,7 +2,7 @@ export type ElementSymbol = 'H' | 'C' | 'N' | 'O' | 'F' | 'B' | 'S' | 'Cl' | 'Br
 
 export type Vec3 = [number, number, number];
 
-export type ViewMode = 'ball-stick' | 'space-filling' | 'cloud' | 'intermolecular';
+export type ViewMode = 'skeletal' | 'ball-stick' | 'space-filling' | 'cloud' | 'intermolecular';
 
 /**
  * Legacy name kept for compatibility. Catalogue ids are plain strings so that
@@ -266,6 +266,7 @@ export const LIBRARY_CATEGORY_LABEL = {
 } as const;
 
 export const VIEW_MODE_LABEL: Record<ViewMode, string> = {
+  skeletal: '键线式',
   'ball-stick': '球棍',
   'space-filling': '空间填充',
   cloud: '电子云',

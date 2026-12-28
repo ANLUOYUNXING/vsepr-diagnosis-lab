@@ -53,6 +53,7 @@
       "summary": "溴乙烷属于卤代烃；可看作乙烷分子中的一个氢原子被溴原子取代。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》印刷页 4, 5, 7；结构线索：CH₃CH₂Br；第二批 30 条清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -98,6 +99,7 @@
       "summary": "氯乙烷属于卤代烃；可看作乙烷分子中的一个氢原子被氯原子取代。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》印刷页 29, 52；结构线索：CH₃CH₂Cl；第二批 30 条清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -147,6 +149,7 @@
       "summary": "溴苯是苯环上的一个氢被溴原子取代的卤代芳香烃。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》印刷页 4, 44；结构线索：苯环—Br；第二批 30 条清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -192,6 +195,7 @@
       "summary": "一氯甲烷（氯甲烷）是甲烷分子中的一个氢被氯原子取代的卤代烃。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》印刷页 5, 8；结构线索：CH₃Cl；甲烷一个H被Cl取代；第二批 30 条清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -271,6 +275,7 @@
       "summary": "二氯甲烷是甲烷分子中的两个氢被两个氯原子取代的卤代烃。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》印刷页 10, 11, 13, 14, 33；结构线索：CH₂Cl₂；第二批 30 条清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -316,6 +321,7 @@
       "summary": "三氯甲烷（氯仿）是甲烷分子中的三个氢被氯原子取代的卤代烃。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》印刷页 13, 25；结构线索：CHCl₃；第二批 30 条清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -374,6 +380,7 @@
       "summary": "四氯化碳是甲烷分子中的四个氢全部被氯原子取代的卤代烃。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》印刷页 13, 48, 51；结构线索：CCl₄；第二批 30 条清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -419,6 +426,7 @@
       "summary": "甲醇是最简单的饱和一元醇，羟基与甲基相连。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》印刷页 5, 21；结构线索：CH₃OH；第二批 30 条清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -525,6 +533,7 @@
       "summary": "乙醇是饱和一元醇，羟基与乙基相连，是常见的醇类代表物。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》印刷页 5, 7, 10, 12, 18, 19, 21, 25；结构线索：CH₃CH₂OH；第二批 30 条清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -563,6 +572,7 @@
       "summary": "1-丙醇是直链饱和一元醇，羟基连接在丙基链端的碳原子上。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》印刷页 22；结构线索：CH₃CH₂CH₂OH；第二批 30 条清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -598,6 +608,7 @@
       "summary": "2-丙醇是饱和一元醇，羟基连接在中间的碳原子上（异丙醇）。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》印刷页 22；结构线索：CH₃CH(OH)CH₃；第二批 30 条清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -656,6 +667,7 @@
       "summary": "乙二醇是含两个羟基的二元醇，两个碳原子各连一个羟基；中文名为结构推断名。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》印刷页 12, 21, 22；结构线索：HOCH₂CH₂OH；第二批 30 条清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -691,6 +703,7 @@
       "summary": "苯酚是苯环上的一个氢被羟基取代的酚类化合物。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》印刷页 5；结构线索：苯环—OH；第二批 30 条清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -758,6 +771,7 @@
       "summary": "二甲醚是氧原子两端各连一个甲基的醚，与乙醇互为同分异构体。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》印刷页 10, 18, 19, 21；结构线索：CH₃OCH₃；第二批 30 条清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -813,6 +827,7 @@
       "summary": "乙醚是氧原子两端各连一个乙基的醚。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》印刷页 5, 14, 26；结构线索：CH₃CH₂OCH₂CH₃；第二批 30 条清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -861,6 +876,7 @@
       "summary": "乙醛是含醛基的饱和一元醛，醛基碳与甲基相连。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》印刷页 5, 39；结构线索：CH₃CHO；第二批 30 条清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -906,6 +922,7 @@
       "summary": "丙酮是最简单的酮，羰基两端各连一个甲基。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》印刷页 5, 42；结构线索：CH₃COCH₃；第二批 30 条清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -941,6 +958,7 @@
       "summary": "丙烯醛是含碳碳双键和醛基的不饱和醛；中文名为结构推断名。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》印刷页 12；结构线索：CH₂=CH—CHO；第二批 30 条清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -986,6 +1004,7 @@
       "summary": "苯甲醛是苯环与醛基直接相连的芳香醛；中文名为结构推断名。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》印刷页 6, 12；结构线索：C₆H₅—CHO；第二批 30 条清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -1031,6 +1050,7 @@
       "summary": "苯甲醇是苯环与羟甲基相连的芳香醇；中文名为结构推断名。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》印刷页 6, 12；结构线索：C₆H₅—CH₂OH；第二批 30 条清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -1096,6 +1116,7 @@
       "summary": "乙酸是含两个碳原子的饱和一元羧酸，官能团为羧基。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》印刷页 5, 11, 25, 42；结构线索：CH₃COOH；第二批 30 条清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -1134,6 +1155,7 @@
       "summary": "丙酸是含三个碳原子的饱和一元羧酸；中文名为由结构简式推断。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》印刷页 12；结构线索：CH₃CH₂COOH；第二批 30 条清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -1169,6 +1191,7 @@
       "summary": "正丁酸是含四个碳原子的直链饱和一元羧酸。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》印刷页 42；结构线索：CH₃CH₂CH₂COOH；第二批 30 条清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -1254,6 +1277,7 @@
       "summary": "苯甲酸是苯环与羧基直接相连的芳香羧酸。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》印刷页 6, 14, 15, 26, 49, 52；结构线索：C₆H₅—COOH；第二批 30 条清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -1299,6 +1323,7 @@
       "summary": "丙烯酸是含碳碳双键与羧基的不饱和羧酸。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》印刷页 6, 12；结构线索：CH₂=CHCOOH；第二批 30 条清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -1344,6 +1369,7 @@
       "summary": "乙酸乙酯是乙酸与乙醇酯化对应的酯，官能团为酯基。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》印刷页 5, 14；结构线索：CH₃COOCH₂CH₃；第二批 30 条清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -1379,6 +1405,7 @@
       "summary": "丙酸甲酯是丙酸与甲醇对应的酯，官能团为酯基；中文名为结构推断名。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》印刷页 12；结构线索：CH₃CH₂COOCH₃；第二批 30 条清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -1414,6 +1441,7 @@
       "summary": "甲胺是最简单的脂肪胺，甲基与氨基相连。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》印刷页 5；结构线索：CH₃NH₂；第二批 30 条清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -1449,6 +1477,7 @@
       "summary": "乙酰胺是乙酸的羧酸衍生物，羧基中的羟基被氨基取代。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》印刷页 5；结构线索：CH₃CONH₂；第二批 30 条清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"
@@ -1494,6 +1523,7 @@
       "summary": "尿素是碳酸的二酰胺，分子中含有两个氨基和一个羰基。",
       "structureSource": "人教（2019）选择性必修3《有机化学基础》印刷页 11, 12；结构线索：CO(NH₂)₂；第二批 30 条清单复核（2026-12-27）。",
       "availableViews": [
+        "skeletal",
         "ball-stick",
         "space-filling",
         "cloud"

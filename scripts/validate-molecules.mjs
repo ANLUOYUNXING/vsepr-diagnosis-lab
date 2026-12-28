@@ -3,6 +3,7 @@
 // Node 24 can import the TypeScript data module directly (types are stripped).
 import { ELEMENTS, MOLECULES } from '../src/data/molecules.ts';
 import { ORGANIC_SPECIES } from '../src/data/organicSpecies.ts';
+import { SKELETAL_FORMULAS } from '../src/data/skeletalFormulas.ts';
 
 const failures = [];
 const check = (condition, message) => {
@@ -402,7 +403,7 @@ for (const [index, species] of ORGANIC_SPECIES.entries()) {
   if (generator?.params !== undefined) check(typeof generator.params === 'string' && generator.params.length > 0, p('coordinateGenerator.params 必须是非空字符串'));
   check(Array.isArray(species.availableViews) && species.availableViews.length > 0, p('availableViews 至少声明一个可用视图'));
   if (Array.isArray(species.availableViews)) {
-    check(species.availableViews.every((view) => ['ball-stick', 'space-filling', 'cloud', 'intermolecular'].includes(view)), p('availableViews 含未知视图'));
+    check(species.availableViews.every((view) => ['skeletal', 'ball-stick', 'space-filling', 'cloud', 'intermolecular'].includes(view)), p('availableViews 含未知视图'));
     check(new Set(species.availableViews).size === species.availableViews.length, p('availableViews 不能重复'));
     if (species.availableViews.includes('intermolecular')) {
       check(species.imf !== undefined, p('声明了 intermolecular 视图就必须有审校过的 imf 场景'));
@@ -576,6 +577,46 @@ for (const [index, species] of ORGANIC_SPECIES.entries()) {
   }
 }
 
+// Skeletal (bond-line) formulas: every reviewed organic species and the five
+// legacy organic VSEPR teaching models must have one RDKit 2D depiction; the
+// six legacy inorganic models must not be given a skeletal view.
+const legacyOrganicMolecules = MOLECULES.filter((molecule) => molecule.category === 'organic');
+const legacyInorganicMolecules = MOLECULES.filter((molecule) => molecule.category !== 'organic');
+const expectedSkeletalIds = new Set([
+  ...legacyOrganicMolecules.map((molecule) => molecule.id),
+  ...ORGANIC_SPECIES.map((species) => species.id),
+]);
+const skeletalIds = Object.keys(SKELETAL_FORMULAS);
+const sp = (message) => `skeletal: ${message}`;
+check(skeletalIds.length === expectedSkeletalIds.size, sp(`SKELETAL_FORMULAS 应覆盖 ${expectedSkeletalIds.size} 个有机条目，实际 ${skeletalIds.length} 个`));
+for (const id of expectedSkeletalIds) check(Object.hasOwn(SKELETAL_FORMULAS, id), sp(`SKELETAL_FORMULAS 缺少有机条目 ${id}`));
+for (const id of skeletalIds) check(expectedSkeletalIds.has(id), sp(`SKELETAL_FORMULAS 含非有机/未知条目 ${id}`));
+for (const species of ORGANIC_SPECIES) {
+  check(species.availableViews[0] === 'skeletal', sp(`${species.id} 的 availableViews 首位应为 skeletal`));
+  const depiction = SKELETAL_FORMULAS[species.id];
+  if (depiction) check(depiction.sourceSmiles === species.smiles, sp(`${species.id} 的键线式 sourceSmiles 应与 organic SMILES 一致`));
+}
+const expectedLegacySkeletalSmiles = { ch4: 'C', c2h4: 'C=C', c2h2: 'C#C', c6h6: 'c1ccccc1', ch2o: 'C=O' };
+for (const molecule of legacyOrganicMolecules) {
+  const depiction = SKELETAL_FORMULAS[molecule.id];
+  if (depiction) {
+    check(depiction.sourceSmiles === expectedLegacySkeletalSmiles[molecule.id], sp(`${molecule.id} legacy 键线式 SMILES 不符`));
+    check(depiction.alt.includes(molecule.name), sp(`${molecule.id} 键线式 alt 应包含名称 ${molecule.name}`));
+  }
+}
+for (const molecule of legacyInorganicMolecules) check(!SKELETAL_FORMULAS[molecule.id], sp(`非有机 legacy 模型 ${molecule.id} 不应有键线式`));
+for (const [id, depiction] of Object.entries(SKELETAL_FORMULAS)) {
+  check(typeof depiction.svg === 'string' && depiction.svg.startsWith('<svg') && depiction.svg.endsWith('</svg>'), sp(`${id} 键线式 svg 应为完整 inline svg`));
+  check(!/<script\b|<foreignObject\b|\son\w+\s*=/i.test(depiction.svg), sp(`${id} 键线式 svg 不应含可执行内容`));
+  check(depiction.width === 640 && depiction.height === 420 && depiction.viewBox === '0 0 640 420', sp(`${id} 键线式尺寸/viewBox 应为 640×420`));
+  check(depiction.svg.includes("viewBox='0 0 640 420'") || depiction.svg.includes('viewBox="0 0 640 420"'), sp(`${id} 键线式 svg 自带 viewBox 不符`));
+  check(!/<rect\b/i.test(depiction.svg), sp(`${id} 键线式应透明底（不应有背景 rect）`));
+  check(typeof depiction.sourceSmiles === 'string' && depiction.sourceSmiles.length > 0, sp(`${id} 键线式缺少 sourceSmiles`));
+  check(typeof depiction.alt === 'string' && depiction.alt.trim().length > 0, sp(`${id} 键线式缺少 alt`));
+  check(depiction.generator?.tool === 'RDKit' && depiction.generator?.method === 'MolDraw2DSVG + CoordGen' && depiction.generator?.background === 'transparent', sp(`${id} 键线式生成器元数据不符`));
+  check(typeof depiction.generator?.version === 'string' && depiction.generator.version.length > 0, sp(`${id} 键线式缺少 RDKit 版本`));
+}
+
 if (failures.length > 0) {
   console.error(`Molecule data check failed: ${failures.length} problem(s).`);
   for (const failure of failures) console.error(`  ✗ ${failure}`);
@@ -594,3 +635,4 @@ for (const molecule of MOLECULES) {
 if (ORGANIC_SPECIES.length > 0) {
   console.log(`Organic species check passed — ${ORGANIC_SPECIES.length} reviewed records.`);
 }
+console.log(`Skeletal formula check passed — ${skeletalIds.length} depictions (107 reviewed organic + 5 legacy organic).`);

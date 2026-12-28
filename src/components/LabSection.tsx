@@ -1,17 +1,21 @@
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Lightbulb, Maximize2, Minimize2, Rotate3D, RotateCcw } from 'lucide-react';
 import { MOLECULES, MOLECULE_BY_ID, type MoleculeId, type ViewMode } from '../data/molecules';
 import { moleculePageHash } from '../lib/moleculeRoutes';
+import { LEGACY_SKELETAL_IDS } from '../lib/skeletalSupport';
 import { MoleculeStage } from './MoleculeStage';
 import { MoleculePageHeading } from './MoleculePageHeading';
 import { MoleculeCatalog } from './MoleculeCatalog';
 import {
   ElementLegend,
   ModeSwitch,
+  VIEW_MODES,
   ViewerCaption,
   ViewerMeta,
   VseprNotation,
 } from './ui';
+
+const SkeletalFormula = lazy(() => import('./SkeletalFormula'));
 
 interface LabSectionProps {
   selectedId: MoleculeId;
@@ -42,6 +46,13 @@ export function LabSection({
   standalone = false,
 }: LabSectionProps) {
   const molecule = MOLECULE_BY_ID[selectedId];
+  const hasSkeletal = LEGACY_SKELETAL_IDS.has(molecule.id);
+  // App resets unsupported views on the next effect; keep this render defensive
+  // so a non-organic molecule never receives a dangling active mode.
+  const activeViewMode: ViewMode =
+    viewMode === 'skeletal' && !hasSkeletal ? 'ball-stick' : viewMode;
+  const viewModes = hasSkeletal ? (['skeletal', ...VIEW_MODES] as ViewMode[]) : VIEW_MODES;
+  const viewingSkeletal = activeViewMode === 'skeletal';
   const [resetSignal, setResetSignal] = useState(0);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const viewerRef = useRef<HTMLDivElement>(null);
@@ -68,7 +79,7 @@ export function LabSection({
     }
   };
 
-  const layersAvailable = viewMode === 'ball-stick' || viewMode === 'cloud';
+  const layersAvailable = activeViewMode === 'ball-stick' || activeViewMode === 'cloud';
   const hasLonePairs = molecule.lonePairCount > 0;
   const hasDipole = Boolean(molecule.dipole);
   const totalDomains = molecule.bondingDomains + molecule.lonePairCount;
@@ -115,7 +126,7 @@ export function LabSection({
         <div className="workbench" id="workbench">
           <div className="lab-viewer" ref={viewerRef}>
             <div className="viewer-toolbar">
-              <ModeSwitch value={viewMode} onChange={onViewModeChange} />
+              <ModeSwitch value={activeViewMode} onChange={onViewModeChange} modes={viewModes} />
               <div className="layer-toggles" role="group" aria-label="显示图层">
                 <button
                   type="button"
@@ -165,27 +176,41 @@ export function LabSection({
               </div>
             </div>
 
-            <div className="lab-stage stage-wrap">
-              <MoleculeStage
-                molecule={molecule}
-                viewMode={viewMode}
-                showAngles={showAngles}
-                showLonePairs={showLonePairs}
-                showDipole={showDipole}
-                resetSignal={resetSignal}
-                variant="lab"
-              />
-              <ViewerMeta molecule={molecule} light />
-              <div className="stage-actions">
-                <button
-                  type="button"
-                  className="stage-icon-button"
-                  aria-label="复位分子视角"
-                  title="复位视角"
-                  onClick={() => setResetSignal((value) => value + 1)}
+            <div className={`lab-stage stage-wrap${viewingSkeletal ? ' lab-stage--skeletal' : ''}`}>
+              {viewingSkeletal ? (
+                <Suspense
+                  fallback={
+                    <div className="skeletal-missing" role="status">
+                      正在展开键线式…
+                    </div>
+                  }
                 >
-                  <RotateCcw size={16} aria-hidden="true" />
-                </button>
+                  <SkeletalFormula id={molecule.id} name={molecule.name} />
+                </Suspense>
+              ) : (
+                <MoleculeStage
+                  molecule={molecule}
+                  viewMode={activeViewMode}
+                  showAngles={showAngles}
+                  showLonePairs={showLonePairs}
+                  showDipole={showDipole}
+                  resetSignal={resetSignal}
+                  variant="lab"
+                />
+              )}
+              {!viewingSkeletal && <ViewerMeta molecule={molecule} light />}
+              <div className="stage-actions">
+                {!viewingSkeletal && (
+                  <button
+                    type="button"
+                    className="stage-icon-button"
+                    aria-label="复位分子视角"
+                    title="复位视角"
+                    onClick={() => setResetSignal((value) => value + 1)}
+                  >
+                    <RotateCcw size={16} aria-hidden="true" />
+                  </button>
+                )}
                 <button
                   type="button"
                   className="stage-icon-button"
@@ -200,16 +225,18 @@ export function LabSection({
                   )}
                 </button>
               </div>
-              <ElementLegend molecule={molecule} />
-              <div className="stage-hint">
-                <Rotate3D size={14} aria-hidden="true" />
-                拖动旋转 · 滚轮缩放
-              </div>
+              {!viewingSkeletal && <ElementLegend molecule={molecule} />}
+              {!viewingSkeletal && (
+                <div className="stage-hint">
+                  <Rotate3D size={14} aria-hidden="true" />
+                  拖动旋转 · 滚轮缩放
+                </div>
+              )}
             </div>
 
             <ViewerCaption
               molecule={molecule}
-              viewMode={viewMode}
+              viewMode={activeViewMode}
               showDipole={showDipole && layersAvailable && hasDipole}
               showLonePairs={showLonePairs && layersAvailable && hasLonePairs}
             />
