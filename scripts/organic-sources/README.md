@@ -3,12 +3,14 @@
 `batch-1.json` is the reviewed input for the first set of textbook hydrocarbons
 (19 records); `batch-2.json` holds the reviewed chapter-3 derivatives batch (30
 records); `batch-3.json` holds the third reviewed textbook batch (58 records,
-including remaining ch1–2 items and more chapter-3 entries). Each was seeded by
-an independently reviewed manifest under the project review workspace; only
-rows whose review checklist is `checked` may be entered here. Draft candidates,
+including remaining ch1–2 items and more chapter-3 entries); `batch-4.json`
+holds the fourth reviewed textbook batch (20 simple chapter-4–5 entries:
+glycine plus chapter-5 monomers/raw materials). Each was seeded by an
+independently reviewed manifest under the project review workspace; only rows
+whose review checklist is `checked` may be entered here. Draft candidates,
 `defer` rows and any unresolved structures stay out of these files. The
 generator reads all `batch-*.json` files by default and emits one
-deterministically ordered array (19 + 30 + 58 = 107 reviewed records).
+deterministically ordered array (19 + 30 + 58 + 20 = 127 reviewed records).
 
 ## Regenerate the static data
 
@@ -20,7 +22,7 @@ VSEPR_RDKIT_PATH=/path/to/rdkit python scripts/build-organic-species.py
 # validation / CI helper: compare generated output without writing
 VSEPR_RDKIT_PATH=/path/to/rdkit python scripts/build-organic-species.py --check
 
-# separate offline 2D skeletal atlas (107 reviewed organic + 5 legacy organic)
+# separate offline 2D skeletal atlas (127 reviewed organic + 5 legacy organic)
 VSEPR_RDKIT_PATH=/path/to/rdkit python scripts/build-skeletal-formulae.py
 VSEPR_RDKIT_PATH=/path/to/rdkit python scripts/build-skeletal-formulae.py --check
 ```
@@ -49,9 +51,10 @@ VSEPR_RDKIT_PATH=/path/to/rdkit python scripts/build-skeletal-formulae.py --chec
   from the same canonical isomeric SMILES (RDKit `MolDraw2DSVG + CoordGen`,
   640×420 transparent SVG, dark-stage palette, alt text and sourceSmiles).
   It reads the reviewed organic batches plus the five fixed legacy organic
-  (CH₄/C₂H₄/C₂H₂/C₆H₆/CH₂O) SMILES and must emit exactly 112 depictions; the
+  (CH₄/C₂H₄/C₂H₂/C₆H₆/CH₂O) SMILES and must emit exactly 132 depictions; the
   six legacy inorganic models are excluded. `--check` verifies deterministic
-  output. The 107 organic records' `availableViews` start with `skeletal`.
+  output. The current atlas is 132 depictions (127 organic + 5 legacy); the
+  127 organic records' `availableViews` start with `skeletal`.
 
 ## Data/editorial boundaries
 

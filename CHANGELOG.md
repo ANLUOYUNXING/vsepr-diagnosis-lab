@@ -1,6 +1,20 @@
 # 更新日志
 
-本项目遵循语义化版本号。当前版本为 **v1.8.0**。
+本项目遵循语义化版本号。当前版本为 **v1.9.0**。
+
+## [1.9.0] - 2026-12-28
+
+### 第四批 20 个已核销第4–5章教材模型
+
+- 模型库由 118 个增至 **138 个**：原有旧基础模型 11 + 四批 127 个 reviewed organic（首批 19、第二批 30、第三批 58、第四批 20）。第四批来自 `v1.9-ch45-candidates.review-manifest.json`：20/20 独立审查员逐条 `checked`，教材 p112/p118/p133/p134/p135/p139/p142/p143/p153 页图已逐页核对；无退回。只代表第4–5章首批少量候选，**不代表第4–5章或全书完成**；设计师的23条 defer 重评（含10条立体未指定 2D-only 提议）不并入本轮。
+- 第四章 生物大分子补入 **1 条**：甘氨酸（氨基乙酸，第二节 蛋白质，p112/p118）。
+- 第五章 合成高分子补入 **19 条**：第一节 合成高分子的基本方法 **14**（乙酸乙烯酯、4-甲基苯乙烯、丙烯酰胺、1,1-二氯乙烯、5-羟基戊酸、戊二酸、1,3-丙二醇、间苯二甲酸、1,4-丁二醇、丁二酸、1,6-己二醇、己二酸、对苯二甲酸、二氟一氯甲烷）；第二节 高分子材料 **5**（己二胺、癸二酸、癸二胺、6-氨基己酸、对苯二胺）。
+- 新批 `scripts/organic-sources/batch-4.json` 20 条全部 `reviewStatus=reviewed`、教材原文名 `textbook_name`、无未指定手性/E-Z、无形式电荷；每条 `availableViews=["skeletal","ball-stick","space-filling","cloud"]`（新模型同样默认键线式）。旧条目与 6 个非有机 legacy 的视图边界不变。
+- 生成器：四来源 19 + 30 + 58 + 20 = **127 reviewed organic**；`build-organic-species.py --check` 通过（combined sha `1e828d66c726…`）。`build-skeletal-formulae.py` 重新生成 **132 条**（127 organic + 5 legacy organic）键线式；`--check` 通过（input sha `68e94823f7b7…`）。validator 的键线式计数文案改为动态，当前输出 `Organic species check passed — 127 reviewed records.` 与 `Skeletal formula check passed — 132 depictions (127 reviewed organic + 5 legacy organic).`。
+- 目录现为 **138 条** = 已有基础模型 11 + 第二章 烃 48 + 第三章 烃的衍生物 59 + 第四章 生物大分子 1 + 第五章 合成高分子 19；第五章小节 14 / 5。官能团/类别计数：烷烃20、烯烃13、炔烃2、二烯烃2、环烷烃1、芳香烃9、顺反异构2、卤代烃23、醇12、酚4、醚2、醛4、酮2、羧酸17、酯7、胺5、酰胺5、硝基化合物2、磺酸1、腈1、氨基酸2。
+- 验证：`pnpm validate:data`、`pnpm typecheck`、`pnpm build`、两个生成器 `--check` 通过。真实浏览器：目录 138 rows / 五章节组计数正确；20 个新物种逐条默认键线式→球棍→空间填充→电子云→键线式共 80 checks problems=[]；手机 390×844 新20页全部默认键线式、SVG在舞台内、无横溢、canvas0、console0；旧模型回归通过。教材新页图为 `inventory/pages_png/pdf117_p112` 等9张。
+- GitHub Release：<https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/tag/v1.9.0>
+- 线上网站：<https://anluoyunxing.github.io/vsepr-diagnosis-lab/>
 
 ## [1.8.0] - 2026-12-27
 
