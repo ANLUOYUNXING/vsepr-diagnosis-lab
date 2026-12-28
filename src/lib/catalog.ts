@@ -236,6 +236,19 @@ export interface CatalogChapterView {
   sections: CatalogSectionView[];
 }
 
+const chineseNumeral = (value: string): number => {
+  const digits: Record<string, number> = { 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9 };
+  if (!value.includes('十')) return digits[value] ?? Number.MAX_SAFE_INTEGER;
+  const [tens, ones] = value.split('十');
+  return (tens ? digits[tens] ?? 0 : 1) * 10 + (ones ? digits[ones] ?? 0 : 0);
+};
+
+/** Textbook sections are ordered 第一节 → 第二节 → …, not by earliest printed page. */
+const sectionOrder = (label: string): number => {
+  const match = /^第([一二三四五六七八九十]+)节/.exec(label);
+  return match ? chineseNumeral(match[1]) : Number.MAX_SAFE_INTEGER;
+};
+
 /** Data-driven chapter → section tree. Empty chapters/groups are omitted. */
 export function getCatalogChapters(items: readonly CatalogItem[]): CatalogChapterView[] {
   const chapters: CatalogChapterView[] = [];
@@ -264,6 +277,7 @@ export function getCatalogChapters(items: readonly CatalogItem[]): CatalogChapte
       }
       section.count += 1;
     }
+    sections.sort((a, b) => sectionOrder(a.label) - sectionOrder(b.label) || a.label.localeCompare(b.label, 'zh-CN'));
     chapters.push({
       key: `ch${chapter.number}`,
       label: chapter.label,

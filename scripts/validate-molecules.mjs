@@ -374,6 +374,15 @@ for (const [index, species] of ORGANIC_SPECIES.entries()) {
   check(!seenIds.has(species.id), p('id 重复或与旧 VSEPR 库冲突'));
   seenIds.add(species.id);
   check(typeof species.name === 'string' && species.name.length > 0, p('name 不能为空'));
+  if (species.nameStatus !== undefined) {
+    check(
+      ['textbook_name', 'textbook_alias_merged', 'inferred_from_structure', 'inferred_from_formula', 'inferred_common_name', 'inferred_from_reaction', 'inferred_from_route'].includes(species.nameStatus),
+      p('nameStatus 不合法'),
+    );
+  }
+  if (species.inchiKey !== undefined) {
+    check(/^[A-Z]{14}-[A-Z]{10}-[A-Z]$/.test(species.inchiKey), p('inchiKey 格式不合法'));
+  }
   check(typeof species.formula === 'string' && species.formula.length > 0, p('formula 不能为空'));
   check(['molecule', 'ion', 'repeat-unit', 'fragment'].includes(kind), p('kind 不合法'));
   if (species.aliases !== undefined) {
@@ -411,6 +420,8 @@ for (const [index, species] of ORGANIC_SPECIES.entries()) {
       (ref.contexts ?? []).every((context) => ['正文', '实验', '插图', '资料卡片', '习题', '整理提升'].includes(context)),
       p(`textbookRefs[${refIndex}].contexts 含未知出现形式`),
     );
+    if (ref.pdfPage !== undefined) check(Number.isInteger(ref.pdfPage) && ref.pdfPage > 0, p(`textbookRefs[${refIndex}].pdfPage 必须是正整数`));
+    if (ref.evidence !== undefined) check(typeof ref.evidence === 'string' && ref.evidence.length > 0, p(`textbookRefs[${refIndex}].evidence 必须是非空字符串`));
   });
   if (kind === 'repeat-unit' || kind === 'fragment') {
     check(typeof species.summary === 'string' && species.summary.length > 0, p('repeat-unit / fragment 必须写 summary，明确说明不是完整单分子'));
@@ -566,4 +577,7 @@ for (const molecule of MOLECULES) {
   const c = molecule.atoms[mark.c].position;
   const calc = (Math.acos(dot(sub(a, b), sub(c, b)) / (length(sub(a, b)) * length(sub(c, b)))) * 180) / Math.PI;
   console.log(`  ✓ ${molecule.id.padEnd(5)} ${molecule.formula.padEnd(5)}  ${molecule.name.padEnd(6)}  AX${molecule.bondingDomains}${molecule.lonePairCount ? `E${molecule.lonePairCount}` : ''}  ${molecule.angle.padEnd(8)}  (坐标 ${calc.toFixed(2)}°)`);
+}
+if (ORGANIC_SPECIES.length > 0) {
+  console.log(`Organic species check passed — ${ORGANIC_SPECIES.length} reviewed records.`);
 }

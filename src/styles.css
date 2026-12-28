@@ -4712,6 +4712,176 @@ svg {
   }
 }
 
+/* ---------------------- Generic organic species card ---------------------- */
+
+.species-overview-card .species-identity {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.species-overview-card .species-identity > div {
+  min-width: 0;
+}
+
+.species-formula {
+  margin: 6px 0 0;
+  color: var(--ink-2);
+  font-family: var(--font-latin);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.species-identity-badges {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  max-width: 160px;
+}
+
+.species-kind-badge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.species-name-status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border: 1px dashed rgba(18, 36, 29, 0.35);
+  border-radius: 999px;
+  color: var(--ink-2);
+  background: rgba(217, 244, 92, 0.16);
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.species-name-status-note {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.species-caveat {
+  margin: 16px 0 0;
+  padding: 10px 12px;
+  border: 1px dashed rgba(18, 36, 29, 0.25);
+  border-radius: 12px;
+  background: rgba(217, 244, 92, 0.14);
+  color: var(--ink-2);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.species-summary {
+  margin: 16px 0 0;
+  color: var(--ink-2);
+  font-size: 13.5px;
+  line-height: 1.75;
+}
+
+.species-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.species-tag {
+  padding: 4px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.species-stereo {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--lime);
+  border-radius: 0 10px 10px 0;
+  background: rgba(217, 244, 92, 0.12);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.species-stereo p {
+  margin: 0;
+}
+
+.species-vsepr {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.species-vsepr h4,
+.species-sources h4 {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.species-vsepr ul,
+.species-sources ul {
+  display: grid;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.65;
+}
+
+.species-vsepr li strong {
+  display: block;
+  color: var(--ink-2);
+  font-weight: 650;
+}
+
+.species-vsepr li p {
+  margin: 3px 0 0;
+}
+
+.species-empty-note {
+  margin: 16px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.species-sources {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

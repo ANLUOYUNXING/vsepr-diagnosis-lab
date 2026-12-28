@@ -18,6 +18,7 @@ export function SpeciesOverviewCard({ species }: { species: OrganicSpeciesData }
   const isFragmentLike = species.kind === 'repeat-unit' || species.kind === 'fragment';
   const hasCenters = (species.vseprCenters?.length ?? 0) > 0;
   const groups = species.functionalGroups.filter((group) => group.length > 0);
+  const inferredName = species.nameStatus?.startsWith('inferred') ?? false;
 
   return (
     <aside className="diagnosis-card species-overview-card" aria-label={`${species.name}的结构概览`}>
@@ -37,7 +38,17 @@ export function SpeciesOverviewCard({ species }: { species: OrganicSpeciesData }
           <h3 className="diag-shape">{species.name}</h3>
           <p className="species-formula">{species.formula}</p>
         </div>
-        <span className="species-kind-badge">{kindLabel}</span>
+        <div className="species-identity-badges">
+          <span className="species-kind-badge">{kindLabel}</span>
+          {inferredName && (
+            <span
+              className="species-name-status-badge"
+              title="教材只给结构式，中文名称由结构推断，并非教材直接命名"
+            >
+              {species.nameStatus === 'inferred_from_structure' ? '结构推断名' : '推断名'}
+            </span>
+          )}
+        </div>
       </div>
 
       {isFragmentLike && (

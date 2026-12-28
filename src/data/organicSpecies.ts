@@ -1,4 +1,5 @@
 import type { AngleMark, LonePair, MoleculeData, StructureViewData, ViewMode } from './molecules';
+import { ORGANIC_SPECIES_DATA } from './organicSpeciesData.ts';
 
 /**
  * Kinds of organic entries in the textbook library.
@@ -12,6 +13,15 @@ import type { AngleMark, LonePair, MoleculeData, StructureViewData, ViewMode } f
  * `repeat-unit` and `fragment` are never presented as a complete molecule.
  */
 export type SpeciesKind = 'molecule' | 'ion' | 'repeat-unit' | 'fragment';
+
+export type SpeciesNameStatus =
+  | 'textbook_name'
+  | 'textbook_alias_merged'
+  | 'inferred_from_structure'
+  | 'inferred_from_formula'
+  | 'inferred_common_name'
+  | 'inferred_from_reaction'
+  | 'inferred_from_route';
 
 export const SPECIES_KIND_LABEL: Record<SpeciesKind, string> = {
   molecule: '分子',
@@ -27,7 +37,11 @@ export interface TextbookRef {
   section?: string;
   /** Printed textbook page (PDF page = printed page + 5 in the 2019 edition). */
   printedPage: number;
+  /** PDF page for page-level audit; optional for older records. */
+  pdfPage?: number;
   contexts: TextbookContext[];
+  /** Short evidence note from the reviewed inventory. */
+  evidence?: string;
 }
 
 export interface SpeciesStereoLabel {
@@ -79,6 +93,10 @@ export interface VseprCenter {
  */
 export interface OrganicSpeciesData extends StructureViewData {
   kind: SpeciesKind;
+  /** Provenance of the displayed Chinese name (textbook wording vs reviewed structural inference). */
+  nameStatus?: SpeciesNameStatus;
+  /** Optional standard InChIKey for stereochemical/identity audit (e.g. cis/trans-2-butene). */
+  inchiKey?: string;
   /** Optional search aliases (e.g. common name or old name). */
   aliases?: string[];
   /** Canonical isomeric SMILES recorded for audit and coordinate regeneration. Not the only source of truth. */
@@ -111,10 +129,11 @@ export interface OrganicSpeciesData extends StructureViewData {
 export type CatalogEntry = MoleculeData | OrganicSpeciesData;
 
 /**
- * Populated by the textbook batches (S2–S5). Kept empty in S0 so that no
- * unverified textbook species can leak into the live library.
+ * Generated from reviewed textbook batch sources under scripts/organic-sources.
+ * Edit the source JSON and re-run scripts/build-organic-species.py; do not
+ * hand-edit the generated coordinates.
  */
-export const ORGANIC_SPECIES: OrganicSpeciesData[] = [];
+export const ORGANIC_SPECIES: OrganicSpeciesData[] = ORGANIC_SPECIES_DATA;
 
 export const ORGANIC_SPECIES_BY_ID: Record<string, OrganicSpeciesData> = Object.fromEntries(
   ORGANIC_SPECIES.map((species) => [species.id, species]),
