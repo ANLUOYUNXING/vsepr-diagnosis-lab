@@ -1,6 +1,31 @@
 # 更新日志
 
-本项目遵循语义化版本号。当前版本为 **v1.4.0**。
+本项目遵循语义化版本号。当前版本为 **v1.5.0**。
+
+## [1.5.0] - 2026-12-27
+
+### 首批 19 个已核销烃类模型
+
+- 模型库由 11 个增至 **30 个**：原有 11 个基础 VSEPR 模型 + 首批 19 个经独立复核的烃类——乙烷、丙烷、正丁烷、异丁烷、正戊烷、异戊烷、新戊烷、环己烷、丙烯、1-丁烯、顺-2-丁烯、反-2-丁烯、1,3-丁二烯、异戊二烯、丙炔、1-丁炔、甲苯、乙苯、苯乙烯。
+- 首批范围以独立审查员逐条 `checked` 的 19 条清单为限；**不代表第 1–2 章或全书已完成**。其他草稿候选、待定条目与后续章节仍未录入，`ORGANIC_SPECIES` 只包含这 19 条 `reviewStatus: "reviewed"` 的记录。
+- 新模型走共享 3D 舞台 + `SpeciesOverviewCard` 通用结构卡，不伪造单中心 VSEPR 诊断单。`availableViews` 仅声明 `ball-stick / space-filling / cloud`，不提供「分子间」视图。
+- 顺-2-丁烯与反-2-丁烯独立成条：分别保留 isomeric SMILES `C/C=C\C` / `C/C=C/C`、InChIKey（`…ARJAWSKDSA-N` / `…ONEGZZNKSA-N`）与「顺式 / Z」「反式 / E」标签；生成坐标的二面角分别约 0° / 180°。
+- 异戊二烯、丙炔保留 `nameStatus: "inferred_from_structure"`，物种页与结构卡显示「结构推断名」标记；环己烷明确注明三维模型是离线生成的一种椅式构象快照、不代表唯一构象。
+- 目录新增「第二章 烃 19」，按第一节 烷烃 7、第二节 烯烃 炔烃 8、第三节 芳香烃 4 排序；官能团筛选实时显示烷烃 7、烯烃 5、炔烃 2、芳香烃 3、二烯烃 2、环烷烃 1、顺反异构 2。顶部搜索同步命中新物种。
+
+### 可复现的 SMILES → RDKit → 静态数据生成器
+
+- 新增 `scripts/build-organic-species.py` 与已核销来源 `scripts/organic-sources/batch-1.json`；运行 `VSEPR_RDKIT_PATH=... python scripts/build-organic-species.py` 生成 `src/data/organicSpeciesData.ts`，`--check` 用于校验生成文件与来源一致。运行时站点不加载 RDKit。
+- 来源 JSON 的 SMILES 先 canonicalize，再用 RDKit 2026.09.3 的 `ETKDGv3`（randomSeed 42）+ `MMFF94`（maxIters 600）生成显式氢 3D 坐标；写入 canonical isomeric SMILES、InChIKey、覆盖全部原子的 `atomMapping`、每环 `aromaticRings`、`coordinateGenerator{tool,version,method,seed}` 与 `availableViews`。同一来源重复生成输出哈希一致。
+- `OrganicSpeciesData` 增加 `nameStatus`、`inchiKey` 字段，`textbookRefs` 可附带 PDF 页与证据备注；`validate:data` 同步校验，并保留产物级原子映射/坐标/价态/视图等检查。
+- 补上目录章内小节按教科书顺序（第一节 → 第二节 → 第三节）排序；新增通用物种卡样式。
+
+### 验证与发布
+
+- 发布前本地 `pnpm validate:data`（11 个旧模型 + 19 个 reviewed 有机物种）、`pnpm typecheck`、`pnpm build` 通过；生成器 `--check` 通过。
+- 真实浏览器：目录 30 条 = 已有基础模型 11 + 第二章 烃 19；19 个新物种页逐个打开、3 个声明视图切换，单 canvas、console error=0、无「分子间」按钮；1280×800 与 390×844 无横向溢出，390×844 新物种 stage 下沿 837px 可见；旧 11 个分子回归通过。
+- GitHub Release：<https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/tag/v1.5.0>
+- 线上网站：<https://anluoyunxing.github.io/vsepr-diagnosis-lab/>
 
 ## [1.4.0] - 2026-12-27
 
