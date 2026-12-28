@@ -1,6 +1,21 @@
 # 更新日志
 
-本项目遵循语义化版本号。当前版本为 **v1.9.0**。
+本项目遵循语义化版本号。当前版本为 **v1.10.0**。
+
+## [1.10.0] - 2026-12-28
+
+### 全书余量一次性收口：126 条已核销条目，模型库 264
+
+- 输入为独立审查员最终签核的 `v1.10-fullbook-candidates.review-manifest.normalized.json`：**126/126 checked，0 returned**（冻结归一内容后回填 reviewed；signoff 对应 126 条）。模型库 138 → **264**：旧基础 11 + 253 reviewed organic（19 + 30 + 58 + 20 + 126）。
+- 章节分布：第一章 3、第二章 57、第三章 81、第四章 36、第五章 76。新增分别 +3 / +9 / +22 / +35 / +57；包含第一章遗留小分子、ch3 漏项、糖类/氨基酸/核酸碱基、核苷/AMP/ADP/ATP、油脂与天然产物、有机硅/增塑剂等。
+- **126 = 49 个确定结构四视图分子 + 32 个立体未指定仅键线式小分子 + 1 个钠盐离子仅键线式（丙烯酸钠）+ 44 个高分子 repeat-unit 仅键线式**。`availableViews`：49 条 `[skeletal, ball-stick, space-filling, cloud]`；77 条严格 `[skeletal]`，无 atoms/bonds/坐标生成器。
+- 新增 repeat-unit 44 条：聚氯乙烯/聚四氟乙烯/聚丙烯腈/聚乙炔/聚丙烯/聚苯乙烯、聚乙烯、顺丁橡胶（顺式编码）、天然橡胶（顺式）、杜仲胶（反式）、PET/PBT、锦纶66/6/1010、芳纶1414、聚碳酸酯（双酚A型 O3 正确端）、PLA/PHB、聚乙烯醇、聚己二酸乙二酯、聚-6-羟基己酸酯、酚醛/脲醛线型示意、聚丙烯酸钠、聚乙酸乙烯酯、聚丙烯酸、聚4-甲基苯乙烯、聚丙烯酰胺、聚偏二氯乙烯、聚间苯二甲酸丁二酯、聚丁二酸己二酯、聚戊二酸-1,3-丙二酯、聚5-羟基戊酸、聚乙烯醇缩甲醛、聚二甲基硅氧烷、PHEMA、丁腈橡胶习题结构、三元共聚物，以及 **淀粉/糖原 α-1,4、纤维素/甲壳质/壳聚糖 β-1,4** 的糖单元（D-糖构型、C4 开放端、N/NAc 在 C2；不是完整高分子）。每条带 `*` 开放端 `repeatUnit.openBondSmiles`、`bracketLabel` 与“不代表完整高分子”说明。
+- 32 条 stereo-unspecified（仅键线式）：旧 defer 歧义小分子（2-丁烯、氯溴碘代甲烷、2,3-/2,4-二甲基己烷、二氯丁烯、二溴乙烯等、2-氯/溴丁烷、2-丁醇、乳酸）、氨基酸5+天冬氨酸/赖氨酸、木糖、蔗糖、麦芽糖、乳糖、木糖醇、维生素C、天冬氨酸等。页面在模型舞台前显示 **「立体化学未指定」** 披露；SMILES 不含 `@ / \`。
+- 实现：`build-organic-species.py` 支持 skeletal-only 不生成坐标、repeat-unit ion 例外；新增 deterministic `randomCoords` fallback（仅默认 ETKDG 失败的大型甘油三酯），formula 组成按元素计数比较（phosgene COCl2/CCl2O 顺序差异）；validator 反向强制单视图、unspecified 无立体描述符、repeat-unit 开放端一致且严禁 3D 字段；Si 加入 `ElementSymbol/ELEMENTS` 与价态表（4），异芳环 N 芳香键价2/3允许；`skeletalFormulae.py` alt 标明重复单元并支持 Si/Na 深底配色。UI 增加 32 条立体未指定披露、44 条重复单元提示及离子标签；`repeat-unit` 已存在的不可冒充完整分子 caveat 保留。
+- 独立核销过程发现并修正：聚碳酸酯 O 数、芳纶1414 N 数、果糖开链D型、木糖开链醛糖、木糖醇/麦芽糖/乳糖等未指定立体、不饱和橡胶顺反、多糖 α/β 与 C2/C4 连接/氨基位置、酚醛邻位开放端、糖类/习题等引文分类；最终按审查员第四轮及复核签核后的126条并入。未将任何 pending/未核销或错误结构带入产品。
+- 排除台账（11组，不计入模型数，见 manifest.excluded 与 coverage ledger）：生物大分子序列型蛋白/酶/胰岛素、DNA/RNA、交联网络与共聚物、材料、糖精钠/甜味剂复方等；多糖未完成旧稿已由正确的5条 repeat-unit 替代；咖啡因仅 p22 文字/元素分析无结构图仍列 excluded（不冒充教材图核销）。不将这些排除项计入“已建模”数量，也不宣称教材每条材料/混合物都为单一分子。
+- 验证：`validate:data` → `Organic species check passed — 253 reviewed records.` + `Skeletal formula check passed — 258 depictions (253 reviewed organic + 5 legacy organic).`；两个生成器 `--check`通过（organic combined sha `b033c38df173…`，skeletal input sha `90b49a9b8be9…`）。工程师浏览器：目录 264 rows（11 + 第一章3 + 第二57 + 第三81 + 第四36 + 第五76）；126 新页全量 49×4+77=322 checks problems=[]；手机390×844新126全默认键线式、SVG在舞台内、披露条可见、无横溢；旧138回归通过；console0。
+- 独立审查员最终签核：`vsepr-review/inventory/v1.10-fullbook-reviewer-signoff.json`，126/126 checked；`patch is correct`。前端设计师独立回归与线上复验另见发布报告。
 
 ## [1.9.0] - 2026-12-28
 

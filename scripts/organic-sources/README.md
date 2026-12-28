@@ -5,12 +5,16 @@
 records); `batch-3.json` holds the third reviewed textbook batch (58 records,
 including remaining ch1–2 items and more chapter-3 entries); `batch-4.json`
 holds the fourth reviewed textbook batch (20 simple chapter-4–5 entries:
-glycine plus chapter-5 monomers/raw materials). Each was seeded by an
+glycine plus chapter-5 monomers/raw materials); `batch-5.json` holds the
+126-entry reviewed whole-book remainder (49 four-view molecules, 32 stereo-
+unspecified skeletal-only molecules, one sodium salt ion skeletal-only and
+44 repeat-unit skeletal-only entries; see the final review manifest and
+signoff in the project review workspace). Each was seeded by an
 independently reviewed manifest under the project review workspace; only rows
 whose review checklist is `checked` may be entered here. Draft candidates,
 `defer` rows and any unresolved structures stay out of these files. The
 generator reads all `batch-*.json` files by default and emits one
-deterministically ordered array (19 + 30 + 58 + 20 = 127 reviewed records).
+deterministically ordered array (19 + 30 + 58 + 20 + 126 = 253 reviewed records).
 
 ## Regenerate the static data
 
@@ -22,7 +26,7 @@ VSEPR_RDKIT_PATH=/path/to/rdkit python scripts/build-organic-species.py
 # validation / CI helper: compare generated output without writing
 VSEPR_RDKIT_PATH=/path/to/rdkit python scripts/build-organic-species.py --check
 
-# separate offline 2D skeletal atlas (127 reviewed organic + 5 legacy organic)
+# separate offline 2D skeletal atlas (253 reviewed organic + 5 legacy organic)
 VSEPR_RDKIT_PATH=/path/to/rdkit python scripts/build-skeletal-formulae.py
 VSEPR_RDKIT_PATH=/path/to/rdkit python scripts/build-skeletal-formulae.py --check
 ```
@@ -36,6 +40,17 @@ VSEPR_RDKIT_PATH=/path/to/rdkit python scripts/build-skeletal-formulae.py --chec
 - RDKit: `ETKDGv3` with `randomSeed = 42`, followed by `MMFF94` optimization
   (`maxIters = 600`). Tool/version/method/seed are stored per record in
   `coordinateGenerator`; the RDKit version is also written in the file header.
+  If the default embed exhausts its starts (large triglycerides), the generator
+  retries deterministically with `useRandomCoords` and records the method.
+  Skeletal-only records (`availableViews === ['skeletal']`) never run Embed:
+  their `atoms`/`bonds` stay empty and they have no `atomMapping` or
+  `coordinateGenerator`.
+- 2D-only contract: stereo-unspecified molecules use `stereoStatus:
+  'unspecified'` + `stereoNote` (no `@`/`/`/`\`), only skeletal; repeat-units
+  use `kind:'repeat-unit'` + `repeatUnit{openBondSmiles,bracketLabel,note,
+  chainAtoms?}` where `openBondSmiles === smiles`, `*` marks open valences and
+  a representative formula is explicit; `fragment` is also skeletal-only.
+  The validator rejects 3D fields on these records.
 - `atomMapping` covers every frozen atom. Explicit hydrogens map to their heavy
   parent's SMILES atom index.
 - `aromaticRings` is per ring (`atomIndices`, `center`, `normal`, `radius`);
@@ -51,10 +66,11 @@ VSEPR_RDKIT_PATH=/path/to/rdkit python scripts/build-skeletal-formulae.py --chec
   from the same canonical isomeric SMILES (RDKit `MolDraw2DSVG + CoordGen`,
   640×420 transparent SVG, dark-stage palette, alt text and sourceSmiles).
   It reads the reviewed organic batches plus the five fixed legacy organic
-  (CH₄/C₂H₄/C₂H₂/C₆H₆/CH₂O) SMILES and must emit exactly 132 depictions; the
+  (CH₄/C₂H₄/C₂H₂/C₆H₆/CH₂O) SMILES and must emit exactly 258 depictions; the
   six legacy inorganic models are excluded. `--check` verifies deterministic
-  output. The current atlas is 132 depictions (127 organic + 5 legacy); the
-  127 organic records' `availableViews` start with `skeletal`.
+  output. The current atlas is 258 depictions (253 organic + 5 legacy); all
+  253 organic records' `availableViews` start with `skeletal`. Repeat-unit
+  alt text says `重复单元（* 为开放端）`; Si and Na have dark-stage atom colours.
 
 ## Data/editorial boundaries
 
