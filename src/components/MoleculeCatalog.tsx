@@ -103,8 +103,21 @@ export function MoleculeCatalog({ entries, selectedId, onSelect }: MoleculeCatal
       }
       group.items.push(item);
     }
-    return [...groupsByKey.values()];
-  }, [filtered, chapterByKey]);
+    const chapterOrder = new Map(chapters.map((chapter, index) => [chapter.key, index]));
+    const sectionOrder = new Map<string, number>();
+    for (const chapter of chapters) {
+      chapter.sections.forEach((section, index) => sectionOrder.set(section.key, index));
+    }
+    return [...groupsByKey.values()].sort((a, b) => {
+      const left = chapterOrder.get(a.chapterKey) ?? Number.MAX_SAFE_INTEGER;
+      const right = chapterOrder.get(b.chapterKey) ?? Number.MAX_SAFE_INTEGER;
+      if (left !== right) return left - right;
+      return (
+        (sectionOrder.get(a.key) ?? Number.MAX_SAFE_INTEGER) -
+        (sectionOrder.get(b.key) ?? Number.MAX_SAFE_INTEGER)
+      );
+    });
+  }, [filtered, chapterByKey, chapters]);
 
   function openCatalog() {
     returnFocusRef.current =
