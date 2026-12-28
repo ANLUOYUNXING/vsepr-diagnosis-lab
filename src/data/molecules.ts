@@ -116,6 +116,8 @@ export const ELEMENTS: Record<ElementSymbol, ElementInfo> = {
 export interface Atom {
   element: ElementSymbol;
   position: Vec3;
+  /** Optional nonzero formal charge for charge-separated Lewis forms (e.g. nitro N+/O−). */
+  formalCharge?: number;
 }
 
 export interface Bond {

@@ -233,8 +233,8 @@ for (const [index, molecule] of MOLECULES.entries()) {
   atoms.forEach((atom, atomIndex) => {
     check(Object.hasOwn(ELEMENTS, atom.element), p(`atom[${atomIndex}] 的元素 ${atom.element} 未在 ELEMENTS 中定义`));
     check(isFiniteVec(atom.position), p(`atom[${atomIndex}] 的坐标必须是 3 个有限数字`));
+    if (atom.formalCharge !== undefined) check(Number.isInteger(atom.formalCharge), p(`atom[${atomIndex}].formalCharge 必须是整数`));
   });
-
   const bondKeys = new Set();
   const adjacency = Array.from({ length: atoms.length }, () => new Set());
   bonds.forEach((bond, bondIndex) => {
@@ -380,6 +380,9 @@ for (const [index, species] of ORGANIC_SPECIES.entries()) {
       p('nameStatus 不合法'),
     );
   }
+  if (species.nameNote !== undefined) {
+    check(typeof species.nameNote === 'string' && species.nameNote.trim().length > 0, p('nameNote 必须是非空字符串'));
+  }
   if (species.inchiKey !== undefined) {
     check(/^[A-Z]{14}-[A-Z]{10}-[A-Z]$/.test(species.inchiKey), p('inchiKey 格式不合法'));
   }
@@ -456,7 +459,12 @@ for (const [index, species] of ORGANIC_SPECIES.entries()) {
   atoms.forEach((atom, atomIndex) => {
     check(Object.hasOwn(ELEMENTS, atom.element), p(`atom[${atomIndex}] 的元素 ${atom.element} 未在 ELEMENTS 中定义`));
     check(isFiniteVec(atom.position), p(`atom[${atomIndex}] 的坐标必须是 3 个有限数字`));
+    if (atom.formalCharge !== undefined) check(Number.isInteger(atom.formalCharge), p(`atom[${atomIndex}].formalCharge 必须是整数`));
   });
+  const formalChargeSum = atoms.reduce((sum, atom) => sum + (atom.formalCharge ?? 0), 0);
+  if (atoms.some((atom) => atom.formalCharge !== undefined)) {
+    check(formalChargeSum === (species.charge ?? 0), p(`atoms 的 formalCharge 总和 ${formalChargeSum} 应等于 species.charge ${species.charge ?? 0}`));
+  }
 
   const bondKeys = new Set();
   const adjacency = Array.from({ length: atoms.length }, () => new Set());
@@ -497,6 +505,11 @@ for (const [index, species] of ORGANIC_SPECIES.entries()) {
         .reduce((sum, bond) => sum + bond.order, 0);
       const allowed = [...(allowedValences[atom.element] ?? [])];
       if (aromaticAtoms.has(atomIndex) && atom.element === 'C') allowed.push(3);
+      // Charge-separated Lewis forms used by the reviewed textbook records:
+      // nitro N+ has four bonds, O− has one bond. Any other unusual charged
+      // valence still fails until explicitly reviewed and added here.
+      if (atom.formalCharge === 1 && atom.element === 'N') allowed.push(4);
+      if (atom.formalCharge === -1 && atom.element === 'O') allowed.push(1);
       if (allowed.length > 0) {
         check(allowed.includes(used), p(`atom[${atomIndex}] ${atom.element} 的键级和为 ${used}，允许 ${allowed.join('/')}`));
       }

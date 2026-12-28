@@ -62,8 +62,9 @@ export const LEGACY_KIND_LABEL = '基础模型';
 
 /** Preferred display order for functional-group filters. Unknown groups follow. */
 export const FUNCTIONAL_GROUP_ORDER: readonly string[] = [
-  '烷烃', '烯烃', '炔烃', '芳香烃', '卤代烃', '醇', '酚', '醚', '醛', '酮',
-  '羧酸', '酯', '胺', '酰胺', '糖', '氨基酸', '多肽', '核酸', '高分子',
+  '烷烃', '烯烃', '炔烃', '二烯烃', '环烷烃', '芳香烃', '顺反异构',
+  '卤代烃', '醇', '酚', '醚', '醛', '酮', '羧酸', '酯', '胺', '酰胺',
+  '硝基化合物', '磺酸', '腈', '糖', '氨基酸', '多肽', '核酸', '高分子',
 ] as const;
 
 export const normalizeCatalogText = (value: string): string =>

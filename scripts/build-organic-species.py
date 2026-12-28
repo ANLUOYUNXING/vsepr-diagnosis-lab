@@ -33,6 +33,7 @@ FIELDS_PASSTHROUGH = (
     "charge",
     "section",
     "nameStatus",
+    "nameNote",
 )
 
 
@@ -109,7 +110,11 @@ def generate(record: dict, seed: int, Chem, rdBase, AllChem, rdMolDescriptors, r
     atoms = []
     for atom in mol.GetAtoms():
         p = conf.GetAtomPosition(atom.GetIdx())
-        atoms.append({"element": atom.GetSymbol(), "position": [round(p.x, 4), round(p.y, 4), round(p.z, 4)]})
+        atom_record = {"element": atom.GetSymbol(), "position": [round(p.x, 4), round(p.y, 4), round(p.z, 4)]}
+        formal_charge = atom.GetFormalCharge()
+        if formal_charge:
+            atom_record["formalCharge"] = formal_charge
+        atoms.append(atom_record)
 
     bonds = []
     for bond in mol.GetBonds():

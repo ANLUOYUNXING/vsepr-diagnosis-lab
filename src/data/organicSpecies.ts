@@ -95,6 +95,8 @@ export interface OrganicSpeciesData extends StructureViewData {
   kind: SpeciesKind;
   /** Provenance of the displayed Chinese name (textbook wording vs reviewed structural inference). */
   nameStatus?: SpeciesNameStatus;
+  /** Optional reviewed explanation for a name correction; overrides the generic inferred-name note. */
+  nameNote?: string;
   /** Optional standard InChIKey for stereochemical/identity audit (e.g. cis/trans-2-butene). */
   inchiKey?: string;
   /** Optional search aliases (e.g. common name or old name). */

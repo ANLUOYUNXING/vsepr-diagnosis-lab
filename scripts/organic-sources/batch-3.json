@@ -1,0 +1,2487 @@
+{
+  "schema": 1,
+  "batch": "third-reviewed-candidates",
+  "seed": 42,
+  "reviewStatus": "reviewed",
+  "records": [
+    {
+      "id": "cyclohexanol",
+      "inventoryId": "cyclohexanol",
+      "name": "环己醇",
+      "formula": "C6H12O",
+      "smiles": "OC1CCCCC1",
+      "kind": "molecule",
+      "chapter": 3,
+      "section": "第二节 醇 酚",
+      "family": "醇",
+      "functionalGroups": [
+        "醇"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 1,
+          "section": "第一节 有机化合物的结构特点",
+          "printedPage": 4,
+          "pdfPage": 9,
+          "contexts": [
+            "正文",
+            "插图"
+          ],
+          "evidence": "脂环烃衍生物示例：环己醇"
+        }
+      ],
+      "summary": "环己醇属于醇，分子中含有羟基。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 4；结构线索：环己烷环上—OH；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    },
+    {
+      "id": "methylbenzoate",
+      "inventoryId": "methyl-benzoate",
+      "name": "苯甲酸甲酯",
+      "formula": "C8H8O2",
+      "smiles": "COC(=O)c1ccccc1",
+      "kind": "molecule",
+      "chapter": 3,
+      "section": "第四节 羧酸 羧酸衍生物",
+      "family": "酯",
+      "functionalGroups": [
+        "酯"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 1,
+          "section": "第一节 有机化合物的结构特点",
+          "printedPage": 6,
+          "pdfPage": 11,
+          "contexts": [
+            "实验"
+          ],
+          "evidence": "（1）⑥ 结构：苯环—COOCH3"
+        }
+      ],
+      "summary": "苯甲酸甲酯属于酯，分子中含有酯基。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 6；结构线索：C₆H₅—COOCH₃；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "inferred_from_structure"
+    },
+    {
+      "id": "pcresol",
+      "inventoryId": "p-cresol",
+      "name": "对甲酚",
+      "formula": "C7H8O",
+      "smiles": "Cc1ccc(O)cc1",
+      "kind": "molecule",
+      "chapter": 3,
+      "section": "第二节 醇 酚",
+      "family": "酚",
+      "functionalGroups": [
+        "酚"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 1,
+          "section": "第一节 有机化合物的结构特点",
+          "printedPage": 6,
+          "pdfPage": 11,
+          "contexts": [
+            "实验"
+          ],
+          "evidence": "（1）② 结构：CH3—[苯环]—OH，对位"
+        },
+        {
+          "chapter": 1,
+          "section": "第一节 有机化合物的结构特点",
+          "printedPage": 12,
+          "pdfPage": 17,
+          "contexts": [
+            "习题"
+          ],
+          "evidence": "第6题(5) CH3—[苯环]—OH"
+        }
+      ],
+      "summary": "对甲酚属于酚，分子中含有与苯环直接相连的羟基。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 6, 12；结构线索：对甲基苯酚（—CH₃与—OH对位）；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "inferred_from_structure",
+      "aliases": [
+        "对甲基苯酚",
+        "4-甲基苯酚"
+      ]
+    },
+    {
+      "id": "12dibromoethane",
+      "inventoryId": "1-2-dibromoethane",
+      "name": "1,2-二溴乙烷",
+      "formula": "C2H4Br2",
+      "smiles": "BrCCBr",
+      "kind": "molecule",
+      "chapter": 3,
+      "section": "第一节 卤代烃",
+      "family": "卤代烃",
+      "functionalGroups": [
+        "卤代烃"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 1,
+          "section": "第一节 有机化合物的结构特点",
+          "printedPage": 8,
+          "pdfPage": 13,
+          "contexts": [
+            "实验"
+          ],
+          "evidence": "② 乙烯+Br2 → CH2Br—CH2Br"
+        },
+        {
+          "chapter": 3,
+          "section": "第一节 卤代烃",
+          "printedPage": 54,
+          "pdfPage": 59,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "p54 资料卡片命名示例/表：1,2-二溴乙烷"
+        },
+        {
+          "chapter": 3,
+          "section": "第一节 卤代烃",
+          "printedPage": 58,
+          "pdfPage": 63,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "p58 练习：1,2-二溴乙烷相关题"
+        }
+      ],
+      "summary": "1,2-二溴乙烷属于卤代烃，分子中含有卤素原子。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 8, 54, 58；结构线索：CH₂Br—CH₂Br；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    },
+    {
+      "id": "mdichlorobenzene",
+      "inventoryId": "m-dichlorobenzene",
+      "name": "间二氯苯",
+      "formula": "C6H4Cl2",
+      "smiles": "Clc1cccc(Cl)c1",
+      "kind": "molecule",
+      "chapter": 3,
+      "section": "第一节 卤代烃",
+      "family": "卤代烃",
+      "functionalGroups": [
+        "卤代烃"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 1,
+          "section": "第一节 有机化合物的结构特点",
+          "printedPage": 9,
+          "pdfPage": 14,
+          "contexts": [
+            "插图"
+          ],
+          "evidence": "C6H4Cl2 位置异构：邻/间/对二氯苯"
+        }
+      ],
+      "summary": "间二氯苯属于卤代烃，分子中含有卤素原子。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 9；结构线索：苯环1,3-二氯；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    },
+    {
+      "id": "odichlorobenzene",
+      "inventoryId": "o-dichlorobenzene",
+      "name": "邻二氯苯",
+      "formula": "C6H4Cl2",
+      "smiles": "Clc1ccccc1Cl",
+      "kind": "molecule",
+      "chapter": 3,
+      "section": "第一节 卤代烃",
+      "family": "卤代烃",
+      "functionalGroups": [
+        "卤代烃"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 1,
+          "section": "第一节 有机化合物的结构特点",
+          "printedPage": 9,
+          "pdfPage": 14,
+          "contexts": [
+            "插图"
+          ],
+          "evidence": "C6H4Cl2 位置异构：邻/间/对二氯苯"
+        },
+        {
+          "chapter": 2,
+          "section": "第三节 芳香烃",
+          "printedPage": 45,
+          "pdfPage": 50,
+          "contexts": [
+            "资料卡片"
+          ],
+          "evidence": "凯库勒式讨论：邻二氯苯只有一种结构"
+        }
+      ],
+      "summary": "邻二氯苯属于卤代烃，分子中含有卤素原子。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 9, 45；结构线索：苯环1,2-二氯；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    },
+    {
+      "id": "pdichlorobenzene",
+      "inventoryId": "p-dichlorobenzene",
+      "name": "对二氯苯",
+      "formula": "C6H4Cl2",
+      "smiles": "Clc1ccc(Cl)cc1",
+      "kind": "molecule",
+      "chapter": 3,
+      "section": "第一节 卤代烃",
+      "family": "卤代烃",
+      "functionalGroups": [
+        "卤代烃"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 1,
+          "section": "第一节 有机化合物的结构特点",
+          "printedPage": 9,
+          "pdfPage": 14,
+          "contexts": [
+            "插图"
+          ],
+          "evidence": "C6H4Cl2 位置异构：邻/间/对二氯苯"
+        }
+      ],
+      "summary": "对二氯苯属于卤代烃，分子中含有卤素原子。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 9；结构线索：苯环1,4-二氯；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    },
+    {
+      "id": "dichlorodifluoromethane",
+      "inventoryId": "dichlorodifluoromethane",
+      "name": "二氯二氟甲烷",
+      "formula": "CCl2F2",
+      "smiles": "FC(F)(Cl)Cl",
+      "kind": "molecule",
+      "chapter": 3,
+      "section": "第一节 卤代烃",
+      "family": "卤代烃",
+      "functionalGroups": [
+        "卤代烃"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 1,
+          "section": "第一节 有机化合物的结构特点",
+          "printedPage": 12,
+          "pdfPage": 17,
+          "contexts": [
+            "习题"
+          ],
+          "evidence": "第6题(3) CCl2F2"
+        }
+      ],
+      "summary": "二氯二氟甲烷属于卤代烃，分子中含有卤素原子。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 12；结构线索：CCl₂F₂；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "inferred_from_formula",
+      "aliases": [
+        "氟利昂-12"
+      ]
+    },
+    {
+      "id": "ocresol",
+      "inventoryId": "o-cresol",
+      "name": "邻甲酚",
+      "formula": "C7H8O",
+      "smiles": "Cc1ccccc1O",
+      "kind": "molecule",
+      "chapter": 3,
+      "section": "第二节 醇 酚",
+      "family": "酚",
+      "functionalGroups": [
+        "酚"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 1,
+          "section": "第一节 有机化合物的结构特点",
+          "printedPage": 12,
+          "pdfPage": 17,
+          "contexts": [
+            "习题"
+          ],
+          "evidence": "第4题D结构：邻甲基苯酚"
+        },
+        {
+          "chapter": 3,
+          "section": "第二节 醇 酚",
+          "printedPage": 59,
+          "pdfPage": 64,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "p59 醇酚节开头的酚类示例：邻甲基苯酚（苯环邻位OH与CH3）"
+        }
+      ],
+      "summary": "邻甲酚属于酚，分子中含有与苯环直接相连的羟基。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 12, 59；结构线索：邻甲基苯酚（苯环—CH₃与—OH邻位）；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "inferred_from_structure",
+      "aliases": [
+        "2-甲基苯酚",
+        "邻甲基苯酚"
+      ]
+    },
+    {
+      "id": "pacetoxybenzoicacid",
+      "inventoryId": "p-acetoxybenzoic-acid",
+      "name": "对乙酰氧基苯甲酸",
+      "formula": "C9H8O4",
+      "smiles": "CC(=O)Oc1ccc(C(=O)O)cc1",
+      "kind": "molecule",
+      "chapter": 3,
+      "section": "第四节 羧酸 羧酸衍生物",
+      "family": "羧酸酯",
+      "functionalGroups": [
+        "羧酸",
+        "酯"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 1,
+          "section": "第一节 有机化合物的结构特点",
+          "printedPage": 12,
+          "pdfPage": 17,
+          "contexts": [
+            "习题"
+          ],
+          "evidence": "第5题(2) CH3—C(=O)—O—[对苯环]—C(=O)—OH"
+        }
+      ],
+      "summary": "对乙酰氧基苯甲酸属于羧酸，同时含有酯基，具有羧酸和酯两类官能团的结构特征。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 12；结构线索：CH₃COO—C₆H₄—COOH（对位）；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "inferred_from_structure"
+    },
+    {
+      "id": "pbromophenol",
+      "inventoryId": "p-bromophenol",
+      "name": "对溴苯酚",
+      "formula": "C6H5BrO",
+      "smiles": "Oc1ccc(Br)cc1",
+      "kind": "molecule",
+      "chapter": 3,
+      "section": "第二节 醇 酚",
+      "family": "酚",
+      "functionalGroups": [
+        "酚"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 1,
+          "section": "第一节 有机化合物的结构特点",
+          "printedPage": 12,
+          "pdfPage": 17,
+          "contexts": [
+            "习题"
+          ],
+          "evidence": "第5题(3) Br—[苯环]—OH"
+        }
+      ],
+      "summary": "对溴苯酚属于酚，分子中含有与苯环直接相连的羟基。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 12；结构线索：Br—C₆H₄—OH（对位）；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "inferred_from_structure"
+    },
+    {
+      "id": "stearicacid",
+      "inventoryId": "stearic-acid",
+      "name": "硬脂酸",
+      "formula": "C18H36O2",
+      "smiles": "CCCCCCCCCCCCCCCCCC(=O)O",
+      "kind": "molecule",
+      "chapter": 3,
+      "section": "第四节 羧酸 羧酸衍生物",
+      "family": "羧酸",
+      "functionalGroups": [
+        "羧酸"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 1,
+          "section": "第一节 有机化合物的结构特点",
+          "printedPage": 12,
+          "pdfPage": 17,
+          "contexts": [
+            "习题"
+          ],
+          "evidence": "第6题(7) C17H35—C(=O)—OH"
+        },
+        {
+          "chapter": 3,
+          "section": "第四节 羧酸 羧酸衍生物",
+          "printedPage": 74,
+          "pdfPage": 79,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "p74 高级脂肪酸：十八酸（硬脂酸）"
+        },
+        {
+          "chapter": 3,
+          "section": "第四节 羧酸 羧酸衍生物",
+          "printedPage": 78,
+          "pdfPage": 83,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "p78 饱和高级脂肪酸硬脂酸 C17H35COOH"
+        },
+        {
+          "chapter": 3,
+          "section": "第四节 羧酸 羧酸衍生物",
+          "printedPage": 79,
+          "pdfPage": 84,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "p79 硬脂酸与丙三醇反应；硬脂酸钠/硬脂酸甘油酯亦为同页衍生物但不是硬脂酸"
+        }
+      ],
+      "summary": "硬脂酸属于羧酸，分子中含有羧基。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 12, 74, 78, 79；结构线索：C₁₇H₃₅COOH；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name",
+      "aliases": [
+        "十八烷酸"
+      ]
+    },
+    {
+      "id": "acetanilide",
+      "inventoryId": "acetanilide",
+      "name": "乙酰苯胺",
+      "formula": "C8H9NO",
+      "smiles": "CC(=O)Nc1ccccc1",
+      "kind": "molecule",
+      "chapter": 3,
+      "section": "第四节 羧酸 羧酸衍生物",
+      "family": "酰胺",
+      "functionalGroups": [
+        "酰胺"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 1,
+          "section": "第二节 研究有机化合物的一般方法",
+          "printedPage": 22,
+          "pdfPage": 27,
+          "contexts": [
+            "习题"
+          ],
+          "evidence": "第5题：乙酰苯胺的提纯"
+        }
+      ],
+      "summary": "乙酰苯胺属于酰胺，分子中含有酰胺基。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 22；结构线索：C₆H₅NHCOCH₃；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    },
+    {
+      "id": "mxylene",
+      "inventoryId": "m-xylene",
+      "name": "间二甲苯",
+      "formula": "C8H10",
+      "smiles": "Cc1cccc(C)c1",
+      "kind": "molecule",
+      "chapter": 2,
+      "section": "第三节 芳香烃",
+      "family": "芳香烃",
+      "functionalGroups": [
+        "芳香烃"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 1,
+          "section": "复习与提高",
+          "printedPage": 26,
+          "pdfPage": 31,
+          "contexts": [
+            "习题"
+          ],
+          "evidence": "第5题选项C 间位二甲基苯"
+        },
+        {
+          "chapter": 2,
+          "section": "第三节 芳香烃",
+          "printedPage": 46,
+          "pdfPage": 51,
+          "contexts": [
+            "插图"
+          ],
+          "evidence": "间二甲苯（1,3-二甲苯）"
+        },
+        {
+          "chapter": 2,
+          "section": "第三节 芳香烃",
+          "printedPage": 49,
+          "pdfPage": 54,
+          "contexts": [
+            "习题"
+          ],
+          "evidence": "第6题C；第6题C 间二甲苯"
+        }
+      ],
+      "summary": "间二甲苯属于芳香烃，分子中含有苯环。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 26, 46, 49；结构线索：1,3-二甲苯；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name",
+      "aliases": [
+        "1,3-二甲苯"
+      ]
+    },
+    {
+      "id": "nheptane",
+      "inventoryId": "n-heptane",
+      "name": "正庚烷",
+      "formula": "C7H16",
+      "smiles": "CCCCCCC",
+      "kind": "molecule",
+      "chapter": 2,
+      "section": "第一节 烷烃",
+      "family": "烷烃",
+      "functionalGroups": [
+        "烷烃"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 1,
+          "section": "复习与提高",
+          "printedPage": 26,
+          "pdfPage": 31,
+          "contexts": [
+            "习题"
+          ],
+          "evidence": "第6题B：正庚烷（沸点98℃）"
+        }
+      ],
+      "summary": "正庚烷属于烷烃，分子中只含碳碳单键。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 26；结构线索：CH₃(CH₂)₅CH₃；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    },
+    {
+      "id": "nhexane",
+      "inventoryId": "n-hexane",
+      "name": "正己烷",
+      "formula": "C6H14",
+      "smiles": "CCCCCC",
+      "kind": "molecule",
+      "chapter": 2,
+      "section": "第一节 烷烃",
+      "family": "烷烃",
+      "functionalGroups": [
+        "烷烃"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 1,
+          "section": "复习与提高",
+          "printedPage": 26,
+          "pdfPage": 31,
+          "contexts": [
+            "习题"
+          ],
+          "evidence": "第6题B：分离正己烷（沸点69℃）和正庚烷"
+        }
+      ],
+      "summary": "正己烷属于烷烃，分子中只含碳碳单键。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 26；结构线索：CH₃(CH₂)₄CH₃；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    },
+    {
+      "id": "oxylene",
+      "inventoryId": "o-xylene",
+      "name": "邻二甲苯",
+      "formula": "C8H10",
+      "smiles": "Cc1ccccc1C",
+      "kind": "molecule",
+      "chapter": 2,
+      "section": "第三节 芳香烃",
+      "family": "芳香烃",
+      "functionalGroups": [
+        "芳香烃"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 1,
+          "section": "复习与提高",
+          "printedPage": 26,
+          "pdfPage": 31,
+          "contexts": [
+            "习题"
+          ],
+          "evidence": "第5题选项B 邻位二甲基苯"
+        },
+        {
+          "chapter": 2,
+          "section": "第三节 芳香烃",
+          "printedPage": 46,
+          "pdfPage": 51,
+          "contexts": [
+            "插图"
+          ],
+          "evidence": "邻二甲苯（1,2-二甲苯）"
+        },
+        {
+          "chapter": 2,
+          "section": "第三节 芳香烃",
+          "printedPage": 49,
+          "pdfPage": 54,
+          "contexts": [
+            "习题"
+          ],
+          "evidence": "第6题B；第6题B 邻二甲苯"
+        }
+      ],
+      "summary": "邻二甲苯属于芳香烃，分子中含有苯环。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 26, 46, 49；结构线索：1,2-二甲苯；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name",
+      "aliases": [
+        "1,2-二甲苯"
+      ]
+    },
+    {
+      "id": "pxylene",
+      "inventoryId": "p-xylene",
+      "name": "对二甲苯",
+      "formula": "C8H10",
+      "smiles": "Cc1ccc(C)cc1",
+      "kind": "molecule",
+      "chapter": 2,
+      "section": "第三节 芳香烃",
+      "family": "芳香烃",
+      "functionalGroups": [
+        "芳香烃"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 1,
+          "section": "复习与提高",
+          "printedPage": 26,
+          "pdfPage": 31,
+          "contexts": [
+            "习题"
+          ],
+          "evidence": "第5题选项D 对二甲苯"
+        },
+        {
+          "chapter": 2,
+          "section": "第三节 芳香烃",
+          "printedPage": 46,
+          "pdfPage": 51,
+          "contexts": [
+            "插图"
+          ],
+          "evidence": "对二甲苯（1,4-二甲苯）"
+        },
+        {
+          "chapter": 2,
+          "section": "第三节 芳香烃",
+          "printedPage": 49,
+          "pdfPage": 54,
+          "contexts": [
+            "习题"
+          ],
+          "evidence": "第7题A 对二甲苯"
+        }
+      ],
+      "summary": "对二甲苯属于芳香烃，分子中含有苯环。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 26, 46, 49；结构线索：1,4-二甲苯；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name",
+      "aliases": [
+        "1,4-二甲苯"
+      ]
+    },
+    {
+      "id": "octane",
+      "inventoryId": "octane",
+      "name": "辛烷",
+      "formula": "C8H18",
+      "smiles": "CCCCCCCC",
+      "kind": "molecule",
+      "chapter": 2,
+      "section": "第一节 烷烃",
+      "family": "烷烃",
+      "functionalGroups": [
+        "烷烃"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 2,
+          "section": "第一节 烷烃",
+          "printedPage": 29,
+          "pdfPage": 34,
+          "contexts": [
+            "实验"
+          ],
+          "evidence": "第(2)题：汽油的成分之一辛烷（C8H18）完全燃烧"
+        }
+      ],
+      "summary": "辛烷属于烷烃，分子中只含碳碳单键。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 29；结构线索：C₈H₁₈；汽油成分之一；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    },
+    {
+      "id": "hexadecane",
+      "inventoryId": "hexadecane",
+      "name": "十六烷",
+      "formula": "C16H34",
+      "smiles": "CCCCCCCCCCCCCCCC",
+      "kind": "molecule",
+      "chapter": 2,
+      "section": "第一节 烷烃",
+      "family": "烷烃",
+      "functionalGroups": [
+        "烷烃"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 2,
+          "section": "第一节 烷烃",
+          "printedPage": 30,
+          "pdfPage": 35,
+          "contexts": [
+            "插图"
+          ],
+          "evidence": "表2-1 十六烷"
+        }
+      ],
+      "summary": "十六烷属于烷烃，分子中只含碳碳单键。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 30；结构线索：CH₃(CH₂)₁₄CH₃；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    },
+    {
+      "id": "nnonane",
+      "inventoryId": "n-nonane",
+      "name": "正壬烷",
+      "formula": "C9H20",
+      "smiles": "CCCCCCCCC",
+      "kind": "molecule",
+      "chapter": 2,
+      "section": "第一节 烷烃",
+      "family": "烷烃",
+      "functionalGroups": [
+        "烷烃"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 2,
+          "section": "第一节 烷烃",
+          "printedPage": 30,
+          "pdfPage": 35,
+          "contexts": [
+            "插图"
+          ],
+          "evidence": "表2-1 正壬烷"
+        }
+      ],
+      "summary": "正壬烷属于烷烃，分子中只含碳碳单键。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 30；结构线索：CH₃(CH₂)₇CH₃；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    },
+    {
+      "id": "octadecane",
+      "inventoryId": "octadecane",
+      "name": "十八烷",
+      "formula": "C18H38",
+      "smiles": "CCCCCCCCCCCCCCCCCC",
+      "kind": "molecule",
+      "chapter": 2,
+      "section": "第一节 烷烃",
+      "family": "烷烃",
+      "functionalGroups": [
+        "烷烃"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 2,
+          "section": "第一节 烷烃",
+          "printedPage": 30,
+          "pdfPage": 35,
+          "contexts": [
+            "插图"
+          ],
+          "evidence": "表2-1 十八烷"
+        }
+      ],
+      "summary": "十八烷属于烷烃，分子中只含碳碳单键。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 30；结构线索：CH₃(CH₂)₁₆CH₃；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    },
+    {
+      "id": "undecane",
+      "inventoryId": "undecane",
+      "name": "十一烷",
+      "formula": "C11H24",
+      "smiles": "CCCCCCCCCCC",
+      "kind": "molecule",
+      "chapter": 2,
+      "section": "第一节 烷烃",
+      "family": "烷烃",
+      "functionalGroups": [
+        "烷烃"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 2,
+          "section": "第一节 烷烃",
+          "printedPage": 30,
+          "pdfPage": 35,
+          "contexts": [
+            "插图"
+          ],
+          "evidence": "表2-1 十一烷"
+        },
+        {
+          "chapter": 2,
+          "section": "第一节 烷烃",
+          "printedPage": 33,
+          "pdfPage": 38,
+          "contexts": [
+            "习题"
+          ],
+          "evidence": "第6题(1)：烹调油烟中含十一烷"
+        }
+      ],
+      "summary": "十一烷属于烷烃，分子中只含碳碳单键。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 30, 33；结构线索：CH₃(CH₂)₉CH₃；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    },
+    {
+      "id": "2233tetramethylbutane",
+      "inventoryId": "2,2,3,3-tetramethylbutane",
+      "name": "2,2,3,3-四甲基丁烷",
+      "formula": "C8H18",
+      "smiles": "CC(C)(C)C(C)(C)C",
+      "kind": "molecule",
+      "chapter": 2,
+      "section": "第一节 烷烃",
+      "family": "烷烃",
+      "functionalGroups": [
+        "烷烃"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 2,
+          "section": "第一节 烷烃",
+          "printedPage": 33,
+          "pdfPage": 38,
+          "contexts": [
+            "习题"
+          ],
+          "evidence": "第6题(3)：2,2,3,3-四甲基丁烷"
+        }
+      ],
+      "summary": "2,2,3,3-四甲基丁烷属于烷烃，分子中只含碳碳单键。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 33；结构线索：(CH₃)₃CC(CH₃)₃；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    },
+    {
+      "id": "22dimethylbutane",
+      "inventoryId": "2,2-dimethylbutane",
+      "name": "2,2-二甲基丁烷",
+      "formula": "C6H14",
+      "smiles": "CCC(C)(C)C",
+      "kind": "molecule",
+      "chapter": 2,
+      "section": "第一节 烷烃",
+      "family": "烷烃",
+      "functionalGroups": [
+        "烷烃"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 2,
+          "section": "第一节 烷烃",
+          "printedPage": 33,
+          "pdfPage": 38,
+          "contexts": [
+            "习题"
+          ],
+          "evidence": "第5题题干：与2,2-二甲基丁烷互为同分异构体"
+        }
+      ],
+      "summary": "2,2-二甲基丁烷属于烷烃，分子中只含碳碳单键。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 33；结构线索：CH₃C(CH₃)₂CH₂CH₃；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    },
+    {
+      "id": "233trimethylpentane",
+      "inventoryId": "2,3,3-trimethylpentane",
+      "name": "2,3,3-三甲基戊烷",
+      "formula": "C8H18",
+      "smiles": "CCC(C)(C)C(C)C",
+      "kind": "molecule",
+      "chapter": 2,
+      "section": "第一节 烷烃",
+      "family": "烷烃",
+      "functionalGroups": [
+        "烷烃"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 2,
+          "section": "第一节 烷烃",
+          "printedPage": 33,
+          "pdfPage": 38,
+          "contexts": [
+            "习题"
+          ],
+          "evidence": "第6题(4)结构：中心C连两个CH3、C2H5和CH(CH3)CH3"
+        }
+      ],
+      "summary": "2,3,3-三甲基戊烷属于烷烃，分子中只含碳碳单键。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 33；结构线索：CH₃C(CH₃)₂CH(CH₃)CH₂CH₃（由题图结构推断）；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "inferred_from_structure"
+    },
+    {
+      "id": "2methylhexane",
+      "inventoryId": "2-methylhexane",
+      "name": "2-甲基己烷",
+      "formula": "C7H16",
+      "smiles": "CCCCC(C)C",
+      "kind": "molecule",
+      "chapter": 2,
+      "section": "第一节 烷烃",
+      "family": "烷烃",
+      "functionalGroups": [
+        "烷烃"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 2,
+          "section": "第一节 烷烃",
+          "printedPage": 33,
+          "pdfPage": 38,
+          "contexts": [
+            "习题"
+          ],
+          "evidence": "第5题C：2-甲基己烷"
+        }
+      ],
+      "summary": "2-甲基己烷属于烷烃，分子中只含碳碳单键。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 33；结构线索：CH₃CH(CH₃)(CH₂)₃CH₃；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    },
+    {
+      "id": "3methylpentane",
+      "inventoryId": "3-methylpentane",
+      "name": "3-甲基戊烷",
+      "formula": "C6H14",
+      "smiles": "CCC(C)CC",
+      "kind": "molecule",
+      "chapter": 2,
+      "section": "第一节 烷烃",
+      "family": "烷烃",
+      "functionalGroups": [
+        "烷烃"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 2,
+          "section": "第一节 烷烃",
+          "printedPage": 33,
+          "pdfPage": 38,
+          "contexts": [
+            "习题"
+          ],
+          "evidence": "第5题B：3-甲基戊烷"
+        }
+      ],
+      "summary": "3-甲基戊烷属于烷烃，分子中只含碳碳单键。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 33；结构线索：CH₃CH₂CH(CH₃)CH₂CH₃；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    },
+    {
+      "id": "1pentene",
+      "inventoryId": "1-pentene",
+      "name": "1-戊烯",
+      "formula": "C5H10",
+      "smiles": "C=CCCC",
+      "kind": "molecule",
+      "chapter": 2,
+      "section": "第二节 烯烃 炔烃",
+      "family": "烯烃",
+      "functionalGroups": [
+        "烯烃"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 2,
+          "section": "第二节 烯烃 炔烃",
+          "printedPage": 35,
+          "pdfPage": 40,
+          "contexts": [
+            "插图"
+          ],
+          "evidence": "图2-3 几种简单烯烃：1-戊烯"
+        }
+      ],
+      "summary": "1-戊烯属于烯烃，分子中含有碳碳双键。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 35；结构线索：CH₂=CHCH₂CH₂CH₃；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    },
+    {
+      "id": "isobutene",
+      "inventoryId": "isobutene",
+      "name": "异丁烯",
+      "formula": "C4H8",
+      "smiles": "C=C(C)C",
+      "kind": "molecule",
+      "chapter": 2,
+      "section": "第二节 烯烃 炔烃",
+      "family": "烯烃",
+      "functionalGroups": [
+        "烯烃"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 2,
+          "section": "第二节 烯烃 炔烃",
+          "printedPage": 35,
+          "pdfPage": 40,
+          "contexts": [
+            "实验"
+          ],
+          "evidence": "丙烯、异丁烯发生加聚反应"
+        }
+      ],
+      "summary": "异丁烯属于烯烃，分子中含有碳碳双键。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 35；结构线索：CH₂=C(CH₃)₂；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name",
+      "aliases": [
+        "2-甲基丙烯"
+      ]
+    },
+    {
+      "id": "vinylchloride",
+      "inventoryId": "vinyl-chloride",
+      "name": "氯乙烯",
+      "formula": "C2H3Cl",
+      "smiles": "C=CCl",
+      "kind": "molecule",
+      "chapter": 3,
+      "section": "第一节 卤代烃",
+      "family": "卤代烃",
+      "functionalGroups": [
+        "卤代烃"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 2,
+          "section": "第二节 烯烃 炔烃",
+          "printedPage": 35,
+          "pdfPage": 40,
+          "contexts": [
+            "实验"
+          ],
+          "evidence": "氯乙烯加聚生成聚氯乙烯"
+        },
+        {
+          "chapter": 2,
+          "section": "第二节 烯烃 炔烃",
+          "printedPage": 39,
+          "pdfPage": 44,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "乙炔+HCl → CH2=CH—Cl"
+        },
+        {
+          "chapter": 3,
+          "section": "第一节 卤代烃",
+          "printedPage": 54,
+          "pdfPage": 59,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "p54 引言：氯乙烯等卤代烃"
+        },
+        {
+          "chapter": 3,
+          "section": "第一节 卤代烃",
+          "printedPage": 57,
+          "pdfPage": 62,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "p57 氯乙烯加聚生成聚氯乙烯"
+        },
+        {
+          "chapter": 3,
+          "section": "第一节 卤代烃",
+          "printedPage": 58,
+          "pdfPage": 63,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "p58 氯乙烯相关习题"
+        }
+      ],
+      "summary": "氯乙烯属于卤代烃，分子中含有卤素原子。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 35, 39, 54, 57, 58；结构线索：CH₂=CHCl；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    },
+    {
+      "id": "1122tetrabromoethane",
+      "inventoryId": "1,1,2,2-tetrabromoethane",
+      "name": "1,1,2,2-四溴乙烷",
+      "formula": "C2H2Br4",
+      "smiles": "BrC(Br)C(Br)Br",
+      "kind": "molecule",
+      "chapter": 2,
+      "section": "第二节 烯烃 炔烃",
+      "family": "卤代烃",
+      "functionalGroups": [
+        "卤代烃"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 2,
+          "section": "第二节 烯烃 炔烃",
+          "printedPage": 39,
+          "pdfPage": 44,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "乙炔+2Br2 → 1,1,2,2-四溴乙烷"
+        }
+      ],
+      "summary": "1,1,2,2-四溴乙烷属于卤代烃，分子中含有卤素原子。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 39；结构线索：Br₂CH—CHBr₂；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    },
+    {
+      "id": "2methylpentane",
+      "inventoryId": "2-methylpentane",
+      "name": "2-甲基戊烷",
+      "formula": "C6H14",
+      "smiles": "CCCC(C)C",
+      "kind": "molecule",
+      "chapter": 2,
+      "section": "第一节 烷烃",
+      "family": "烷烃",
+      "functionalGroups": [
+        "烷烃"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 2,
+          "section": "第二节 烯烃 炔烃",
+          "printedPage": 40,
+          "pdfPage": 45,
+          "contexts": [
+            "实验"
+          ],
+          "evidence": "第(3)题：某炔烃加氢得2-甲基戊烷"
+        }
+      ],
+      "summary": "2-甲基戊烷属于烷烃，分子中只含碳碳单键。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 40；结构线索：CH₃CH(CH₃)CH₂CH₂CH₃；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    },
+    {
+      "id": "2methyl2butene",
+      "inventoryId": "2-methyl-2-butene",
+      "name": "2-甲基-2-丁烯",
+      "formula": "C5H10",
+      "smiles": "CC=C(C)C",
+      "kind": "molecule",
+      "chapter": 2,
+      "section": "第二节 烯烃 炔烃",
+      "family": "烯烃",
+      "functionalGroups": [
+        "烯烃"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 2,
+          "section": "第二节 烯烃 炔烃",
+          "printedPage": 42,
+          "pdfPage": 47,
+          "contexts": [
+            "习题"
+          ],
+          "evidence": "第6题示例：CH3CH=C(CH3)2"
+        }
+      ],
+      "summary": "2-甲基-2-丁烯属于烯烃，分子中含有碳碳双键。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 42；结构线索：CH₃CH=C(CH₃)₂；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "inferred_from_structure"
+    },
+    {
+      "id": "3hexanone",
+      "inventoryId": "3-hexanone",
+      "name": "3-己酮",
+      "formula": "C6H12O",
+      "smiles": "CCCC(=O)CC",
+      "kind": "molecule",
+      "chapter": 3,
+      "section": "第三节 醛 酮",
+      "family": "酮",
+      "functionalGroups": [
+        "酮"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 2,
+          "section": "第二节 烯烃 炔烃",
+          "printedPage": 42,
+          "pdfPage": 47,
+          "contexts": [
+            "习题"
+          ],
+          "evidence": "第6题：氧化生成3-己酮"
+        }
+      ],
+      "summary": "3-己酮属于酮，分子中含有酮羰基。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 42；结构线索：CH₃CH₂COCH₂CH₂CH₃；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    },
+    {
+      "id": "nitrobenzene",
+      "inventoryId": "nitrobenzene",
+      "name": "硝基苯",
+      "formula": "C6H5NO2",
+      "smiles": "O=[N+]([O-])c1ccccc1",
+      "kind": "molecule",
+      "chapter": 2,
+      "section": "第三节 芳香烃",
+      "family": "硝基化合物",
+      "functionalGroups": [
+        "硝基化合物"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 2,
+          "section": "第三节 芳香烃",
+          "printedPage": 44,
+          "pdfPage": 49,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "苯与浓硝酸在浓硫酸/加热下生成硝基苯"
+        }
+      ],
+      "summary": "硝基苯属于硝基化合物，分子中含有硝基。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 44；结构线索：C₆H₅—NO₂；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    },
+    {
+      "id": "benzenesulfonicacid",
+      "inventoryId": "benzenesulfonic-acid",
+      "name": "苯磺酸",
+      "formula": "C6H6O3S",
+      "smiles": "O=S(=O)(O)c1ccccc1",
+      "kind": "molecule",
+      "chapter": 2,
+      "section": "第三节 芳香烃",
+      "family": "磺酸",
+      "functionalGroups": [
+        "磺酸"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 2,
+          "section": "第三节 芳香烃",
+          "printedPage": 45,
+          "pdfPage": 50,
+          "contexts": [
+            "资料卡片"
+          ],
+          "evidence": "苯与浓硫酸在70~80℃生成苯磺酸"
+        }
+      ],
+      "summary": "苯磺酸属于磺酸，分子中含有磺酸基。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 45；结构线索：C₆H₅—SO₃H；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    },
+    {
+      "id": "tnt",
+      "inventoryId": "tnt",
+      "name": "2,4,6-三硝基甲苯",
+      "formula": "C7H5N3O6",
+      "smiles": "Cc1c([N+](=O)[O-])cc([N+](=O)[O-])cc1[N+](=O)[O-]",
+      "kind": "molecule",
+      "chapter": 2,
+      "section": "第三节 芳香烃",
+      "family": "硝基化合物",
+      "functionalGroups": [
+        "硝基化合物"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 2,
+          "section": "第三节 芳香烃",
+          "printedPage": 47,
+          "pdfPage": 52,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "甲苯与浓硝酸/浓硫酸加热生成2,4,6-三硝基甲苯（TNT）"
+        },
+        {
+          "chapter": 2,
+          "section": "复习与提高",
+          "printedPage": 51,
+          "pdfPage": 56,
+          "contexts": [
+            "习题"
+          ],
+          "evidence": "第5题D：甲苯硝化生成三硝基甲苯"
+        }
+      ],
+      "summary": "2,4,6-三硝基甲苯属于硝基化合物，分子中含有硝基。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 47, 51；结构线索：TNT；甲苯环上2,4,6-三硝基；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name",
+      "aliases": [
+        "TNT",
+        "梯恩梯"
+      ]
+    },
+    {
+      "id": "123trimethylbenzene",
+      "inventoryId": "1,2,3-trimethylbenzene",
+      "name": "1,2,3-三甲苯",
+      "formula": "C9H12",
+      "smiles": "Cc1cccc(C)c1C",
+      "kind": "molecule",
+      "chapter": 2,
+      "section": "第三节 芳香烃",
+      "family": "芳香烃",
+      "functionalGroups": [
+        "芳香烃"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 2,
+          "section": "第三节 芳香烃",
+          "printedPage": 49,
+          "pdfPage": 54,
+          "contexts": [
+            "习题"
+          ],
+          "evidence": "第7题C：1,2,3-三甲苯"
+        }
+      ],
+      "summary": "1,2,3-三甲苯属于芳香烃，分子中含有苯环。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 49；结构线索：苯环1,2,3-三甲基；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    },
+    {
+      "id": "124trimethylbenzene",
+      "inventoryId": "1,2,4-trimethylbenzene",
+      "name": "1,2,4-三甲苯",
+      "formula": "C9H12",
+      "smiles": "Cc1ccc(C)c(C)c1",
+      "kind": "molecule",
+      "chapter": 2,
+      "section": "第三节 芳香烃",
+      "family": "芳香烃",
+      "functionalGroups": [
+        "芳香烃"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 2,
+          "section": "第三节 芳香烃",
+          "printedPage": 49,
+          "pdfPage": 54,
+          "contexts": [
+            "习题"
+          ],
+          "evidence": "第7题D结构：CH3在1,2,4位；题面标为“1,3,4-三甲苯”并被判错"
+        }
+      ],
+      "summary": "1,2,4-三甲苯属于芳香烃，分子中含有苯环。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 49；结构线索：苯环1,2,4-三甲基（源于选项结构）；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "inferred_from_structure",
+      "nameNote": "结构推断名：教材第49页题面写作“1,3,4-三甲苯”，该编号有误；这里按结构式修正为 1,2,4-三甲苯。"
+    },
+    {
+      "id": "benzylchloride",
+      "inventoryId": "benzyl-chloride",
+      "name": "氯化苄",
+      "formula": "C7H7Cl",
+      "smiles": "ClCc1ccccc1",
+      "kind": "molecule",
+      "chapter": 2,
+      "section": "第三节 芳香烃",
+      "family": "卤代烃",
+      "functionalGroups": [
+        "卤代烃"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 2,
+          "section": "第三节 芳香烃",
+          "printedPage": 49,
+          "pdfPage": 54,
+          "contexts": [
+            "习题"
+          ],
+          "evidence": "第10题B：A(C7H8)→B结构为苯环—CH2Cl"
+        }
+      ],
+      "summary": "氯化苄属于卤代烃，分子中含有卤素原子。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 49；结构线索：C₆H₅—CH₂Cl；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "inferred_from_structure",
+      "aliases": [
+        "苄基氯",
+        "苄氯"
+      ]
+    },
+    {
+      "id": "pbromotoluene",
+      "inventoryId": "p-bromotoluene",
+      "name": "对溴甲苯",
+      "formula": "C7H7Br",
+      "smiles": "Cc1ccc(Br)cc1",
+      "kind": "molecule",
+      "chapter": 2,
+      "section": "第三节 芳香烃",
+      "family": "卤代烃",
+      "functionalGroups": [
+        "卤代烃"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 2,
+          "section": "第三节 芳香烃",
+          "printedPage": 49,
+          "pdfPage": 54,
+          "contexts": [
+            "习题"
+          ],
+          "evidence": "第10题C：苯环—Br与—CH3对位"
+        }
+      ],
+      "summary": "对溴甲苯属于卤代烃，分子中含有卤素原子。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 49；结构线索：Br—C₆H₄—CH₃（对位）；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "inferred_from_structure",
+      "aliases": [
+        "4-溴甲苯"
+      ]
+    },
+    {
+      "id": "3methyl1butene",
+      "inventoryId": "3-methyl-1-butene",
+      "name": "3-甲基-1-丁烯",
+      "formula": "C5H10",
+      "smiles": "C=CC(C)C",
+      "kind": "molecule",
+      "chapter": 2,
+      "section": "第二节 烯烃 炔烃",
+      "family": "烯烃",
+      "functionalGroups": [
+        "烯烃"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 2,
+          "section": "复习与提高",
+          "printedPage": 51,
+          "pdfPage": 56,
+          "contexts": [
+            "习题"
+          ],
+          "evidence": "第4题B结构：CH2=CH—CH(CH3)2"
+        }
+      ],
+      "summary": "3-甲基-1-丁烯属于烯烃，分子中含有碳碳双键。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 51；结构线索：CH₂=CH—CH(CH₃)—CH₃；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "inferred_from_structure"
+    },
+    {
+      "id": "acrylonitrile",
+      "inventoryId": "acrylonitrile",
+      "name": "丙烯腈",
+      "formula": "C3H3N",
+      "smiles": "C=CC#N",
+      "kind": "molecule",
+      "chapter": 2,
+      "section": "第二节 烯烃 炔烃",
+      "family": "腈",
+      "functionalGroups": [
+        "腈"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 2,
+          "section": "复习与提高",
+          "printedPage": 52,
+          "pdfPage": 57,
+          "contexts": [
+            "习题"
+          ],
+          "evidence": "第10题(2)：CH≡CH+HCN→A，A→聚丙烯腈"
+        }
+      ],
+      "summary": "丙烯腈属于腈，分子中含有氰基。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 52；结构线索：CH₂=CHCN；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "inferred_from_reaction"
+    },
+    {
+      "id": "1chloropropane",
+      "inventoryId": "1-chloropropane",
+      "name": "1-氯丙烷",
+      "formula": "C3H7Cl",
+      "smiles": "CCCCl",
+      "kind": "molecule",
+      "chapter": 3,
+      "section": "第一节 卤代烃",
+      "family": "卤代烃",
+      "functionalGroups": [
+        "卤代烃"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 3,
+          "section": "第一节 卤代烃",
+          "printedPage": 54,
+          "pdfPage": 59,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "p54表3-1氯代烃：1-氯丙烷 CH3CH2CH2Cl"
+        },
+        {
+          "chapter": 3,
+          "section": "第一节 卤代烃",
+          "printedPage": 58,
+          "pdfPage": 63,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "p58练习第3题：1-氯丙烷和2-氯丙烷分别与NaOH乙醇溶液共热"
+        }
+      ],
+      "summary": "1-氯丙烷属于卤代烃，分子中含有卤素原子。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 54, 58；结构线索：CH₃CH₂CH₂Cl；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    },
+    {
+      "id": "1chlorobutane",
+      "inventoryId": "1-chlorobutane",
+      "name": "1-氯丁烷",
+      "formula": "C4H9Cl",
+      "smiles": "CCCCCl",
+      "kind": "molecule",
+      "chapter": 3,
+      "section": "第一节 卤代烃",
+      "family": "卤代烃",
+      "functionalGroups": [
+        "卤代烃"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 3,
+          "section": "第一节 卤代烃",
+          "printedPage": 54,
+          "pdfPage": 59,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "p54表3-1氯代烃：1-氯丁烷 CH3CH2CH2CH2Cl"
+        }
+      ],
+      "summary": "1-氯丁烷属于卤代烃，分子中含有卤素原子。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 54；结构线索：CH₃CH₂CH₂CH₂Cl；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    },
+    {
+      "id": "1chloropentane",
+      "inventoryId": "1-chloropentane",
+      "name": "1-氯戊烷",
+      "formula": "C5H11Cl",
+      "smiles": "CCCCCCl",
+      "kind": "molecule",
+      "chapter": 3,
+      "section": "第一节 卤代烃",
+      "family": "卤代烃",
+      "functionalGroups": [
+        "卤代烃"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 3,
+          "section": "第一节 卤代烃",
+          "printedPage": 54,
+          "pdfPage": 59,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "p54表3-1氯代烃：1-氯戊烷 CH3CH2CH2CH2CH2Cl"
+        }
+      ],
+      "summary": "1-氯戊烷属于卤代烃，分子中含有卤素原子。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 54；结构线索：CH₃CH₂CH₂CH₂CH₂Cl；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    },
+    {
+      "id": "1bromobutane",
+      "inventoryId": "1-bromobutane",
+      "name": "1-溴丁烷",
+      "formula": "C4H9Br",
+      "smiles": "CCCCBr",
+      "kind": "molecule",
+      "chapter": 3,
+      "section": "第一节 卤代烃",
+      "family": "卤代烃",
+      "functionalGroups": [
+        "卤代烃"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 3,
+          "section": "第一节 卤代烃",
+          "printedPage": 56,
+          "pdfPage": 61,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "p56探究/讨论：1-溴丁烷的取代与消去"
+        },
+        {
+          "chapter": 3,
+          "section": "第一节 卤代烃",
+          "printedPage": 58,
+          "pdfPage": 63,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "p58卤代烃相关练习出现1-溴丁烷"
+        }
+      ],
+      "summary": "1-溴丁烷属于卤代烃，分子中含有卤素原子。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 56, 58；结构线索：CH₃CH₂CH₂CH₂Br；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    },
+    {
+      "id": "tetrafluoroethene",
+      "inventoryId": "tetrafluoroethene",
+      "name": "四氟乙烯",
+      "formula": "C2F4",
+      "smiles": "FC(F)=C(F)F",
+      "kind": "molecule",
+      "chapter": 3,
+      "section": "第一节 卤代烃",
+      "family": "卤代烃",
+      "functionalGroups": [
+        "卤代烃"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 3,
+          "section": "第一节 卤代烃",
+          "printedPage": 57,
+          "pdfPage": 62,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "p57氯乙烯/四氟乙烯加聚正文：四氟乙烯 CF2=CF2"
+        }
+      ],
+      "summary": "四氟乙烯属于卤代烃，分子中含有卤素原子。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 57；结构线索：CF₂=CF₂；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    },
+    {
+      "id": "glycerol",
+      "inventoryId": "glycerol",
+      "name": "丙三醇",
+      "formula": "C3H8O3",
+      "smiles": "OCC(O)CO",
+      "kind": "molecule",
+      "chapter": 3,
+      "section": "第二节 醇 酚",
+      "family": "醇",
+      "functionalGroups": [
+        "醇"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 3,
+          "section": "第二节 醇 酚",
+          "printedPage": 59,
+          "pdfPage": 64,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "p59 丙三醇（甘油）及用途图"
+        },
+        {
+          "chapter": 3,
+          "section": "第二节 醇 酚",
+          "printedPage": 60,
+          "pdfPage": 65,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "p60 乙二醇和丙三醇的物理性质"
+        },
+        {
+          "chapter": 3,
+          "section": "第二节 醇 酚",
+          "printedPage": 67,
+          "pdfPage": 72,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "p67 练习：甘油与乙醇分别与足量Na反应"
+        },
+        {
+          "chapter": 3,
+          "section": "第四节 羧酸 羧酸衍生物",
+          "printedPage": 78,
+          "pdfPage": 83,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "p78 油脂是高级脂肪酸与甘油形成的酯"
+        },
+        {
+          "chapter": 3,
+          "section": "第四节 羧酸 羧酸衍生物",
+          "printedPage": 79,
+          "pdfPage": 84,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "p79 硬脂酸/油酸与丙三醇反应；水解生成甘油"
+        }
+      ],
+      "summary": "丙三醇属于醇，分子中含有羟基。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 59, 60, 67, 78, 79；结构线索：HOCH₂CH(OH)CH₂OH；丙三醇（甘油）；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name",
+      "aliases": [
+        "甘油"
+      ]
+    },
+    {
+      "id": "propanal",
+      "inventoryId": "propanal",
+      "name": "丙醛",
+      "formula": "C3H6O",
+      "smiles": "CCC=O",
+      "kind": "molecule",
+      "chapter": 3,
+      "section": "第三节 醛 酮",
+      "family": "醛",
+      "functionalGroups": [
+        "醛"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 3,
+          "section": "第三节 醛 酮",
+          "printedPage": 70,
+          "pdfPage": 75,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "p70 丙醛（与甲醛等一起列出）"
+        },
+        {
+          "chapter": 3,
+          "section": "第三节 醛 酮",
+          "printedPage": 71,
+          "pdfPage": 76,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "p71 由丙醛得到1-丙醇或丙酸；丙酮是丙醛同分异构体"
+        },
+        {
+          "chapter": 3,
+          "section": "第三节 醛 酮",
+          "printedPage": 72,
+          "pdfPage": 77,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "p72 练习第7题：丙醛与试剂反应"
+        }
+      ],
+      "summary": "丙醛属于醛，分子中含有醛基。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 70, 71, 72；结构线索：CH₃CH₂CHO；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    },
+    {
+      "id": "formicacid",
+      "inventoryId": "formic-acid",
+      "name": "甲酸",
+      "formula": "CH2O2",
+      "smiles": "O=CO",
+      "kind": "molecule",
+      "chapter": 3,
+      "section": "第四节 羧酸 羧酸衍生物",
+      "family": "羧酸",
+      "functionalGroups": [
+        "羧酸"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 3,
+          "section": "第三节 醛 酮",
+          "printedPage": 71,
+          "pdfPage": 76,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "p71 甲酸的结晶"
+        },
+        {
+          "chapter": 3,
+          "section": "第四节 羧酸 羧酸衍生物",
+          "printedPage": 73,
+          "pdfPage": 78,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "p73 最简单的羧酸甲酸，分子中既有羧基又有醛基结构"
+        },
+        {
+          "chapter": 3,
+          "section": "第四节 羧酸 羧酸衍生物",
+          "printedPage": 74,
+          "pdfPage": 79,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "p74 甲酸、乙酸等与水互溶；p74含甲酸"
+        },
+        {
+          "chapter": 3,
+          "section": "第四节 羧酸 羧酸衍生物",
+          "printedPage": 75,
+          "pdfPage": 80,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "p75 探究：证明羧酸酸性提供甲酸"
+        },
+        {
+          "chapter": 3,
+          "section": "第四节 羧酸 羧酸衍生物",
+          "printedPage": 83,
+          "pdfPage": 88,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "p83 练习第4题选项甲酸/甲酸甲酯"
+        },
+        {
+          "chapter": 3,
+          "section": "复习与提高",
+          "printedPage": 96,
+          "pdfPage": 101,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "p96 鉴别苯、乙醇、乙酸、甲酸溶液和苯酚"
+        }
+      ],
+      "summary": "甲酸属于羧酸，分子中含有羧基。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 71, 73, 74, 75, 83, 96；结构线索：HCOOH；p73展示甲酸分子结构；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name",
+      "aliases": [
+        "蚁酸"
+      ]
+    },
+    {
+      "id": "oxalicacid",
+      "inventoryId": "oxalic-acid",
+      "name": "乙二酸",
+      "formula": "C2H2O4",
+      "smiles": "O=C(O)C(=O)O",
+      "kind": "molecule",
+      "chapter": 3,
+      "section": "第四节 羧酸 羧酸衍生物",
+      "family": "羧酸",
+      "functionalGroups": [
+        "羧酸"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 3,
+          "section": "第四节 羧酸 羧酸衍生物",
+          "printedPage": 73,
+          "pdfPage": 78,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "p73 乙二酸（俗称草酸）是最简单的二元羧酸"
+        },
+        {
+          "chapter": 3,
+          "section": "第四节 羧酸 羧酸衍生物",
+          "printedPage": 74,
+          "pdfPage": 79,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "p74 乙二酸"
+        },
+        {
+          "chapter": 3,
+          "section": "第四节 羧酸 羧酸衍生物",
+          "printedPage": 75,
+          "pdfPage": 80,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "p75 探究：酸性实验提供乙二酸"
+        },
+        {
+          "chapter": 3,
+          "section": "第五节 有机合成",
+          "printedPage": 88,
+          "pdfPage": 93,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "p88 乙二酸是合成乙二酸二乙酯的原料（正文）"
+        }
+      ],
+      "summary": "乙二酸属于羧酸，分子中含有羧基。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 73, 74, 75, 88；结构线索：HOOC—COOH；最简单二元羧酸；p73俗称草酸；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name",
+      "aliases": [
+        "草酸"
+      ]
+    },
+    {
+      "id": "oleicacid",
+      "inventoryId": "oleic-acid",
+      "name": "油酸",
+      "formula": "C18H34O2",
+      "smiles": "CCCCCCCC/C=C\\CCCCCCCC(=O)O",
+      "kind": "molecule",
+      "chapter": 3,
+      "section": "第四节 羧酸 羧酸衍生物",
+      "family": "羧酸",
+      "functionalGroups": [
+        "羧酸"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 3,
+          "section": "第四节 羧酸 羧酸衍生物",
+          "printedPage": 78,
+          "pdfPage": 83,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "p78 不饱和油酸 C17H33COOH"
+        },
+        {
+          "chapter": 3,
+          "section": "第四节 羧酸 羧酸衍生物",
+          "printedPage": 79,
+          "pdfPage": 84,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "p79 硬脂酸、油酸分别与丙三醇反应"
+        },
+        {
+          "chapter": 3,
+          "section": "第四节 羧酸 羧酸衍生物",
+          "printedPage": 80,
+          "pdfPage": 85,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "p80 油酸/亚油酸；顺-9-十八碳烯酸（油酸）"
+        }
+      ],
+      "summary": "油酸属于羧酸，分子中含有羧基。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 78, 79, 80；结构线索：C₁₇H₃₃COOH；p80标注顺-9-十八碳烯酸（油酸）；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name",
+      "aliases": [
+        "顺-9-十八碳烯酸"
+      ],
+      "stereo": [
+        {
+          "kind": "cis-trans",
+          "label": "顺式 / Z",
+          "detail": "教材标注顺-9-十八碳烯酸（油酸）；保留 Z 型碳碳双键。"
+        }
+      ]
+    },
+    {
+      "id": "methylformate",
+      "inventoryId": "methyl-formate",
+      "name": "甲酸甲酯",
+      "formula": "C2H4O2",
+      "smiles": "COC=O",
+      "kind": "molecule",
+      "chapter": 3,
+      "section": "第四节 羧酸 羧酸衍生物",
+      "family": "酯",
+      "functionalGroups": [
+        "酯"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 3,
+          "section": "第四节 羧酸 羧酸衍生物",
+          "printedPage": 83,
+          "pdfPage": 88,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "p83 练习第4题选项出现甲酸甲酯，与甲酸/乙酸同分异构"
+        }
+      ],
+      "summary": "甲酸甲酯属于酯，分子中含有酯基。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 83；结构线索：HCOOCH₃；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    },
+    {
+      "id": "aniline",
+      "inventoryId": "aniline",
+      "name": "苯胺",
+      "formula": "C6H7N",
+      "smiles": "Nc1ccccc1",
+      "kind": "molecule",
+      "chapter": 3,
+      "section": "第四节 羧酸 羧酸衍生物",
+      "family": "胺",
+      "functionalGroups": [
+        "胺"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 3,
+          "section": "第四节 羧酸 羧酸衍生物",
+          "printedPage": 80,
+          "pdfPage": 85,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "p80 芳香胺：苯胺生成"
+        },
+        {
+          "chapter": 3,
+          "section": "第四节 羧酸 羧酸衍生物",
+          "printedPage": 81,
+          "pdfPage": 86,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "p81 胺类碱性：苯胺能与盐酸反应生成苯胺盐酸盐"
+        }
+      ],
+      "summary": "苯胺属于胺，分子中含有氨基。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 80, 81；结构线索：C₆H₅NH₂；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    },
+    {
+      "id": "benzamide",
+      "inventoryId": "benzamide",
+      "name": "苯甲酰胺",
+      "formula": "C7H7NO",
+      "smiles": "NC(=O)c1ccccc1",
+      "kind": "molecule",
+      "chapter": 3,
+      "section": "第四节 羧酸 羧酸衍生物",
+      "family": "酰胺",
+      "functionalGroups": [
+        "酰胺"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 3,
+          "section": "第四节 羧酸 羧酸衍生物",
+          "printedPage": 81,
+          "pdfPage": 86,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "p81 酰胺类示例：苯甲酰胺"
+        }
+      ],
+      "summary": "苯甲酰胺属于酰胺，分子中含有酰胺基。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 81；结构线索：C₆H₅CONH₂；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    },
+    {
+      "id": "isoamylacetate",
+      "inventoryId": "isoamyl-acetate",
+      "name": "乙酸异戊酯",
+      "formula": "C7H14O2",
+      "smiles": "CC(=O)OCCC(C)C",
+      "kind": "molecule",
+      "chapter": 3,
+      "section": "第四节 羧酸 羧酸衍生物",
+      "family": "酯",
+      "functionalGroups": [
+        "酯"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 3,
+          "section": "第四节 羧酸 羧酸衍生物",
+          "printedPage": 77,
+          "pdfPage": 82,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "p77 乙酸异戊酯：香蕉里含有的酯；酯化/水解正文"
+        }
+      ],
+      "summary": "乙酸异戊酯属于酯，分子中含有酯基。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页面：印刷页 77；结构线索：CH₃COOCH₂CH₂CH(CH₃)₂；香蕉气味示例；第三批 checked 清单复核（2026-12-27）。",
+      "availableViews": [
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    }
+  ]
+}

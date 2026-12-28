@@ -64,9 +64,10 @@ export function OrganicSpeciesSection({ species }: { species: OrganicSpeciesData
             </h1>
             {species.nameStatus?.startsWith('inferred') && (
               <p className="species-name-status-note">
-                {species.nameStatus === 'inferred_from_structure'
-                  ? '结构推断名：教材此处只给结构式，没有直接写出中文名称。'
-                  : '推断名：名称由清单复核推断，教材可能未直接命名。'}
+                {species.nameNote ??
+                  (species.nameStatus === 'inferred_from_structure'
+                    ? '结构推断名：教材此处只给结构式，没有直接写出中文名称。'
+                    : '推断名：名称由清单复核推断，教材可能未直接命名。')}
               </p>
             )}
           </div>
