@@ -635,4 +635,4 @@ for (const molecule of MOLECULES) {
 if (ORGANIC_SPECIES.length > 0) {
   console.log(`Organic species check passed — ${ORGANIC_SPECIES.length} reviewed records.`);
 }
-console.log(`Skeletal formula check passed — ${skeletalIds.length} depictions (107 reviewed organic + 5 legacy organic).`);
+console.log(`Skeletal formula check passed — ${skeletalIds.length} depictions (${ORGANIC_SPECIES.length} reviewed organic + ${legacyOrganicMolecules.length} legacy organic).`);

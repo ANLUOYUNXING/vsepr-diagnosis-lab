@@ -1,0 +1,826 @@
+{
+  "schema": 1,
+  "batch": "fourth-ch4-ch5-small-molecules",
+  "seed": 42,
+  "reviewStatus": "reviewed",
+  "records": [
+    {
+      "id": "glycine",
+      "inventoryId": "glycine",
+      "name": "甘氨酸",
+      "formula": "C2H5NO2",
+      "smiles": "NCC(=O)O",
+      "kind": "molecule",
+      "chapter": 4,
+      "section": "第二节 蛋白质",
+      "family": "氨基酸",
+      "functionalGroups": [
+        "氨基酸"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 4,
+          "section": "第二节 蛋白质",
+          "printedPage": 112,
+          "pdfPage": 117,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "式可以表示为—NH2R—CH—COOH。α-氨基酸除甘氨酸外，一般均含有连接4个不同原子或原子团的手性碳原子，具有对映异构体。天然氨基酸均"
+        },
+        {
+          "chapter": 4,
+          "section": "第二节 蛋白质",
+          "printedPage": 118,
+          "pdfPage": 123,
+          "contexts": [
+            "插图"
+          ],
+          "evidence": "牛胰岛素的一级结构示意图（图中使用了氨基酸的缩写，如甘氨酸根据其英文名glycine缩写为Gly）A链B链———————SSSSSSGly"
+        }
+      ],
+      "summary": "甘氨酸（氨基乙酸）是最简单的氨基酸，分子中同时含有氨基和羧基。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页码：112, 118；第四批 checked 清单复核（2026-12-28）。",
+      "availableViews": [
+        "skeletal",
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name",
+      "aliases": [
+        "氨基乙酸"
+      ]
+    },
+    {
+      "id": "vinylacetate",
+      "inventoryId": "vinylacetate",
+      "name": "乙酸乙烯酯",
+      "formula": "C4H6O2",
+      "smiles": "C=COC(C)=O",
+      "kind": "molecule",
+      "chapter": 5,
+      "section": "第一节 合成高分子的基本方法",
+      "family": "酯",
+      "functionalGroups": [
+        "酯",
+        "烯烃"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 5,
+          "section": "第一节 合成高分子的基本方法",
+          "printedPage": 135,
+          "pdfPage": 140,
+          "contexts": [
+            "习题"
+          ],
+          "evidence": "CHCH丙烯CH2CH—CH3丙烯腈CH2CH—CN乙酸乙烯酯CH3COOCHCH21,3-丁二烯CH2CH—CHCH25-羟基戊酸HOCH2"
+        }
+      ],
+      "summary": "乙酸乙烯酯是含碳碳双键的酯，是合成聚乙烯醇等聚合物的重要单体。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页码：135；第四批 checked 清单复核（2026-12-28）。",
+      "availableViews": [
+        "skeletal",
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    },
+    {
+      "id": "4methylstyrene",
+      "inventoryId": "4methylstyrene",
+      "name": "4-甲基苯乙烯",
+      "formula": "C9H10",
+      "smiles": "C=Cc1ccc(C)cc1",
+      "kind": "molecule",
+      "chapter": 5,
+      "section": "第一节 合成高分子的基本方法",
+      "family": "芳香烃（含C=C）",
+      "functionalGroups": [
+        "芳香烃",
+        "烯烃"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 5,
+          "section": "第一节 合成高分子的基本方法",
+          "printedPage": 135,
+          "pdfPage": 140,
+          "contexts": [
+            "习题"
+          ],
+          "evidence": "OO3.写出由下列单体聚合得到的聚合物的结构简式。①4-甲基苯乙烯②丙烯酰胺③1,1-二氯乙烯④乳酸（2-羟基丙酸）⑤间苯二甲酸和1,4-丁二醇⑥"
+        }
+      ],
+      "summary": "4-甲基苯乙烯是苯环上带有甲基和乙烯基的芳香族单体。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页码：135；第四批 checked 清单复核（2026-12-28）。",
+      "availableViews": [
+        "skeletal",
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    },
+    {
+      "id": "acrylamide",
+      "inventoryId": "acrylamide",
+      "name": "丙烯酰胺",
+      "formula": "C3H5NO",
+      "smiles": "C=CC(N)=O",
+      "kind": "molecule",
+      "chapter": 5,
+      "section": "第一节 合成高分子的基本方法",
+      "family": "酰胺",
+      "functionalGroups": [
+        "酰胺",
+        "烯烃"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 5,
+          "section": "第一节 合成高分子的基本方法",
+          "printedPage": 135,
+          "pdfPage": 140,
+          "contexts": [
+            "习题"
+          ],
+          "evidence": "列单体聚合得到的聚合物的结构简式。①4-甲基苯乙烯②丙烯酰胺③1,1-二氯乙烯④乳酸（2-羟基丙酸）⑤间苯二甲酸和1,4-丁二醇⑥丁二酸和1"
+        }
+      ],
+      "summary": "丙烯酰胺是含碳碳双键的酰胺，是合成聚丙烯酰胺的单体。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页码：135；第四批 checked 清单复核（2026-12-28）。",
+      "availableViews": [
+        "skeletal",
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    },
+    {
+      "id": "11dichloroethene",
+      "inventoryId": "11dichloroethene",
+      "name": "1,1-二氯乙烯",
+      "formula": "C2H2Cl2",
+      "smiles": "C=C(Cl)Cl",
+      "kind": "molecule",
+      "chapter": 5,
+      "section": "第一节 合成高分子的基本方法",
+      "family": "卤代烃",
+      "functionalGroups": [
+        "卤代烃",
+        "烯烃"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 5,
+          "section": "第一节 合成高分子的基本方法",
+          "printedPage": 135,
+          "pdfPage": 140,
+          "contexts": [
+            "习题"
+          ],
+          "evidence": "得到的聚合物的结构简式。①4-甲基苯乙烯②丙烯酰胺③1,1-二氯乙烯④乳酸（2-羟基丙酸）⑤间苯二甲酸和1,4-丁二醇⑥丁二酸和1,6-己二醇4.以"
+        }
+      ],
+      "summary": "1,1-二氯乙烯是同一个碳上连有两个氯原子的卤代烯烃。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页码：135；第四批 checked 清单复核（2026-12-28）。",
+      "availableViews": [
+        "skeletal",
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    },
+    {
+      "id": "5hydroxypentanoicacid",
+      "inventoryId": "5hydroxypentanoicacid",
+      "name": "5-羟基戊酸",
+      "formula": "C5H10O3",
+      "smiles": "O=C(O)CCCCO",
+      "kind": "molecule",
+      "chapter": 5,
+      "section": "第一节 合成高分子的基本方法",
+      "family": "羧酸",
+      "functionalGroups": [
+        "羧酸",
+        "醇"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 5,
+          "section": "第一节 合成高分子的基本方法",
+          "printedPage": 135,
+          "pdfPage": 140,
+          "contexts": [
+            "习题"
+          ],
+          "evidence": "COOCHCH21,3-丁二烯CH2CH—CHCH25-羟基戊酸HOCH2CH2CH2CH2COOH戊二酸1,3-丙二醇HOOC(CH2)3CO"
+        }
+      ],
+      "summary": "5-羟基戊酸同时含有羟基和羧基，可发生缩聚反应。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页码：135；第四批 checked 清单复核（2026-12-28）。",
+      "availableViews": [
+        "skeletal",
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    },
+    {
+      "id": "glutaricacid",
+      "inventoryId": "glutaricacid",
+      "name": "戊二酸",
+      "formula": "C5H8O4",
+      "smiles": "O=C(O)CCCC(=O)O",
+      "kind": "molecule",
+      "chapter": 5,
+      "section": "第一节 合成高分子的基本方法",
+      "family": "羧酸",
+      "functionalGroups": [
+        "羧酸"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 5,
+          "section": "第一节 合成高分子的基本方法",
+          "printedPage": 135,
+          "pdfPage": 140,
+          "contexts": [
+            "习题"
+          ],
+          "evidence": "H25-羟基戊酸HOCH2CH2CH2CH2COOH戊二酸1,3-丙二醇HOOC(CH2)3COOHHOCH2CH2CH2OH2.写出下列"
+        }
+      ],
+      "summary": "戊二酸是含五个碳原子的饱和二元羧酸。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页码：135；第四批 checked 清单复核（2026-12-28）。",
+      "availableViews": [
+        "skeletal",
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    },
+    {
+      "id": "13propanediol",
+      "inventoryId": "13propanediol",
+      "name": "1,3-丙二醇",
+      "formula": "C3H8O2",
+      "smiles": "OCCCO",
+      "kind": "molecule",
+      "chapter": 5,
+      "section": "第一节 合成高分子的基本方法",
+      "family": "醇",
+      "functionalGroups": [
+        "醇"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 5,
+          "section": "第一节 合成高分子的基本方法",
+          "printedPage": 135,
+          "pdfPage": 140,
+          "contexts": [
+            "习题"
+          ],
+          "evidence": "-羟基戊酸HOCH2CH2CH2CH2COOH戊二酸1,3-丙二醇HOOC(CH2)3COOHHOCH2CH2CH2OH2.写出下列聚合物单体的结"
+        }
+      ],
+      "summary": "1,3-丙二醇是含两个羟基的直链二元醇，可用于缩聚反应。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页码：135；第四批 checked 清单复核（2026-12-28）。",
+      "availableViews": [
+        "skeletal",
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    },
+    {
+      "id": "isophthalicacid",
+      "inventoryId": "isophthalicacid",
+      "name": "间苯二甲酸",
+      "formula": "C8H6O4",
+      "smiles": "O=C(O)c1cccc(C(=O)O)c1",
+      "kind": "molecule",
+      "chapter": 5,
+      "section": "第一节 合成高分子的基本方法",
+      "family": "羧酸",
+      "functionalGroups": [
+        "羧酸"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 5,
+          "section": "第一节 合成高分子的基本方法",
+          "printedPage": 135,
+          "pdfPage": 140,
+          "contexts": [
+            "习题"
+          ],
+          "evidence": "②丙烯酰胺③1,1-二氯乙烯④乳酸（2-羟基丙酸）⑤间苯二甲酸和1,4-丁二醇⑥丁二酸和1,6-己二醇4.以下4种物质：①CH2C—CH3—C"
+        }
+      ],
+      "summary": "间苯二甲酸是苯环上两个羧基处于间位的芳香族二元羧酸。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页码：135；第四批 checked 清单复核（2026-12-28）。",
+      "availableViews": [
+        "skeletal",
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    },
+    {
+      "id": "14butanediol",
+      "inventoryId": "14butanediol",
+      "name": "1,4-丁二醇",
+      "formula": "C4H10O2",
+      "smiles": "OCCCCO",
+      "kind": "molecule",
+      "chapter": 5,
+      "section": "第一节 合成高分子的基本方法",
+      "family": "醇",
+      "functionalGroups": [
+        "醇"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 5,
+          "section": "第一节 合成高分子的基本方法",
+          "printedPage": 134,
+          "pdfPage": 139,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "O(CH2)4O［nH+(2n-1)H2O对苯二甲酸1,4-丁二醇聚对苯二甲酸丁二酯催化剂△图5-1施陶丁格式中两者都是n。另外，也要注意生成的小"
+        },
+        {
+          "chapter": 5,
+          "section": "第一节 合成高分子的基本方法",
+          "printedPage": 135,
+          "pdfPage": 140,
+          "contexts": [
+            "习题"
+          ],
+          "evidence": "1,1-二氯乙烯④乳酸（2-羟基丙酸）⑤间苯二甲酸和1,4-丁二醇⑥丁二酸和1,6-己二醇4.以下4种物质：①CH2C—CH3—CN、②—CHCH"
+        }
+      ],
+      "summary": "1,4-丁二醇是含四个碳原子的直链二元醇，可与对苯二甲酸缩聚。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页码：134, 135；第四批 checked 清单复核（2026-12-28）。",
+      "availableViews": [
+        "skeletal",
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    },
+    {
+      "id": "succinicacid",
+      "inventoryId": "succinicacid",
+      "name": "丁二酸",
+      "formula": "C4H6O4",
+      "smiles": "O=C(O)CCC(=O)O",
+      "kind": "molecule",
+      "chapter": 5,
+      "section": "第一节 合成高分子的基本方法",
+      "family": "羧酸",
+      "functionalGroups": [
+        "羧酸"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 5,
+          "section": "第一节 合成高分子的基本方法",
+          "printedPage": 135,
+          "pdfPage": 140,
+          "contexts": [
+            "习题"
+          ],
+          "evidence": "④乳酸（2-羟基丙酸）⑤间苯二甲酸和1,4-丁二醇⑥丁二酸和1,6-己二醇4.以下4种物质：①CH2C—CH3—CN、②—CHCH2、③—"
+        }
+      ],
+      "summary": "丁二酸是含四个碳原子的饱和二元羧酸。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页码：135；第四批 checked 清单复核（2026-12-28）。",
+      "availableViews": [
+        "skeletal",
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    },
+    {
+      "id": "16hexanediol",
+      "inventoryId": "16hexanediol",
+      "name": "1,6-己二醇",
+      "formula": "C6H14O2",
+      "smiles": "OCCCCCCO",
+      "kind": "molecule",
+      "chapter": 5,
+      "section": "第一节 合成高分子的基本方法",
+      "family": "醇",
+      "functionalGroups": [
+        "醇"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 5,
+          "section": "第一节 合成高分子的基本方法",
+          "printedPage": 135,
+          "pdfPage": 140,
+          "contexts": [
+            "习题"
+          ],
+          "evidence": "2-羟基丙酸）⑤间苯二甲酸和1,4-丁二醇⑥丁二酸和1,6-己二醇4.以下4种物质：①CH2C—CH3—CN、②—CHCH2、③—CCH、④CH3"
+        }
+      ],
+      "summary": "1,6-己二醇是含六个碳原子的直链二元醇。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页码：135；第四批 checked 清单复核（2026-12-28）。",
+      "availableViews": [
+        "skeletal",
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    },
+    {
+      "id": "adipicacid",
+      "inventoryId": "adipicacid",
+      "name": "己二酸",
+      "formula": "C6H10O4",
+      "smiles": "O=C(O)CCCCC(=O)O",
+      "kind": "molecule",
+      "chapter": 5,
+      "section": "第一节 合成高分子的基本方法",
+      "family": "羧酸",
+      "functionalGroups": [
+        "羧酸"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 5,
+          "section": "第一节 合成高分子的基本方法",
+          "printedPage": 133,
+          "pdfPage": 138,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "果用二元酸和二元醇代替一元酸和一元醇进行以上反应，如己二酸与乙二醇在酸催化下发生酯化反应，则生成连接成链状的聚酯。这种由单体分子间通过缩合"
+        },
+        {
+          "chapter": 5,
+          "section": "第二节 高分子材料",
+          "printedPage": 143,
+          "pdfPage": 148,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "的缩聚反应时，得到的聚酯性能不理想，转而研究己二胺与己二酸的缩聚反应，成功合成了聚己二酰己二胺纤维（又称锦纶66、尼龙66，两个数字6分别"
+        }
+      ],
+      "summary": "己二酸是含六个碳原子的饱和二元羧酸，可与己二胺缩聚制备尼龙66。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页码：133, 143；第四批 checked 清单复核（2026-12-28）。",
+      "availableViews": [
+        "skeletal",
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    },
+    {
+      "id": "hexamethylenediamine",
+      "inventoryId": "hexamethylenediamine",
+      "name": "己二胺",
+      "formula": "C6H16N2",
+      "smiles": "NCCCCCCN",
+      "kind": "molecule",
+      "chapter": 5,
+      "section": "第二节 高分子材料",
+      "family": "胺",
+      "functionalGroups": [
+        "胺"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 5,
+          "section": "第二节 高分子材料",
+          "printedPage": 143,
+          "pdfPage": 148,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "族二元醇的缩聚反应时，得到的聚酯性能不理想，转而研究己二胺与己二酸的缩聚反应，成功合成了聚己二酰己二胺纤维（又称锦纶66、尼龙66，两个数"
+        }
+      ],
+      "summary": "己二胺是含六个碳原子的直链二元胺，可与己二酸缩聚。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页码：143；第四批 checked 清单复核（2026-12-28）。",
+      "availableViews": [
+        "skeletal",
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    },
+    {
+      "id": "sebacicacid",
+      "inventoryId": "sebacicacid",
+      "name": "癸二酸",
+      "formula": "C10H18O4",
+      "smiles": "O=C(O)CCCCCCCCC(=O)O",
+      "kind": "molecule",
+      "chapter": 5,
+      "section": "第二节 高分子材料",
+      "family": "羧酸",
+      "functionalGroups": [
+        "羧酸"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 5,
+          "section": "第二节 高分子材料",
+          "printedPage": 143,
+          "pdfPage": 148,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "世。此后，人们开始生产由6-氨基己酸合成的锦纶6、由癸二酸和癸二胺合成的锦纶1010等脂肪族聚酰胺纤维（锦纶），以及耐高温、高强度的芳香族"
+        },
+        {
+          "chapter": 5,
+          "section": "复习与提高",
+          "printedPage": 153,
+          "pdfPage": 158,
+          "contexts": [
+            "习题"
+          ],
+          "evidence": "料。请写出生成ABS树脂的聚合反应方程式。4.请写出癸二酸与癸二胺发生缩聚反应制取锦纶1010的化学方程式。5.请以乙烯和对二甲苯为起始原"
+        }
+      ],
+      "summary": "癸二酸是含十个碳原子的饱和二元羧酸，可与癸二胺缩聚。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页码：143, 153；第四批 checked 清单复核（2026-12-28）。",
+      "availableViews": [
+        "skeletal",
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    },
+    {
+      "id": "decanediamine",
+      "inventoryId": "decanediamine",
+      "name": "癸二胺",
+      "formula": "C10H24N2",
+      "smiles": "NCCCCCCCCCCN",
+      "kind": "molecule",
+      "chapter": 5,
+      "section": "第二节 高分子材料",
+      "family": "胺",
+      "functionalGroups": [
+        "胺"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 5,
+          "section": "第二节 高分子材料",
+          "printedPage": 143,
+          "pdfPage": 148,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "，人们开始生产由6-氨基己酸合成的锦纶6、由癸二酸和癸二胺合成的锦纶1010等脂肪族聚酰胺纤维（锦纶），以及耐高温、高强度的芳香族聚酰胺纤"
+        },
+        {
+          "chapter": 5,
+          "section": "复习与提高",
+          "printedPage": 153,
+          "pdfPage": 158,
+          "contexts": [
+            "习题"
+          ],
+          "evidence": "出生成ABS树脂的聚合反应方程式。4.请写出癸二酸与癸二胺发生缩聚反应制取锦纶1010的化学方程式。5.请以乙烯和对二甲苯为起始原料，设计"
+        }
+      ],
+      "summary": "癸二胺是含十个碳原子的直链二元胺，可与癸二酸缩聚。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页码：143, 153；第四批 checked 清单复核（2026-12-28）。",
+      "availableViews": [
+        "skeletal",
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    },
+    {
+      "id": "6aminohexanoicacid",
+      "inventoryId": "6aminohexanoicacid",
+      "name": "6-氨基己酸",
+      "formula": "C6H13NO2",
+      "smiles": "NCCCCCC(=O)O",
+      "kind": "molecule",
+      "chapter": 5,
+      "section": "第二节 高分子材料",
+      "family": "氨基酸",
+      "functionalGroups": [
+        "氨基酸"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 5,
+          "section": "第二节 高分子材料",
+          "printedPage": 143,
+          "pdfPage": 148,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "渔网、轮胎帘子线等产品陆续问世。此后，人们开始生产由6-氨基己酸合成的锦纶6、由癸二酸和癸二胺合成的锦纶1010等脂肪族聚酰胺纤维（锦纶），以及"
+        }
+      ],
+      "summary": "6-氨基己酸分子中同时含有氨基和羧基，可缩聚生成聚酰胺。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页码：143；第四批 checked 清单复核（2026-12-28）。",
+      "availableViews": [
+        "skeletal",
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    },
+    {
+      "id": "pphenylenediamine",
+      "inventoryId": "pphenylenediamine",
+      "name": "对苯二胺",
+      "formula": "C6H8N2",
+      "smiles": "Nc1ccc(N)cc1",
+      "kind": "molecule",
+      "chapter": 5,
+      "section": "第二节 高分子材料",
+      "family": "胺",
+      "functionalGroups": [
+        "胺"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 5,
+          "section": "第二节 高分子材料",
+          "printedPage": 143,
+          "pdfPage": 148,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "—Cn［OH+(2n-1)H2OOOOO聚对苯二甲酰对苯二胺二甲酰对苯二胺纤维，又称芳纶1414（商品名凯芙拉，数字1和4指单体对苯二甲酸和"
+        }
+      ],
+      "summary": "对苯二胺是苯环对位连有两个氨基的芳香族二元胺。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页码：143；第四批 checked 清单复核（2026-12-28）。",
+      "availableViews": [
+        "skeletal",
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    },
+    {
+      "id": "terephthalicacid",
+      "inventoryId": "terephthalicacid",
+      "name": "对苯二甲酸",
+      "formula": "C8H6O4",
+      "smiles": "O=C(O)c1ccc(C(=O)O)cc1",
+      "kind": "molecule",
+      "chapter": 5,
+      "section": "第一节 合成高分子的基本方法",
+      "family": "羧酸",
+      "functionalGroups": [
+        "羧酸"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 5,
+          "section": "第一节 合成高分子的基本方法",
+          "printedPage": 134,
+          "pdfPage": 139,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "C——C—O(CH2)4O［nH+(2n-1)H2O对苯二甲酸1,4-丁二醇聚对苯二甲酸丁二酯催化剂△图5-1施陶丁格式中两者都是n。另外，也"
+        },
+        {
+          "chapter": 5,
+          "section": "第二节 高分子材料",
+          "printedPage": 139,
+          "pdfPage": 144,
+          "contexts": [
+            "资料卡片"
+          ],
+          "evidence": "命名法，一是在缩合产物或两种单体前加“聚”，例如，聚对苯二甲酸乙二酯、聚己二酰己二胺等；二是在两种单体名称后加上“树脂”，例如，酚醛树脂、脲醛"
+        },
+        {
+          "chapter": 5,
+          "section": "第二节 高分子材料",
+          "printedPage": 142,
+          "pdfPage": 147,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "纤维合成纤维中产量最大的是聚酯纤维中的涤纶。涤纶是聚对苯二甲酸乙二酯纤维的商品名称，它是对苯二甲酸与乙二醇在催化剂作用下发生缩聚反应生产的。O"
+        },
+        {
+          "chapter": 5,
+          "section": "第二节 高分子材料",
+          "printedPage": 143,
+          "pdfPage": 148,
+          "contexts": [
+            "正文"
+          ],
+          "evidence": "维，又称芳纶1414（商品名凯芙拉，数字1和4指单体对苯二甲酸和对苯二胺的官能团在苯环上的位置）。它的强度高，密度却只有钢的1/5；其热稳定性"
+        },
+        {
+          "chapter": 5,
+          "section": "复习与提高",
+          "printedPage": 153,
+          "pdfPage": 158,
+          "contexts": [
+            "习题"
+          ],
+          "evidence": "化学方程式。5.请以乙烯和对二甲苯为起始原料，设计聚对苯二甲酸乙二酯的合成路线，写出相关的化学方程式。6.仿瓷餐具质轻美观，不易破碎，其主要成"
+        }
+      ],
+      "summary": "对苯二甲酸是苯环对位连有两个羧基的芳香族二元羧酸，是聚酯的重要原料。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页码：134, 139, 142, 143, 153；第四批 checked 清单复核（2026-12-28）。",
+      "availableViews": [
+        "skeletal",
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    },
+    {
+      "id": "difluorochloromethane",
+      "inventoryId": "difluorochloromethane",
+      "name": "二氟一氯甲烷",
+      "formula": "CHClF2",
+      "smiles": "FC(F)Cl",
+      "kind": "molecule",
+      "chapter": 5,
+      "section": "第一节 合成高分子的基本方法",
+      "family": "卤代烃",
+      "functionalGroups": [
+        "卤代烃"
+      ],
+      "textbookRefs": [
+        {
+          "chapter": 5,
+          "section": "第一节 合成高分子的基本方法",
+          "printedPage": 135,
+          "pdfPage": 140,
+          "contexts": [
+            "习题"
+          ],
+          "evidence": "。其合成路线如下：A（三氯甲烷）HF/SbCl5B（二氟一氯甲烷）△C（四氟乙烯）D（聚四氟乙烯）（1）A和B的结构式分别为、，它们属于烃的哪一"
+        }
+      ],
+      "summary": "二氟一氯甲烷是含两个氟原子和一个氯原子的卤代烃。",
+      "structureSource": "人教（2019）选择性必修3《有机化学基础》相关教材页码：135；第四批 checked 清单复核（2026-12-28）。",
+      "availableViews": [
+        "skeletal",
+        "ball-stick",
+        "space-filling",
+        "cloud"
+      ],
+      "reviewStatus": "reviewed",
+      "nameStatus": "textbook_name"
+    }
+  ]
+}
