@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -12,11 +11,29 @@ import {
 } from 'lucide-react';
 import { MOLECULE_BY_ID, type MoleculeId } from '../data/molecules';
 import { QUIZ_QUESTIONS } from '../data/quiz';
+import { PAGE_HASH } from '../lib/appRoutes';
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
 
 interface QuizSectionProps {
   onOpenMolecule: (id: MoleculeId) => void;
+  /** Lifted above the route switch so returning from a 3D check keeps this run. */
+  progress: QuizProgress;
+  onProgressChange: (update: (current: QuizProgress) => QuizProgress) => void;
+}
+
+export interface QuizProgress {
+  answers: Array<number | null>;
+  current: number;
+  finished: boolean;
+}
+
+export function createQuizProgress(): QuizProgress {
+  return {
+    answers: QUIZ_QUESTIONS.map(() => null),
+    current: 0,
+    finished: false,
+  };
 }
 
 function resultMessage(score: number, total: number): string {
@@ -26,16 +43,12 @@ function resultMessage(score: number, total: number): string {
   if (score === total - 1) {
     return '很接近满分。回看错题，再用 3D 模型验证一次就稳了。';
   }
-  return '线索已经出现了。回到 3D 工坊转一转，再试一次会清楚很多。';
+  return '线索已经出现了。去 3D 诊断台转一转，再试一次会清楚很多。';
 }
 
-export function QuizSection({ onOpenMolecule }: QuizSectionProps) {
+export function QuizSection({ onOpenMolecule, progress, onProgressChange }: QuizSectionProps) {
   const total = QUIZ_QUESTIONS.length;
-  const [answers, setAnswers] = useState<Array<number | null>>(() =>
-    QUIZ_QUESTIONS.map(() => null),
-  );
-  const [current, setCurrent] = useState(0);
-  const [finished, setFinished] = useState(false);
+  const { answers, current, finished } = progress;
 
   const question = QUIZ_QUESTIONS[current];
   const selected = answers[current];
@@ -51,30 +64,28 @@ export function QuizSection({ onOpenMolecule }: QuizSectionProps) {
 
   const selectAnswer = (index: number) => {
     if (answered) return;
-    setAnswers((previous) => {
-      const next = [...previous];
-      next[current] = index;
-      return next;
-    });
+    onProgressChange((previous) => ({
+      ...previous,
+      answers: previous.answers.map((answer, answerIndex) =>
+        answerIndex === current ? index : answer,
+      ),
+    }));
   };
 
   const goNext = () => {
-    if (current < total - 1) {
-      setCurrent((value) => value + 1);
-    } else {
-      setFinished(true);
-    }
+    onProgressChange((previous) =>
+      previous.current < total - 1
+        ? { ...previous, current: previous.current + 1 }
+        : { ...previous, finished: true },
+    );
   };
 
   const restartQuiz = () => {
-    setAnswers(QUIZ_QUESTIONS.map(() => null));
-    setCurrent(0);
-    setFinished(false);
+    onProgressChange(() => createQuizProgress());
   };
 
   const reviewQuestion = (index: number) => {
-    setCurrent(index);
-    setFinished(false);
+    onProgressChange((previous) => ({ ...previous, current: index, finished: false }));
   };
 
   return (
@@ -86,13 +97,13 @@ export function QuizSection({ onOpenMolecule }: QuizSectionProps) {
             即时诊断
             <span className="eyebrow-en">QUICK CHECK</span>
           </span>
-          <h2 className="section-title" id="quiz-heading">
+          <h1 className="section-title" id="quiz-heading">
             别只看懂，
             <br />
             来诊断一道。
-          </h2>
+          </h1>
           <p className="section-lede">
-            每道题都对应一个高频易错点。选完立即看解析，还能把相关分子送回 3D 工坊，亲眼验证刚才的推理。
+            每道题都对应一个高频易错点。选完立即看解析，还能把相关分子送去 3D 诊断台，亲眼验证刚才的推理。
           </p>
 
           <div className="progress-card" aria-label="答题进度">
@@ -143,10 +154,10 @@ export function QuizSection({ onOpenMolecule }: QuizSectionProps) {
               <Award size={32} strokeWidth={1.8} />
             </div>
             <span className="result-kicker">DIAGNOSIS COMPLETE</span>
-            <h3 className="result-title">
+            <h2 className="result-title">
               {correctCount}
               <span> / {total}</span>
-            </h3>
+            </h2>
             <p className="result-message">{resultMessage(correctCount, total)}</p>
 
             <div className="result-breakdown" aria-label="本次答题结果">
@@ -186,8 +197,8 @@ export function QuizSection({ onOpenMolecule }: QuizSectionProps) {
                   <RotateCcw size={16} aria-hidden="true" />
                 </span>
               </button>
-              <a className="button button--outline" href="#lab">
-                回到 3D 工坊
+              <a className="button button--outline" href={PAGE_HASH.lab}>
+                去 3D 诊断台
                 <ArrowUpRight size={16} aria-hidden="true" />
               </a>
             </div>
@@ -202,7 +213,7 @@ export function QuizSection({ onOpenMolecule }: QuizSectionProps) {
               <span className="quiz-topic">{question.topic}</span>
             </div>
 
-            <h3 className="quiz-question">{question.prompt}</h3>
+            <h2 className="quiz-question">{question.prompt}</h2>
 
             <div className="quiz-options" role="group" aria-label="选择题选项">
               {question.options.map((option, index) => {

@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Lightbulb, Maximize2, Minimize2, Rotate3D, RotateCcw } from 'lucide-react';
 import { MOLECULES, MOLECULE_BY_ID, type MoleculeId, type ViewMode } from '../data/molecules';
 import { moleculePageHash } from '../lib/moleculeRoutes';
+import { PAGE_HASH } from '../lib/appRoutes';
 import { LEGACY_SKELETAL_IDS } from '../lib/skeletalSupport';
 import { MoleculeStage } from './MoleculeStage';
 import { MoleculePageHeading } from './MoleculePageHeading';
@@ -103,9 +104,9 @@ export function LabSection({
           <div className="section-head">
             <div>
               <span className="eyebrow">
-                <span className="eyebrow-number">3D</span>
-                高中化学 · 交互式 3D 学习工具
-                <span className="eyebrow-en">VSEPR LAB</span>
+              <span className="eyebrow-number">01</span>
+              3D 诊断台 · 高中化学
+              <span className="eyebrow-en">VSEPR LAB</span>
               </span>
               <h1 className="section-title" id="lab-heading">
                 把分子，
@@ -381,8 +382,8 @@ export function LabSection({
                 {previousMolecule.name} <span>{previousMolecule.formula}</span>
               </span>
             </a>
-            <a className="molecule-pager-all" href="#lab">
-              全部 {MOLECULES.length} 个模型
+            <a className="molecule-pager-all" href={PAGE_HASH.lab}>
+              返回 3D 诊断台
             </a>
             <a
               className="molecule-pager-link molecule-pager-link--next"

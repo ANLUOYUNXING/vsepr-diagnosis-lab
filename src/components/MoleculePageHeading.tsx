@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, Check, Link2 } from 'lucide-react';
 import { LIBRARY_CATEGORY_LABEL, type MoleculeData } from '../data/molecules';
+import { PAGE_HASH } from '../lib/appRoutes';
 
 type CopyState = 'idle' | 'copied' | 'failed';
 
@@ -29,9 +30,9 @@ export function MoleculePageHeading({ molecule }: { molecule: MoleculeData }) {
   return (
     <div className="molecule-page-heading">
       <div className="molecule-page-topline">
-        <a className="molecule-back-link" href="#lab">
+        <a className="molecule-back-link" href={PAGE_HASH.lab}>
           <ArrowLeft size={15} strokeWidth={2.2} aria-hidden="true" />
-          返回全部模型
+          返回 3D 诊断台
         </a>
         <span className="molecule-page-crumb">专属展示页 · {molecule.order}</span>
       </div>

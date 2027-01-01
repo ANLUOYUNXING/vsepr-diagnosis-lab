@@ -1,4 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
+import { PAGE_HASH } from '../lib/appRoutes';
 
 const ELECTRON_GEOMETRIES = [
   { count: '2', shape: '直线形' },
@@ -19,11 +20,11 @@ export function MethodSection() {
               三步诊断法
               <span className="eyebrow-en">THE METHOD</span>
             </span>
-            <h2 className="section-title section-title--light" id="method-heading">
+            <h1 className="section-title section-title--light" id="method-heading">
               看到新分子，
               <br />
               只问三个问题。
-            </h2>
+            </h1>
           </div>
           <p className="method-lede">
             VSEPR 不是一堆需要背下来的形状。
@@ -40,7 +41,7 @@ export function MethodSection() {
                 01
               </span>
             </div>
-            <h3>先数电子域</h3>
+            <h2>先数电子域</h2>
             <p>
               成键域 + 孤电子对。双键、三键都只算 <strong>1 个成键域</strong>，孤电子对也要计入总数。
             </p>
@@ -61,7 +62,7 @@ export function MethodSection() {
                 02
               </span>
             </div>
-            <h3>再定电子对构型</h3>
+            <h2>再定电子对构型</h2>
             <p>
               把所有电子域一起排开，让排斥最小。先不管分子最后长什么样——
               <strong>这一步只看电子域。</strong>
@@ -84,7 +85,7 @@ export function MethodSection() {
                 03
               </span>
             </div>
-            <h3>去掉孤对看外形</h3>
+            <h2>去掉孤对看外形</h2>
             <p>
               孤对不画进分子构型，但它会挤压键角。最后再看键的极性是否抵消，判断分子有没有极性。
             </p>
@@ -115,7 +116,7 @@ export function MethodSection() {
             <br />
             键有极性看对称，孤对越多角越小。
           </p>
-          <a className="mnemonic-cta" href="#lab">
+          <a className="mnemonic-cta" href={PAGE_HASH.lab}>
             用 3D 验证
             <ArrowUpRight size={17} aria-hidden="true" />
           </a>

@@ -1,24 +1,69 @@
-import { ArrowUpRight } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowRight, ArrowUpRight, LayoutGrid, Menu, X } from 'lucide-react';
 import type { MoleculeId } from '../data/molecules';
+import { PAGE_HASH, type AppPage } from '../lib/appRoutes';
 import { MoleculeSearch } from './MoleculeSearch';
 import { LogoMark } from './ui';
 
-const NAV_ITEMS = [
-  { href: '#lab', label: '3D 诊断台' },
-  { href: '#method', label: '三步诊断法' },
-  { href: '#quiz', label: '即时诊断' },
+const NAV_ITEMS: Array<{ page: 'lab' | 'method' | 'quiz'; href: string; label: string }> = [
+  { page: 'lab', href: PAGE_HASH.lab, label: '3D 诊断台' },
+  { page: 'method', href: PAGE_HASH.method, label: '三步诊断法' },
+  { page: 'quiz', href: PAGE_HASH.quiz, label: '即时诊断' },
+];
+
+const MOBILE_NAV_ITEMS: Array<{ page: AppPage; href: string; label: string; index: string }> = [
+  { page: 'home', href: PAGE_HASH.home, label: '学习总览', index: '00' },
+  { page: 'lab', href: PAGE_HASH.lab, label: '3D 诊断台', index: '01' },
+  { page: 'method', href: PAGE_HASH.method, label: '三步诊断法', index: '02' },
+  { page: 'quiz', href: PAGE_HASH.quiz, label: '即时诊断', index: '03' },
 ];
 
 interface HeaderProps {
   onOpenMolecule: (id: MoleculeId) => void;
   routeKey: string;
+  page: AppPage;
 }
 
-export function Header({ onOpenMolecule, routeKey }: HeaderProps) {
+export function Header({ onOpenMolecule, routeKey, page }: HeaderProps) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const isHome = page === 'home';
+  const activeSection = page === 'molecule' ? 'lab' : page;
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [routeKey]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      event.preventDefault();
+      setMenuOpen(false);
+      toggleRef.current?.focus();
+    };
+    const handlePointerDown = (event: PointerEvent) => {
+      if (!headerRef.current?.contains(event.target as Node)) setMenuOpen(false);
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('pointerdown', handlePointerDown);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('pointerdown', handlePointerDown);
+    };
+  }, [menuOpen]);
+
   return (
-    <header className="site-header">
+    <header className={`site-header${menuOpen ? ' is-menu-open' : ''}`} ref={headerRef}>
       <div className="container header-inner">
-        <a className="brand" href="#top" aria-label="构见 · 分子结构 VSEPR 诊断器，回到顶部">
+        <a
+          className="brand"
+          href={PAGE_HASH.home}
+          aria-label="构见 · 分子结构 VSEPR 诊断器 · 学习总览"
+        >
           <LogoMark className="brand-mark" />
           <span className="brand-copy">
             <span className="brand-title">构见</span>
@@ -29,18 +74,69 @@ export function Header({ onOpenMolecule, routeKey }: HeaderProps) {
         <MoleculeSearch onOpenMolecule={onOpenMolecule} resetKey={routeKey} />
 
         <nav className="main-nav" aria-label="主要导航">
-          {NAV_ITEMS.map((item) => (
-            <a key={item.href} href={item.href}>
-              {item.label}
-            </a>
-          ))}
+          {NAV_ITEMS.map((item) => {
+            const active = activeSection === item.page;
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                className={active ? 'is-active' : undefined}
+                aria-current={active ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            );
+          })}
         </nav>
 
-        <a className="header-cta" href="#lab">
-          打开诊断台
-          <ArrowUpRight size={16} strokeWidth={2.2} aria-hidden="true" />
+        <a className="header-cta" href={isHome ? PAGE_HASH.lab : PAGE_HASH.home}>
+          {isHome ? '开始探索' : '学习总览'}
+          {isHome ? (
+            <ArrowUpRight size={16} strokeWidth={2.2} aria-hidden="true" />
+          ) : (
+            <LayoutGrid size={15} strokeWidth={2.2} aria-hidden="true" />
+          )}
         </a>
+
+        <button
+          ref={toggleRef}
+          type="button"
+          className="nav-toggle"
+          aria-label={menuOpen ? '关闭导航菜单' : '打开导航菜单'}
+          aria-expanded={menuOpen}
+          aria-controls={menuOpen ? 'mobile-navigation' : undefined}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? (
+            <X size={19} strokeWidth={2.2} aria-hidden="true" />
+          ) : (
+            <Menu size={19} strokeWidth={2.2} aria-hidden="true" />
+          )}
+        </button>
       </div>
+
+      {menuOpen && (
+        <div className="mobile-nav-wrap" id="mobile-navigation">
+          <nav className="mobile-nav container" aria-label="移动端主要导航">
+            {MOBILE_NAV_ITEMS.map((item) => {
+              const active = activeSection === item.page;
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className={`mobile-nav-link${active ? ' is-active' : ''}`}
+                  aria-current={active ? 'page' : undefined}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  <span className="mobile-nav-index">{item.index}</span>
+                  <span className="mobile-nav-label">{item.label}</span>
+                  <ArrowRight size={15} strokeWidth={2.2} aria-hidden="true" />
+                </a>
+              );
+            })}
+          </nav>
+        </div>
+      )}
     </header>
   );
 }

@@ -1,11 +1,12 @@
 import { ArrowUpRight } from 'lucide-react';
+import { PAGE_HASH } from '../lib/appRoutes';
 import { LogoMark } from './ui';
 
 const FOOTER_LINKS = [
-  { href: '#lab', label: '3D 诊断台' },
-  { href: '#method', label: '三步诊断法' },
-  { href: '#quiz', label: '即时诊断' },
-  { href: '#top', label: '回到顶部' },
+  { href: PAGE_HASH.home, label: '学习总览' },
+  { href: PAGE_HASH.lab, label: '3D 诊断台' },
+  { href: PAGE_HASH.method, label: '三步诊断法' },
+  { href: PAGE_HASH.quiz, label: '即时诊断' },
 ];
 
 const REFERENCES = [
@@ -21,7 +22,7 @@ export function Footer() {
       <div className="container">
         <div className="footer-main">
           <div className="footer-brand-block">
-            <a className="brand brand--footer" href="#top" aria-label="构见，回到顶部">
+            <a className="brand brand--footer" href={PAGE_HASH.home} aria-label="构见，返回学习总览">
               <LogoMark className="brand-mark brand-mark--footer" />
               <span className="brand-copy">
                 <span className="brand-title">构见</span>
@@ -72,7 +73,7 @@ export function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <span>© 2026 构见 · 分子结构 VSEPR 诊断器 · v1.10.0</span>
+          <span>© 2026 构见 · 分子结构 VSEPR 诊断器 · v1.11.0</span>
           <span>把分子转起来，让理解发生。</span>
         </div>
       </div>

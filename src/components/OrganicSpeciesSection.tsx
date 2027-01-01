@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { Rotate3D, RotateCcw } from 'lucide-react';
 import { SPECIES_KIND_LABEL, type OrganicSpeciesData } from '../data/organicSpecies';
 import { VIEW_MODE_LABEL, type ViewMode } from '../data/molecules';
+import { PAGE_HASH } from '../lib/appRoutes';
 import { ElementLegend, ModeSwitch } from './ui';
 import { MoleculeStage } from './MoleculeStage';
 import { SpeciesOverviewCard } from './SpeciesOverviewCard';
@@ -61,8 +62,8 @@ export function OrganicSpeciesSection({ species }: { species: OrganicSpeciesData
     >
       <div className="container">
         <div className="molecule-page-topline">
-          <a className="molecule-back-link" href="#lab">
-            ← 返回全部模型
+          <a className="molecule-back-link" href={PAGE_HASH.lab}>
+            ← 返回 3D 诊断台
           </a>
           <span className="molecule-page-crumb">教材模型 · 第 {species.chapter} 章</span>
         </div>
