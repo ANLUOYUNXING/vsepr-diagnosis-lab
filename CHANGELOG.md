@@ -1,6 +1,20 @@
 # 更新日志
 
-本项目遵循语义化版本号。当前版本为 **v1.15.0**。
+本项目遵循语义化版本号。当前版本为 **v1.16.0**。
+
+## [1.16.0] - 2027-01-01
+
+### 桌面软件内不再显示下载入口
+
+- 新增只读桌面运行时标记：`electron/preload.cjs` 通过 `contextBridge` 向渲染层暴露 `window.goujianDesktop = { runtime: 'electron' }`；`src/lib/desktopRuntime.ts` 据此识别 Electron 环境。普通浏览器没有这个标记，因此网页版不受影响。
+- 在桌面端运行时，首页顶部 CTA 从「下载软件」恢复为「开始探索」（进入 `#/lab`），首页桌面版下载区不渲染，手机菜单不显示「下载 Windows 桌面版」链接，帮助菜单移除了「查看并下载最新版」。
+- 普通浏览器访问正式网站时，继续显示顶部「下载软件」、首页下载区（安装版 / 便携版 / 版本说明）与手机菜单下载项；下载地址不变，固定指向 `releases/latest/download/...`。
+- 版本、页脚与桌面安装包升级到 v1.16.0；模型 264、键线式 258、题库 5 道与路由口径均不变。
+- 验证：`typecheck`、`build`、electron-builder 与便携版 ZIP 脚本通过；Electron 开发版、打包 `win-unpacked`、便携版 ZIP 解压后的程序均实际启动并验证：顶部「开始探索」、无下载区、手机菜单 4 项且无下载链接、帮助菜单为「访问在线版 / 关于构见」；离线 3D canvas、知识题库、重载继续正常，0 console error / 失败请求。普通浏览器回归确认「下载软件」、3 个下载链接和手机下载项仍在。
+- 发布资产：`Goujian-VSEPR-Setup.exe` 118,063,628 字节，SHA-256 `9143582eeec7216a84e7000a0089c0bf359255712ad7414853a8ccea22ecbc9a`；`Goujian-VSEPR-Portable.zip` 151,501,091 字节，SHA-256 `5e9345c443b56488691dd56e76c8072cb3d8a020bf1ac94e70e527cf49a43bab`。
+- 如果电脑里已有安装的 v1.15.0，旧的已安装程序不会自动变化；重新安装 v1.16.0（或换用新版便携版）后即可看到本次调整。
+- GitHub Release：<https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/tag/v1.16.0>
+- 线上网站：<https://anluoyunxing.github.io/vsepr-diagnosis-lab/>
 
 ## [1.15.0] - 2027-01-01
 

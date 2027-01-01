@@ -3,10 +3,10 @@
 正式网站（长期固定地址）：
 https://anluoyunxing.github.io/vsepr-diagnosis-lab/
 
-当前版本：v1.15.0（Windows 桌面软件已可下载；模型库 264）
+当前版本：v1.16.0（桌面版隐藏下载入口；网页版保留下载；模型库 264）
 托管平台：GitHub Pages
 源码仓库：https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab
-版本发布页：https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/tag/v1.15.0
+版本发布页：https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/tag/v1.16.0
 Windows 安装版：https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/latest/download/Goujian-VSEPR-Setup.exe
 免安装便携版：https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/latest/download/Goujian-VSEPR-Portable.zip
 访问方式：无需登录、无需密码，任何电脑或手机浏览器都可直接打开

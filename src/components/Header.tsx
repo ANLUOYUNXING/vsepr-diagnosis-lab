@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Download, LayoutGrid, Menu, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Download, LayoutGrid, Menu, X } from 'lucide-react';
 import type { MoleculeId } from '../data/molecules';
 import { PAGE_HASH, type AppPage } from '../lib/appRoutes';
+import { isDesktopApp } from '../lib/desktopRuntime';
 import { DOWNLOAD_LINKS } from '../lib/downloads';
 import { MoleculeSearch } from './MoleculeSearch';
 import { LogoMark } from './ui';
@@ -30,6 +31,7 @@ export function Header({ onOpenMolecule, routeKey, page }: HeaderProps) {
   const headerRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const isHome = page === 'home';
+  const desktopApp = isDesktopApp();
   const activeSection = page === 'molecule' ? 'lab' : page;
 
   useEffect(() => {
@@ -90,7 +92,7 @@ export function Header({ onOpenMolecule, routeKey, page }: HeaderProps) {
           })}
         </nav>
 
-        {isHome ? (
+        {isHome && !desktopApp ? (
           <a
             className="header-cta"
             href={DOWNLOAD_LINKS.windowsInstaller}
@@ -100,6 +102,11 @@ export function Header({ onOpenMolecule, routeKey, page }: HeaderProps) {
           >
             下载软件
             <Download size={15} strokeWidth={2.2} aria-hidden="true" />
+          </a>
+        ) : isHome ? (
+          <a className="header-cta" href={PAGE_HASH.lab}>
+            开始探索
+            <ArrowUpRight size={16} strokeWidth={2.2} aria-hidden="true" />
           </a>
         ) : (
           <a className="header-cta" href={PAGE_HASH.home}>
@@ -144,17 +151,19 @@ export function Header({ onOpenMolecule, routeKey, page }: HeaderProps) {
                 </a>
               );
             })}
-            <a
-              className="mobile-nav-download"
-              href={DOWNLOAD_LINKS.windowsInstaller}
-              target="_blank"
-              rel="noreferrer"
-              onClick={() => setMenuOpen(false)}
-            >
-              <Download size={16} strokeWidth={2.2} aria-hidden="true" />
-              <span>下载 Windows 桌面版</span>
-              <ArrowRight size={15} strokeWidth={2.2} aria-hidden="true" />
-            </a>
+            {!desktopApp && (
+              <a
+                className="mobile-nav-download"
+                href={DOWNLOAD_LINKS.windowsInstaller}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => setMenuOpen(false)}
+              >
+                <Download size={16} strokeWidth={2.2} aria-hidden="true" />
+                <span>下载 Windows 桌面版</span>
+                <ArrowRight size={15} strokeWidth={2.2} aria-hidden="true" />
+              </a>
+            )}
           </nav>
         </div>
       )}

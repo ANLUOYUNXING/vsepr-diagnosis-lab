@@ -7,7 +7,6 @@ const APP_SCHEME = 'goujian';
 const APP_HOST = 'app';
 const START_URL = `${APP_SCHEME}://${APP_HOST}/index.html`;
 const WEBSITE_URL = 'https://anluoyunxing.github.io/vsepr-diagnosis-lab/';
-const RELEASES_URL = 'https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/latest';
 const PRODUCT_NAME = '构见 VSEPR 诊断器';
 
 let mainWindow = null;
@@ -99,6 +98,7 @@ function createWindow() {
     title: PRODUCT_NAME,
     icon: fs.existsSync(iconPath) ? iconPath : undefined,
     webPreferences: {
+      preload: path.join(__dirname, 'preload.cjs'),
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true,
@@ -193,7 +193,6 @@ function createMenu() {
       label: '帮助',
       submenu: [
         { label: '访问在线版', click: () => openExternal(WEBSITE_URL) },
-        { label: '查看并下载最新版', click: () => openExternal(RELEASES_URL) },
         { type: 'separator' },
         { label: '关于构见', click: showAbout },
       ],

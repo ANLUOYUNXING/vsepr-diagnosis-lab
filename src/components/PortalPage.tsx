@@ -2,6 +2,7 @@ import { ArrowRight, ArrowUpRight, Check, Download, Lightbulb } from 'lucide-rea
 import { QUIZ_QUESTIONS } from '../data/quiz';
 import { PAGE_HASH } from '../lib/appRoutes';
 import { buildCatalogItems } from '../lib/catalog';
+import { isDesktopApp } from '../lib/desktopRuntime';
 import { DOWNLOAD_LINKS } from '../lib/downloads';
 import { LogoMark } from './ui';
 import './PortalPage.css';
@@ -139,6 +140,7 @@ function QuizPreview() {
 }
 
 export function PortalPage() {
+  const desktopApp = isDesktopApp();
   return (
     <div className="portal-page">
       <section className="portal-hero" aria-labelledby="portal-heading">
@@ -267,6 +269,7 @@ export function PortalPage() {
           <span className="portal-path-note">每次只专注一件事，也随时可以换一条路。</span>
         </div>
 
+        {!desktopApp && (
         <section className="container portal-download" aria-labelledby="portal-download-title">
           <div className="portal-download-brand">
             <LogoMark className="portal-download-logo" />
@@ -308,6 +311,7 @@ export function PortalPage() {
             免费 Windows 桌面软件。当前安装包未做代码签名；若系统提示未知发布者，请选择“更多信息 → 仍要运行”。
           </p>
         </section>
+        )}
       </section>
     </div>
   );
