@@ -126,14 +126,14 @@ export function LabHubPage({ onOpenMolecule }: LabHubPageProps) {
         <div className="container">
           <div className="lab-hub-topbar">
             <BackLink href={PAGE_HASH.home}>返回学习总览</BackLink>
-            <span className="lab-hub-crumb">01 / 3D 诊断台 · 模型检索</span>
+            <span className="lab-hub-crumb">01 / 3D 建模 · 模型检索</span>
           </div>
 
           <div className="lab-hub-intro">
             <div>
               <span className="eyebrow">
                 <span className="eyebrow-number">01</span>
-                3D 诊断台
+                3D 建模
                 <span className="eyebrow-en">MODEL FINDER</span>
               </span>
               <h1 className="section-title lab-hub-title" id="lab-hub-heading">

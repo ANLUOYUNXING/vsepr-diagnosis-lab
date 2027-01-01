@@ -44,7 +44,7 @@ function resultMessage(score: number, total: number): string {
   if (score === total - 1) {
     return '很接近满分。回看错题，再用 3D 模型验证一次就稳了。';
   }
-  return '线索已经出现了。去 3D 诊断台转一转，再试一次会清楚很多。';
+  return '线索已经出现了。去 3D 建模转一转，再试一次会清楚很多。';
 }
 
 export function QuizSection({ onOpenMolecule, progress, onProgressChange }: QuizSectionProps) {
@@ -96,7 +96,7 @@ export function QuizSection({ onOpenMolecule, progress, onProgressChange }: Quiz
           <BackLink href={PAGE_HASH.home}>返回学习总览</BackLink>
           <span className="eyebrow">
             <span className="eyebrow-number">03</span>
-            即时诊断
+            知识题库
             <span className="eyebrow-en">QUICK CHECK</span>
           </span>
           <h1 className="section-title" id="quiz-heading">
@@ -105,12 +105,12 @@ export function QuizSection({ onOpenMolecule, progress, onProgressChange }: Quiz
             来诊断一道。
           </h1>
           <p className="section-lede">
-            每道题都对应一个高频易错点。选完立即看解析，还能把相关分子送去 3D 诊断台，亲眼验证刚才的推理。
+            每道题都对应一个高频易错点。选完立即看解析，还能打开相关分子的 3D 模型，亲眼验证刚才的推理。
           </p>
 
           <div className="progress-card" aria-label="答题进度">
             <div className="progress-top">
-              <span>本次诊断进度</span>
+              <span>本次答题进度</span>
               <strong>
                 {String(answeredCount).padStart(2, '0')}
                 <span> / {String(total).padStart(2, '0')}</span>
@@ -155,7 +155,7 @@ export function QuizSection({ onOpenMolecule, progress, onProgressChange }: Quiz
             <div className="result-medal" aria-hidden="true">
               <Award size={32} strokeWidth={1.8} />
             </div>
-            <span className="result-kicker">DIAGNOSIS COMPLETE</span>
+            <span className="result-kicker">QUIZ COMPLETE</span>
             <h2 className="result-title">
               {correctCount}
               <span> / {total}</span>
@@ -200,7 +200,7 @@ export function QuizSection({ onOpenMolecule, progress, onProgressChange }: Quiz
                 </span>
               </button>
               <a className="button button--outline" href={PAGE_HASH.lab}>
-                去 3D 诊断台
+                去 3D 建模
                 <ArrowUpRight size={16} aria-hidden="true" />
               </a>
             </div>
@@ -281,7 +281,7 @@ export function QuizSection({ onOpenMolecule, progress, onProgressChange }: Quiz
                     <ArrowUpRight size={15} aria-hidden="true" />
                   </button>
                   <button type="button" className="next-question" onClick={goNext}>
-                    {current === total - 1 ? '查看诊断结果' : '下一题'}
+                    {current === total - 1 ? '查看答题结果' : '下一题'}
                     <ArrowRight size={16} aria-hidden="true" />
                   </button>
                 </div>

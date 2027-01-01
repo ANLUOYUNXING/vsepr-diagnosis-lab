@@ -6,16 +6,16 @@ import { MoleculeSearch } from './MoleculeSearch';
 import { LogoMark } from './ui';
 
 const NAV_ITEMS: Array<{ page: 'lab' | 'equations' | 'quiz'; href: string; label: string }> = [
-  { page: 'lab', href: PAGE_HASH.lab, label: '3D 诊断台' },
+  { page: 'lab', href: PAGE_HASH.lab, label: '3D 建模' },
   { page: 'equations', href: PAGE_HASH.equations, label: '化学方程式' },
-  { page: 'quiz', href: PAGE_HASH.quiz, label: '即时诊断' },
+  { page: 'quiz', href: PAGE_HASH.quiz, label: '知识题库' },
 ];
 
 const MOBILE_NAV_ITEMS: Array<{ page: AppPage; href: string; label: string; index: string }> = [
   { page: 'home', href: PAGE_HASH.home, label: '学习总览', index: '00' },
-  { page: 'lab', href: PAGE_HASH.lab, label: '3D 诊断台', index: '01' },
+  { page: 'lab', href: PAGE_HASH.lab, label: '3D 建模', index: '01' },
   { page: 'equations', href: PAGE_HASH.equations, label: '化学方程式', index: '02' },
-  { page: 'quiz', href: PAGE_HASH.quiz, label: '即时诊断', index: '03' },
+  { page: 'quiz', href: PAGE_HASH.quiz, label: '知识题库', index: '03' },
 ];
 
 interface HeaderProps {

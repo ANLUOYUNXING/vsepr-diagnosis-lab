@@ -173,7 +173,7 @@ export function PortalPage() {
               <LabPreview />
             </div>
             <div className="portal-entry-body">
-              <h2>3D 诊断台</h2>
+              <h2>3D 建模</h2>
               <p>先搜再选。{MODEL_COUNT} 个教材模型，按名称、分子式或官能团找到它，再去 3D 里看清结构。</p>
             </div>
             <div className="portal-entry-foot">
@@ -218,7 +218,7 @@ export function PortalPage() {
           <a className="portal-entry portal-entry--quiz" href={PAGE_HASH.quiz}>
             <div className="portal-entry-head">
               <span className="portal-entry-index">03</span>
-              <span className="portal-entry-mode">检验 · CHECK</span>
+              <span className="portal-entry-mode">练习 · PRACTICE</span>
               <span className="portal-entry-arrow" aria-hidden="true">
                 ↗
               </span>
@@ -227,7 +227,7 @@ export function PortalPage() {
               <QuizPreview />
             </div>
             <div className="portal-entry-body">
-              <h2>即时诊断</h2>
+              <h2>知识题库</h2>
               <p>{QUESTION_COUNT} 道高频易错题，选完立即看解析；还可进入 3D 模型，把推理亲手验证一遍。</p>
             </div>
             <div className="portal-entry-foot">
@@ -236,7 +236,7 @@ export function PortalPage() {
                 <li>即时解析</li>
               </ul>
               <span className="portal-entry-go">
-                开始诊断
+                打开题库
                 <ArrowRight size={15} strokeWidth={2.3} aria-hidden="true" />
               </span>
             </div>
@@ -259,7 +259,7 @@ export function PortalPage() {
               →
             </li>
             <li>
-              <a href={PAGE_HASH.quiz}>做诊断</a>
+              <a href={PAGE_HASH.quiz}>做练习</a>
             </li>
           </ol>
           <span className="portal-path-note">每次只专注一件事，也随时可以换一条路。</span>

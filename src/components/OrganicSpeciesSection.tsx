@@ -63,7 +63,7 @@ export function OrganicSpeciesSection({ species }: { species: OrganicSpeciesData
     >
       <div className="container">
         <div className="molecule-page-topline">
-          <BackLink href={PAGE_HASH.lab}>返回 3D 诊断台</BackLink>
+          <BackLink href={PAGE_HASH.lab}>返回 3D 建模</BackLink>
           <span className="molecule-page-crumb">教材模型 · 第 {species.chapter} 章</span>
         </div>
 

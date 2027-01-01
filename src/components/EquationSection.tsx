@@ -31,7 +31,7 @@ export function EquationSection() {
               新的化学方程式学习板块正在准备中。准备好之后，这里会成为一个独立的化学方程式空间。
             </p>
             <a className="equations-next-link" href={PAGE_HASH.lab}>
-              先去 3D 诊断台看看
+              先去 3D 建模看看
               <ArrowUpRight size={16} strokeWidth={2.2} aria-hidden="true" />
             </a>
           </div>

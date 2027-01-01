@@ -26,11 +26,11 @@ function pageTitle(route: AppRoute): string {
     case 'home':
       return '构见 · 分子结构 VSEPR 诊断器';
     case 'lab':
-      return '3D 诊断台 · 模型检索 · 构见';
+      return '3D 建模 · 模型检索 · 构见';
     case 'equations':
       return '化学方程式 · 敬请期待 · 构见';
     case 'quiz':
-      return '即时诊断 · 构见';
+      return '知识题库 · 构见';
     case 'molecule': {
       const entry = ORGANIC_SPECIES_BY_ID[route.moleculeId] ?? MOLECULE_BY_ID[route.moleculeId];
       return entry

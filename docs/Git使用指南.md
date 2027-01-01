@@ -14,8 +14,8 @@
 | 当前分支 | `main`（本地 `main` 与 `origin/main` 同步） |
 | GitHub 登录 | 已通过 Git Credential Manager 保存，账号 `ANLUOYUNXING` |
 | 仓库权限 | 仓库为 public；当前登录账号拥有 push / admin 权限；`git push --dry-run origin main` 成功 |
-| 最新正式版本 | **v1.13.0**（Git 标签、GitHub Release、`package.json`、网站页脚一致） |
-| 自动部署 | 最新 GitHub Actions 工作流成功；正式网站返回 HTTP 200，线上版本为 v1.13.0 |
+| 最新正式版本 | **v1.14.0**（Git 标签、GitHub Release、`package.json`、网站页脚一致） |
+| 自动部署 | 最新 GitHub Actions 工作流成功；正式网站返回 HTTP 200，线上版本为 v1.14.0 |
 
 也就是说，你不需要重新安装或重新注册 Git。**代码已经在两个地方各存了一份：**
 
@@ -36,7 +36,7 @@
 - **拉取（pull）**：把 GitHub 上的新内容下载到电脑。
 - **分支（branch）**：并行开发用的“路线”。本项目的正式路线叫 `main`。
 - **远程（remote）**：GitHub 在 Git 里的名字，本项目叫 `origin`。
-- **标签（tag）/ 发布（Release）**：给某个版本钉上的书签，例如 `v1.13.0`。
+- **标签（tag）/ 发布（Release）**：给某个版本钉上的书签，例如 `v1.14.0`。
 - **GitHub Actions**：GitHub 的自动流水线。每次我们 push 到 `main`，它会自动安装、检查、构建并部署网站。
 - **GitHub Pages**：GitHub 的免费网站托管。正式网址就是由它提供的。
 
@@ -110,7 +110,7 @@ git log --oneline --decorate -5   # 看最近 5 次存档
 git diff                          # 看还没存档的具体文字改动
 git branch                        # 看当前分支
 git remote -v                     # 看远程仓库地址
-git show v1.13.0                   # 看 v1.13.0 这个存档
+git show v1.14.0                   # 看 v1.14.0 这个存档
 ```
 
 ### 如果换到另一台电脑
@@ -154,8 +154,8 @@ git config --global user.email "你的 GitHub 邮箱"
 
 ## 7. 版本号和你需要知道的事
 
-- 当前正式版本是 **v1.13.0**；它是通过 Git 标签、GitHub Release、`package.json`、网站页脚四处同步标记的。
-- **每次 push 不一定都会升版本号**：例如只补文档或保存工具，会触发网站重新部署，但版本仍是 v1.13.0。真正需要发新版本时，助手会一起修改版本号、写 CHANGELOG、打标签并发布 Release。
+- 当前正式版本是 **v1.14.0**；它是通过 Git 标签、GitHub Release、`package.json`、网站页脚四处同步标记的。
+- **每次 push 不一定都会升版本号**：例如只补文档或保存工具，会触发网站重新部署，但版本仍是 v1.14.0。真正需要发新版本时，助手会一起修改版本号、写 CHANGELOG、打标签并发布 Release。
 - 你只需要记住一件事：**改完 → 双击 `一键保存并发布.cmd` → 等一分钟。** 版本号这些细节可以交给助手。
 
 ## 8. 常用链接

@@ -2,13 +2,15 @@
 
 面向高中化学「有机化学基础」与「物质结构与性质」的交互式 3D 学习网页。纯前端、无需登录，使用 hash 路由，重点解决“空间结构抽象、只能死记构型”的学习痛点。
 
+> **v1.14.0 · 启用新名称「3D 建模」与「知识题库」**：学习总览、顶部/移动导航、页脚、标题、返回按钮与相关文案中，原「3D 诊断台」统一改为「3D 建模」，原「即时诊断」统一改为「知识题库」。路由 `#/lab`、`#/quiz` 保持不变：3D 建模仍先进入搜索中转窗口，知识题库仍提供 5 道题与解析。模型与数据口径不变。
+
 > **v1.13.0 · 化学方程式板块（敬请期待）**：学习总览第二入口、顶部导航与页脚的「三步诊断法」统一替换为「化学方程式」。点击「化学方程式」会进入 `#/equations` 占位页并显示「敬请期待」与「即将上线」；旧的 `#/method` / `#method` 自动跳转到新页面。模型、3D 诊断台与即时诊断数据口径不变。
 
 > **v1.12.0 · 3D 诊断台改为模型检索窗口**：点击「3D 诊断台」先进入 `#/lab` 分子搜索中转页，而不是直接展示模型。页面上有大号搜索框、按章教材目录（264 条）与元素配色；搜索或从目录选中之后，才进入 `#/molecule/<id>` 查看模型。3D 诊断台、三步诊断法、即时诊断及全部模型页均提供返回按钮。模型数据、题库与化学口径不变。
 
 > **v1.11.0 · 三入口学习总览**：进入网站先看到学习总览首页，原来的三个区块已各自成为独立页面：**3D 诊断台 `#/lab`**、**三步诊断法 `#/method`**、**即时诊断 `#/quiz`**。顶部导航、页脚与页内按钮都改为跨界面跳转；旧锚点 `#lab` / `#method` / `#quiz` 会自动跳转到对应的新地址，未知 hash 回到总览。模型数据与业务口径保持 v1.10.0（264 个模型、258 条键线式、5 道题）。
 
-**当前版本：v1.13.0（化学方程式 · 敬请期待；模型库 264）** · [GitHub Release](https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/tag/v1.13.0) · [更新日志](CHANGELOG.md)
+**当前版本：v1.14.0（3D 建模 · 知识题库；模型库 264）** · [GitHub Release](https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/tag/v1.14.0) · [更新日志](CHANGELOG.md)
 
 > v1.10.0 按独立审查员最终签核的 `v1.10-fullbook-candidates.review-manifest.normalized.json`（126/126 `checked`，0 returned）一次性录入**全书余量 126 个条目**，模型库由 138 增至 **264**：新增覆盖第一章 3、第二章 +9（累计 57）、第三章 +22（累计 81）、第四章 +35（累计 36）、第五章 +57（累计 76）。新增 = **48 个确定结构四视图分子 + 33 个立体未指定仅键线式小分子 + 1 个离子盐仅键线式（丙烯酸钠）+ 44 个高分子重复单元仅键线式**；糖类（葡萄糖链式/α、β-D-吡喃葡萄糖/果糖/核糖/脱氧核糖/木糖/蔗糖/麦芽糖/乳糖/木糖醇/阿斯巴甜）、氨基酸、核酸碱基/核苷/AMP/ADP/ATP、天然产物/油脂，以及 44 个 repeat-unit（含淀粉/纤维素/糖原/甲壳质/壳聚糖、加聚/缩聚/共聚习题结构等）随清单并入；具体 126 条及排除台账见 `vsepr-review/inventory/v1.10-fullbook-candidates.review-manifest.normalized.json`（work area）与 CHANGELOG。纯不命名材料、蛋白质/核酸大分子、交联网络与本次未准确建模项在 excluded（11组，不计入模型数）；**不声称全宇宙/教材每一物质，且不将排除项算已建模**。
 
@@ -61,6 +63,12 @@
 - 公开检索可见已有同名公司、商标与网站，例如「北京构见科技有限公司」和「构见」相关商标；因此「构见」不是独占名称。正式上线或商用前请做正式商标 / 字号检索，或改名。
 - **完整来源、参考网址、名称来源、技术架构、化学数据口径与部署记录**见：[项目构建全记录](docs/项目构建全记录.md)。
 
+![v1.14.0 学习总览 · 3D 建模 / 知识题库 · 桌面端](docs/preview-v114-home.png)
+
+![v1.14.0 学习总览 · 3D 建模 / 知识题库 · 手机端](docs/preview-v114-home-mobile.png)
+
+![v1.14.0 知识题库 · 桌面端](docs/preview-v114-quiz.png)
+
 ![v1.13.0 化学方程式 · 敬请期待 · 桌面端](docs/preview-v113-equations.png)
 
 ![v1.13.0 学习总览 · 化学方程式入口 · 手机端](docs/preview-v113-home-mobile.png)
@@ -82,7 +90,7 @@
 ## 首版内容
 
 - **模型库 264 个条目**：原有 11 个基础 VSEPR 模型（CH₄、C₂H₄、C₂H₂、C₆H₆、H₂O、NH₃、CO₂、SO₂、BF₃、SF₆、甲醛 CH₂O）+ 第一批 19 个已核销烃类（v1.5.0）+ 第二批 30 个已核销烃的衍生物（v1.6.0）+ 第三批 58 个已核销教材模型（v1.7.0）+ 第四批 20 个已核销第4–5章模型（v1.9.0）+ 第五批 126 个全书余量已核销条目（v1.10.0）。五批共 **253** 条 reviewed organic 记录（19 + 30 + 58 + 20 + 126）全部来自独立复核的 `checked` 清单；未核销草稿与 excluded 不计入。v1.8.0 起有机条目默认显示键线式，现共 **258** 个有机展示条目（253 reviewed + 5 legacy organic）。
-- **3D 诊断台（独立入口 `#/lab`，v1.12.0 起为模型检索中转页）**：进入后先看到大号分子搜索框、按章教材目录与元素配色，页面不直接展示模型、不创建 WebGL canvas。输入名称 / 分子式 / 官能团，或点击快捷词 / 目录条目后，才进入 `#/molecule/<id>` 模型专属页；该页继续保留球棍、空间填充、电子云、分子间、键线式视图（按条目能力）与结构诊断单，且 3D 视图仍只有一个 WebGL canvas。
+- **3D 建模（独立入口 `#/lab`，v1.12.0 起为模型检索中转页）**：进入后先看到大号分子搜索框、按章教材目录与元素配色，页面不直接展示模型、不创建 WebGL canvas。输入名称 / 分子式 / 官能团，或点击快捷词 / 目录条目后，才进入 `#/molecule/<id>` 模型专属页；该页继续保留球棍、空间填充、电子云、分子间、键线式视图（按条目能力）与结构诊断单，且 3D 视图仍只有一个 WebGL canvas。
 - **教材分子目录（v1.12.0 起常驻检索页）**：`#/lab` 按六组章节按钮浏览全部 **264** 条：已有基础模型 11 +「第一章 有机化合物的结构特点与研究方法 3」+「第二章 烃 57」+「第三章 烃的衍生物 81」+「第四章 生物大分子 36」+「第五章 合成高分子 76」。目录分组、计数与模型数据实时派生；顶部即时搜索与检索页大搜索共用同一数据口径，搜索支持名称 / 别名 / 分子式 / 官能团与键盘操作。
 - **通用有机物种契约（v1.4.0 数据底座，v1.10.0 已录入 253 条）**：`OrganicSpeciesData` 支持 `molecule / ion / repeat-unit / fragment`、按环声明的 `aromaticRings`、可选多中心 `vseprCenters[]` 与可选 IMF、`availableViews`、教材出处、canonical isomeric SMILES、InChIKey、结构来源、原子映射、坐标生成器版本、nameStatus 与审校状态。v1.10.0 新增可选 `stereoStatus:'unspecified'`/`stereoNote`：此类分子严格 `availableViews:['skeletal']`，SMILES无`@ / \`，**不生成三维坐标**（atoms/bonds 空、无 coordinateGenerator）；`kind:'repeat-unit'`/`'fragment'` 也仅骨骼视，repeat-unit 带 `repeatUnit{openBondSmiles,bracketLabel,note,chainAtoms?}` 且 `openBondSmiles===smiles`，开放端用 `*`；`ion` 盐也可仅键线式。generator 对 skeletal-only 跳过 Embed，validator 反向断言，普通四视图分子仍走 ETKDGv3+MMFF94（超大甘油三酯回退确定性 randomCoords）。当前 `ORGANIC_SPECIES` 为五批 **253 条**（19+30+58+20+126）；其余未核销草稿不入产品。
 - **键线式数据（v1.8.0 起，v1.10.0 含 258 条）**：258 条静态键线式（253 reviewed organic + 5 legacy organic）由离线 `scripts/build-skeletal-formulae.py` 从 canonical isomeric SMILES 生成到 `src/data/skeletalFormulas.ts`；每条带 `svg`、`sourceSmiles`、`alt`、`width/height/viewBox` 与 RDKit 生成器元数据，`--check` 可复现。253 条 reviewed organic 的 `availableViews` 首位均为 `skeletal`；5 条 legacy 有机模型同样使用键线式首位。键线式单独懒加载成 chunk，不在首页首屏加载。
@@ -97,10 +105,10 @@
 - **结构诊断单 / 通用结构卡**：旧 11 个的 VSEPR 诊断单给出记号、电子域计数、构型、杂化、键角、极性与推理过程；新 253 个不伪造单中心 VSEPR，改为通用结构卡，显示名称、式、类别、教材出处与摘要。所有推断名按 `nameStatus` 标记。v1.10 的 33 条未指定立体化学分子在页头显示「立体化学未指定」提示条，44 条 repeat-unit 显示「重复单元 · 不代表完整高分子」提示条及括号式，1 条离子盐仅键线式显示「离子」。
 - **3D 操作**：拖动旋转、滚轮缩放、双击复位、全屏查看；聚焦模型后可用方向键旋转、`+` / `-` 缩放、`R` 复位。NH₃ 为防后方 H 被 N 遮挡造成误读，上下俯仰限制在标准观察区，仍可左右 360° 旋转与缩放。
 - **键线式操作**：缩放按钮 100%–250%、复位到适合窗口；放大后可在舞台内滚动查看。切回球棍等 3D 视图后，原有图层开关、复位、图例与旋转交互正常。
-- **化学方程式（独立页面 `#/equations`，v1.13.0 起）**：原「三步诊断法」入口已替换为「化学方程式」。当前为展示「敬请期待 / 即将上线」的占位页，页面提供返回学习总览与前往 3D 诊断台的入口；真正的化学方程式学习内容尚未上线。
-- **即时诊断（独立页面 `#/quiz`）**：5 道题，选择后立刻显示正误、解析和答题抓手；可回看错题、重练，或一键进入对应分子的 3D 专属页验证。跨界面往返时保留本次答题进度（不写入浏览器存储，刷新即重置）。
+- **化学方程式（独立页面 `#/equations`，v1.13.0 起）**：原「三步诊断法」入口已替换为「化学方程式」。当前为展示「敬请期待 / 即将上线」的占位页，页面提供返回学习总览与前往 3D 建模的入口；真正的化学方程式学习内容尚未上线。
+- **知识题库（独立页面 `#/quiz`）**：5 道题，选择后立刻显示正误、解析和答题抓手；可回看错题、重练，或一键进入对应分子的 3D 专属页验证。跨界面往返时保留本次答题进度（不写入浏览器存储，刷新即重置）。
 - **响应式布局**：桌面、平板与手机均可使用；在 320 px 宽度下也没有横向溢出。
-- **返回按钮（v1.12.0 起）**：3D 诊断台、化学方程式、即时诊断、通用与有机分子模型页顶部均有返回按钮；学习总览是根入口。
+- **返回按钮（v1.12.0 起）**：3D 建模、化学方程式、知识题库、通用与有机分子模型页顶部均有返回按钮；学习总览是根入口。
 - **基础无障碍**：语义化按钮、键盘焦点样式、`aria-pressed` 状态、3D 模型的文字说明、`prefers-reduced-motion` 支持；顶部搜索使用 `role=combobox/listbox/option`、`aria-activedescendant`，键盘可完整操作。
 
 ![互动诊断台](docs/preview-lab.png)
@@ -151,7 +159,7 @@ pnpm preview
 ## 部署、长期使用与更新
 
 - **正式站点**：GitHub Pages，地址 <https://anluoyunxing.github.io/vsepr-diagnosis-lab/>；仓库 <https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab>。
-- **当前版本**：`v1.13.0`。Git 标签、Release、网站页脚与 `package.json` 版本号保持一致；查看 [Release v1.13.0](https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/tag/v1.13.0) 和 [CHANGELOG.md](CHANGELOG.md)。
+- **当前版本**：`v1.14.0`。Git 标签、Release、网站页脚与 `package.json` 版本号保持一致；查看 [Release v1.14.0](https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/tag/v1.14.0) 和 [CHANGELOG.md](CHANGELOG.md)。
 - **自动部署工作流**：`.github/workflows/deploy.yml`。每次 push 到 `main` 或手动触发 `workflow_dispatch` 时，GitHub Actions 会依次执行 `pnpm install --frozen-lockfile`、`pnpm validate:data`、`pnpm typecheck`、`pnpm build`，然后上传 Pages 构建产物并部署。
 - **日常更新**：
 
@@ -183,7 +191,7 @@ pnpm preview
 │  ├─ components/
 │  │  ├─ Header.tsx / Footer.tsx
 │  │  ├─ PortalPage.tsx / PortalPage.css # 学习总览首页：三入口卡片
-│  │  ├─ LabHubPage.tsx / .css  # 3D 诊断台：模型检索窗口
+│  │  ├─ LabHubPage.tsx / .css  # 3D 建模：模型检索窗口
 │  │  ├─ EquationSection.tsx / .css # 化学方程式：敬请期待占位页
 │  │  ├─ BackLink.tsx           # 所有内页的返回按钮
 │  │  ├─ MoleculeSearch.tsx     # 顶部即时搜索（无历史记录）
@@ -306,6 +314,7 @@ pnpm preview
 - v1.11.0 三入口学习总览：`pnpm validate:data`、`pnpm typecheck`、`pnpm build` 通过；真实浏览器检查 72 组宽度（320–1920px）无头部重叠、无横向溢出、0 console/page error；学习总览三入口、独立路由与旧锚点跳转、移动端导航、搜索、264 条目录、有机/legacy 分子页、3D 视图/图层/拖动、5 题流程、错题回看、重练、跨页面答题进度保留均通过。
 - v1.12.0 3D 诊断台模型检索窗口：`pnpm validate:data`、`pnpm typecheck`、`pnpm build` 通过；Edge 真实浏览器 74 组宽度扫描（含 hub 各宽度 0 canvas）无头部重叠、无横向溢出、0 console/page error；大搜索（回车打开、空态、快捷词、清空）、章节切换（81 条目录可滚动）、元素/主题配色、模型页返回、3D 视图 / 图层 / 拖动、5 题全流程与答题进度保留、手机搜索与返回均通过。
 - v1.13.0 化学方程式（敬请期待）：`pnpm validate:data`、`pnpm typecheck`、`pnpm build` 通过；Edge 真实浏览器验证首页第二入口、桌面与移动导航、页脚均为「化学方程式」；点击后进入 `#/equations` 并显示「敬请期待 / 即将上线」；旧 `#/method` 与 `#method` 自动重定向；返回按钮、3D 诊断台入口与 1440 / 1024 / 768 / 390 / 320 宽度无横向溢出通过。
+- v1.14.0 改名「3D 建模 / 知识题库」：`pnpm validate:data`、`pnpm typecheck`、`pnpm build` 通过；Edge 真实浏览器核对首页、桌面导航、移动导航、页脚、3D 建模检索页、知识题库、结果页、分子页返回按钮、化学方程式链接全部使用新名称且无旧名称残留；5 题全对流程、3D 视图、移动端菜单与核心流程回归通过。
 
 ![手机端（顶部搜索 + 3D 模型）](docs/preview-mobile.png)
 

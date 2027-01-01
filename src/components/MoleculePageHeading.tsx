@@ -31,7 +31,7 @@ export function MoleculePageHeading({ molecule }: { molecule: MoleculeData }) {
   return (
     <div className="molecule-page-heading">
       <div className="molecule-page-topline">
-        <BackLink href={PAGE_HASH.lab}>返回 3D 诊断台</BackLink>
+        <BackLink href={PAGE_HASH.lab}>返回 3D 建模</BackLink>
         <span className="molecule-page-crumb">专属展示页 · {molecule.order}</span>
       </div>
 

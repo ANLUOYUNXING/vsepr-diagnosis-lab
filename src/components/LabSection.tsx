@@ -105,7 +105,7 @@ export function LabSection({
             <div>
               <span className="eyebrow">
               <span className="eyebrow-number">01</span>
-              3D 诊断台 · 高中化学
+              3D 建模 · 高中化学
               <span className="eyebrow-en">VSEPR LAB</span>
               </span>
               <h1 className="section-title" id="lab-heading">
@@ -383,7 +383,7 @@ export function LabSection({
               </span>
             </a>
             <a className="molecule-pager-all" href={PAGE_HASH.lab}>
-              返回 3D 诊断台
+              返回 3D 建模
             </a>
             <a
               className="molecule-pager-link molecule-pager-link--next"
