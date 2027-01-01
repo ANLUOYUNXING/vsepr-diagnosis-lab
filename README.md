@@ -38,25 +38,20 @@
 >
 > v1.0.1 曾修正水分子孤对电子空间位置：两对孤对按四面体电子域示意，分别伸向 H—O—H 平面的前后两侧。
 
-## 保存与更新（Git 新手入口）
 
-- 这个项目已经保存在本机 Git 仓库和你的 GitHub 仓库 <https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab>；当前 GitHub 登录、push 权限、GitHub Actions 自动部署和正式网站均已检测正常。
-- **最简单的保存方法**：修改完文件并保存后，双击项目根目录的 `一键保存并发布.cmd`，按提示写一句说明（或直接回车），等窗口显示“保存成功”即可。工具会自动完成 `git add` → `git commit` → `git push origin main`，约 1–3 分钟后网站自动更新。
-- 第一次接触 Git？看这份零基础说明：[Git 使用指南](docs/Git使用指南.md)。它解释 Git 是什么、怎么保存、怎么检查、出问题怎么办，以及哪些操作不要做。
 
 ## 正式网站（长期固定地址）
 
 **正式网址：<https://anluoyunxing.github.io/vsepr-diagnosis-lab/>**
 
 - 无需登录、无需密码，任何电脑或手机浏览器输入这个链接即可打开。
-- 这是长期固定地址：网站托管在 **GitHub Pages**，由公开仓库 [ANLUOYUNXING/vsepr-diagnosis-lab](https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab) 自动构建、自动发布。没有 30 天到期限制；只要 GitHub 账号、仓库和 Pages 功能保持启用，网址就会持续有效（GitHub 免费账号的 Pages 要求仓库公开，仓库内不含任何管理令牌）。
+- 这是长期固定地址：网站托管在 **GitHub Pages**，由公开仓库 [ANLUOYUNXING/vsepr-diagnosis-lab](https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab) 自动构建、自动发布。只要 GitHub 账号、仓库和 Pages 功能保持启用，网址就会持续有效（GitHub 免费账号的 Pages 要求仓库公开，仓库内不含任何管理令牌）。
 - 更新方式：把修改 push 到 `main` 分支，GitHub Actions 的 “Deploy to GitHub Pages” 会自动重新构建并发布；也可以在仓库的 Actions 页面手动运行该工作流。
 - 手机扫码访问：
 
   ![正式网站二维码](docs/public-qr.png)
 
-- `http://127.0.0.1:4173/` 或 `http://127.0.0.1:5173/` 都只在本机可用，不能发给别人；其他设备上的 `127.0.0.1` 指的是那台设备自己。
-- 早期还有 BrewPage（30 天到 2027-01-24）与 Netlify 匿名部署（认领前临时有效、带密码）；它们只是历史试用/备用，请把上方 **GitHub Pages 正式网址**作为长期入口。
+
 - **每个分子的专属链接**：在站点顶部搜索分子，或点击诊断单底部「单独打开该分子的专属展示页」，即可进入只属于该分子的独立页面；地址形如 `https://anluoyunxing.github.io/vsepr-diagnosis-lab/#/molecule/ch2o`。页面内可一键复制专属链接，也可用「上一个 / 下一个」浏览相邻分子。
 
 ## 名称与参考资料
