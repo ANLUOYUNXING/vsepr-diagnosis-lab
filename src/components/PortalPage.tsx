@@ -1,7 +1,9 @@
-import { ArrowRight, Check, Lightbulb } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, Download, Lightbulb } from 'lucide-react';
 import { QUIZ_QUESTIONS } from '../data/quiz';
 import { PAGE_HASH } from '../lib/appRoutes';
 import { buildCatalogItems } from '../lib/catalog';
+import { DOWNLOAD_LINKS } from '../lib/downloads';
+import { LogoMark } from './ui';
 import './PortalPage.css';
 
 const MODEL_COUNT = buildCatalogItems().length;
@@ -264,6 +266,48 @@ export function PortalPage() {
           </ol>
           <span className="portal-path-note">每次只专注一件事，也随时可以换一条路。</span>
         </div>
+
+        <section className="container portal-download" aria-labelledby="portal-download-title">
+          <div className="portal-download-brand">
+            <LogoMark className="portal-download-logo" />
+            <div className="portal-download-copy">
+              <span className="portal-download-kicker">桌面软件 · WINDOWS 10/11 x64</span>
+              <h2 id="portal-download-title">把构见装进电脑，离线也能用。</h2>
+              <p>安装版与免安装便携版可选，3D 建模、知识题库与全部模型资源随软件一起带走。</p>
+            </div>
+          </div>
+          <div className="portal-download-actions">
+            <a
+              className="portal-download-primary"
+              href={DOWNLOAD_LINKS.windowsInstaller}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <Download size={16} strokeWidth={2.2} aria-hidden="true" />
+              下载安装版
+            </a>
+            <a
+              className="portal-download-secondary"
+              href={DOWNLOAD_LINKS.windowsPortable}
+              target="_blank"
+              rel="noreferrer"
+            >
+              免安装便携版
+            </a>
+            <a
+              className="portal-download-versions"
+              href={DOWNLOAD_LINKS.releases}
+              target="_blank"
+              rel="noreferrer"
+            >
+              版本说明
+              <ArrowUpRight size={13} strokeWidth={2.2} aria-hidden="true" />
+            </a>
+          </div>
+          <p className="portal-download-note">
+            免费 Windows 桌面软件。当前安装包未做代码签名；若系统提示未知发布者，请选择“更多信息 → 仍要运行”。
+          </p>
+        </section>
       </section>
     </div>
   );

@@ -1,0 +1,4 @@
+# electron-winstaller is only used by the optional Squirrel.Windows target.
+# This project ships NSIS + portable builds, so its install script is not needed.
+allowBuilds:
+  electron-winstaller: false

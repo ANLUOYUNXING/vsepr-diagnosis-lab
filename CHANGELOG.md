@@ -1,6 +1,20 @@
 # 更新日志
 
-本项目遵循语义化版本号。当前版本为 **v1.14.0**。
+本项目遵循语义化版本号。当前版本为 **v1.15.0**。
+
+## [1.15.0] - 2027-01-01
+
+### Windows 桌面软件可下载：安装版 + 免安装便携版
+
+- 新增 Electron 45.8.3 Windows 桌面壳 `electron/main.cjs`：原生窗口 + 中文菜单（文件 / 编辑 / 视图 / 帮助），单实例运行，`contextIsolation` / `sandbox` 开启；通过 `goujian://app` 本地安全协议加载打包后的完整站点，HTTP(S) 外链交给系统默认浏览器。
+- 应用名为「构见 VSEPR 诊断器」；应用图标由品牌 Logo 生成 `build/icon.ico` / `build/icon.png`；加入 `electron-builder.yml`、`pnpm-workspace.yaml`（仅关闭不需要的 electron-winstaller 构建脚本）与桌面构建脚本。
+- **Windows 安装版** `Goujian-VSEPR-Setup.exe`（NSIS，约 112.6 MiB）：可选安装目录、创建桌面 / 开始菜单快捷方式、带卸载程序；**免安装便携版** `Goujian-VSEPR-Portable.zip`（约 144.5 MiB）：解压后双击 `GoujianVSEPR.exe` 使用，内含 `README.txt`。
+- 桌面版离线可用：264 个模型、3D 建模、化学方程式占位页、知识题库与字体全部内嵌，不依赖任何本地服务器；安装与便携版直接运行于 Windows 10/11 x64。当前未做代码签名，首次运行可能提示未知发布者。
+- 网站新增下载入口：首页顶部按钮改为「下载软件」，首页新增桌面版下载区（下载安装版 / 免安装便携版 / 版本说明）；手机菜单新增「下载 Windows 桌面版」。下载链接使用 `releases/latest/download/...` 固定地址。
+- 验证：`validate:data`、`typecheck`、`build`、electron-builder 与便携版 ZIP 脚本通过；`win-unpacked`、静默安装后的程序、便携版 ZIP 解压后的程序均实际启动并通过 Playwright + Electron 离线测试（3D canvas、知识题库、路由重载、0 console error / 失败请求）；安装与卸载测试后快捷方式清理完毕。网页端 40 组宽度检查无重叠、无溢出。
+- 发布资产：`Goujian-VSEPR-Setup.exe` 118,063,179 字节，SHA-256 `cecf167e28e512d9a9ec7d219023bacd85943f0e0994f47f318ddf7ea8479abd`；`Goujian-VSEPR-Portable.zip` 151,501,896 字节，SHA-256 `449b3652ebe1ab7a6e0910642bcfb66569eba72e304f72793a0f0fecf3f4a4db`。
+- GitHub Release：<https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/tag/v1.15.0>
+- 线上网站：<https://anluoyunxing.github.io/vsepr-diagnosis-lab/>
 
 ## [1.14.0] - 2027-01-01
 

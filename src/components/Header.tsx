@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, ArrowUpRight, LayoutGrid, Menu, X } from 'lucide-react';
+import { ArrowRight, Download, LayoutGrid, Menu, X } from 'lucide-react';
 import type { MoleculeId } from '../data/molecules';
 import { PAGE_HASH, type AppPage } from '../lib/appRoutes';
+import { DOWNLOAD_LINKS } from '../lib/downloads';
 import { MoleculeSearch } from './MoleculeSearch';
 import { LogoMark } from './ui';
 
@@ -89,14 +90,23 @@ export function Header({ onOpenMolecule, routeKey, page }: HeaderProps) {
           })}
         </nav>
 
-        <a className="header-cta" href={isHome ? PAGE_HASH.lab : PAGE_HASH.home}>
-          {isHome ? '开始探索' : '学习总览'}
-          {isHome ? (
-            <ArrowUpRight size={16} strokeWidth={2.2} aria-hidden="true" />
-          ) : (
+        {isHome ? (
+          <a
+            className="header-cta"
+            href={DOWNLOAD_LINKS.windowsInstaller}
+            target="_blank"
+            rel="noreferrer"
+            title="下载 Windows 桌面软件"
+          >
+            下载软件
+            <Download size={15} strokeWidth={2.2} aria-hidden="true" />
+          </a>
+        ) : (
+          <a className="header-cta" href={PAGE_HASH.home}>
+            学习总览
             <LayoutGrid size={15} strokeWidth={2.2} aria-hidden="true" />
-          )}
-        </a>
+          </a>
+        )}
 
         <button
           ref={toggleRef}
@@ -134,6 +144,17 @@ export function Header({ onOpenMolecule, routeKey, page }: HeaderProps) {
                 </a>
               );
             })}
+            <a
+              className="mobile-nav-download"
+              href={DOWNLOAD_LINKS.windowsInstaller}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => setMenuOpen(false)}
+            >
+              <Download size={16} strokeWidth={2.2} aria-hidden="true" />
+              <span>下载 Windows 桌面版</span>
+              <ArrowRight size={15} strokeWidth={2.2} aria-hidden="true" />
+            </a>
           </nav>
         </div>
       )}

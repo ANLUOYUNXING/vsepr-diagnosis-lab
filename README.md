@@ -2,6 +2,8 @@
 
 面向高中化学「有机化学基础」与「物质结构与性质」的交互式 3D 学习网页。纯前端、无需登录，使用 hash 路由，重点解决“空间结构抽象、只能死记构型”的学习痛点。
 
+> **v1.15.0 · Windows 桌面软件可下载**：本项目现已打包为可下载的 Windows 软件（Electron 桌面版，Windows 10/11 x64），提供 NSIS 安装版与免安装便携版 ZIP。桌面版把完整站点装进本地窗口，所有模型、3D 建模、知识题库与字体都随软件一起打包，**不联网也能使用**。首页顶部「下载软件」与首页下载区可直达最新安装包；在线网站继续保留。当前安装包未做商业代码签名，首次运行出现「未知发布者」提示时请选择「更多信息 → 仍要运行」。
+
 > **v1.14.0 · 启用新名称「3D 建模」与「知识题库」**：学习总览、顶部/移动导航、页脚、标题、返回按钮与相关文案中，原「3D 诊断台」统一改为「3D 建模」，原「即时诊断」统一改为「知识题库」。路由 `#/lab`、`#/quiz` 保持不变：3D 建模仍先进入搜索中转窗口，知识题库仍提供 5 道题与解析。模型与数据口径不变。
 
 > **v1.13.0 · 化学方程式板块（敬请期待）**：学习总览第二入口、顶部导航与页脚的「三步诊断法」统一替换为「化学方程式」。点击「化学方程式」会进入 `#/equations` 占位页并显示「敬请期待」与「即将上线」；旧的 `#/method` / `#method` 自动跳转到新页面。模型、3D 诊断台与即时诊断数据口径不变。
@@ -10,7 +12,7 @@
 
 > **v1.11.0 · 三入口学习总览**：进入网站先看到学习总览首页，原来的三个区块已各自成为独立页面：**3D 诊断台 `#/lab`**、**三步诊断法 `#/method`**、**即时诊断 `#/quiz`**。顶部导航、页脚与页内按钮都改为跨界面跳转；旧锚点 `#lab` / `#method` / `#quiz` 会自动跳转到对应的新地址，未知 hash 回到总览。模型数据与业务口径保持 v1.10.0（264 个模型、258 条键线式、5 道题）。
 
-**当前版本：v1.14.0（3D 建模 · 知识题库；模型库 264）** · [GitHub Release](https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/tag/v1.14.0) · [更新日志](CHANGELOG.md)
+**当前版本：v1.15.0（Windows 桌面软件；模型库 264）** · [GitHub Release](https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/tag/v1.15.0) · [更新日志](CHANGELOG.md)
 
 > v1.10.0 按独立审查员最终签核的 `v1.10-fullbook-candidates.review-manifest.normalized.json`（126/126 `checked`，0 returned）一次性录入**全书余量 126 个条目**，模型库由 138 增至 **264**：新增覆盖第一章 3、第二章 +9（累计 57）、第三章 +22（累计 81）、第四章 +35（累计 36）、第五章 +57（累计 76）。新增 = **48 个确定结构四视图分子 + 33 个立体未指定仅键线式小分子 + 1 个离子盐仅键线式（丙烯酸钠）+ 44 个高分子重复单元仅键线式**；糖类（葡萄糖链式/α、β-D-吡喃葡萄糖/果糖/核糖/脱氧核糖/木糖/蔗糖/麦芽糖/乳糖/木糖醇/阿斯巴甜）、氨基酸、核酸碱基/核苷/AMP/ADP/ATP、天然产物/油脂，以及 44 个 repeat-unit（含淀粉/纤维素/糖原/甲壳质/壳聚糖、加聚/缩聚/共聚习题结构等）随清单并入；具体 126 条及排除台账见 `vsepr-review/inventory/v1.10-fullbook-candidates.review-manifest.normalized.json`（work area）与 CHANGELOG。纯不命名材料、蛋白质/核酸大分子、交联网络与本次未准确建模项在 excluded（11组，不计入模型数）；**不声称全宇宙/教材每一物质，且不将排除项算已建模**。
 
@@ -42,6 +44,17 @@
 
 
 
+## 下载 Windows 桌面软件
+
+**构见现在是可以下载安装的 Windows 桌面软件，离线也能用。**
+
+- **[下载 Windows 安装版（.exe）](https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/latest/download/Goujian-VSEPR-Setup.exe)**：约 113 MB，适合日常使用；安装时可自选目录，自动创建桌面与开始菜单快捷方式，并带卸载程序。
+- **[下载免安装便携版（.zip）](https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/latest/download/Goujian-VSEPR-Portable.zip)**：约 145 MB；解压整个文件夹后双击 `GoujianVSEPR.exe` 即可，无需安装。
+- 支持 **Windows 10 / 11 x64**；电脑无需安装 Node.js、Python 或其他运行环境，也无需启动本地服务器。
+- 桌面版内嵌完整站点、264 个模型资料、3D 建模、化学方程式占位页、知识题库与字体资源，**断网也能使用**；在线版仍保留在 <https://anluoyunxing.github.io/vsepr-diagnosis-lab/>。
+- 当前安装包未做商业代码签名；Windows 首次运行可能提示「未知发布者」，请选择「更多信息 → 仍要运行」。只建议从本仓库的 **GitHub Releases** 下载。
+- 版本文件固定名为 `Goujian-VSEPR-Setup.exe` 与 `Goujian-VSEPR-Portable.zip`，每次都指向最新正式发布；历史版本和校验值见 [Releases](https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases)。
+
 ## 正式网站（长期固定地址）
 
 **正式网址：<https://anluoyunxing.github.io/vsepr-diagnosis-lab/>**
@@ -62,6 +75,12 @@
 - 品牌名「构见」是本次设计提出的**暂定工作名**，由“构型 / 结构 + 看见”组合而来，不是从参考网站搬来的；主标题「把分子，转过来看。」等文案也是本项目原创。
 - 公开检索可见已有同名公司、商标与网站，例如「北京构见科技有限公司」和「构见」相关商标；因此「构见」不是独占名称。正式上线或商用前请做正式商标 / 字号检索，或改名。
 - **完整来源、参考网址、名称来源、技术架构、化学数据口径与部署记录**见：[项目构建全记录](docs/项目构建全记录.md)。
+
+![v1.15.0 Windows 桌面软件](docs/preview-v115-desktop.png)
+
+![v1.15.0 学习总览 · 下载桌面软件](docs/preview-v115-home.png)
+
+![v1.15.0 手机端下载入口](docs/preview-v115-home-mobile.png)
 
 ![v1.14.0 学习总览 · 3D 建模 / 知识题库 · 桌面端](docs/preview-v114-home.png)
 
@@ -107,6 +126,7 @@
 - **键线式操作**：缩放按钮 100%–250%、复位到适合窗口；放大后可在舞台内滚动查看。切回球棍等 3D 视图后，原有图层开关、复位、图例与旋转交互正常。
 - **化学方程式（独立页面 `#/equations`，v1.13.0 起）**：原「三步诊断法」入口已替换为「化学方程式」。当前为展示「敬请期待 / 即将上线」的占位页，页面提供返回学习总览与前往 3D 建模的入口；真正的化学方程式学习内容尚未上线。
 - **知识题库（独立页面 `#/quiz`）**：5 道题，选择后立刻显示正误、解析和答题抓手；可回看错题、重练，或一键进入对应分子的 3D 专属页验证。跨界面往返时保留本次答题进度（不写入浏览器存储，刷新即重置）。
+- **Windows 桌面软件（v1.15.0）**：Electron 45.8.3 桌面壳，原生窗口与中文菜单（文件 / 编辑 / 视图 / 帮助），通过 `goujian://app` 本地安全协议加载打包后的完整站点；提供带自选安装目录与快捷方式的 **NSIS 安装版** 和免安装 **ZIP 便携版**。整个应用可离线运行，外链由系统浏览器打开；首页「下载软件」按钮与下载区提供最新版本下载。
 - **响应式布局**：桌面、平板与手机均可使用；在 320 px 宽度下也没有横向溢出。
 - **返回按钮（v1.12.0 起）**：3D 建模、化学方程式、知识题库、通用与有机分子模型页顶部均有返回按钮；学习总览是根入口。
 - **基础无障碍**：语义化按钮、键盘焦点样式、`aria-pressed` 状态、3D 模型的文字说明、`prefers-reduced-motion` 支持；顶部搜索使用 `role=combobox/listbox/option`、`aria-activedescendant`，键盘可完整操作。
@@ -156,11 +176,29 @@ pnpm preview
 
 `pnpm validate:data` 会检查 11 个基础 VSEPR 分子的坐标与角度、电子域/孤对计数、价态、极性与偶极等，也会校验 253 个已核销有机物种的来源、视图能力、价态、坐标、原子映射与审校字段，以及 258 个键线式的有机条目覆盖、sourceSmiles 一致性、透明安全 SVG 与 253 条 organic 的首视图。预览地址默认为 `http://127.0.0.1:4173/`。也可以使用 `npm install`、`npm run dev` 和 `npm run build`。
 
+### 构建 Windows 桌面软件
+
+需要 Node.js 20.19+/22+、pnpm，以及 Windows 10/11 x64 环境。首次构建会下载 Electron 与 NSIS 打包组件，需要网络；打包完成后运行软件本身不需要网络。
+
+```bash
+pnpm install --frozen-lockfile
+pnpm desktop:dist      # 构建内置站点 + release/Goujian-VSEPR-Setup.exe
+pnpm desktop:portable  # 把 release/win-unpacked 打成 release/Goujian-VSEPR-Portable.zip
+# 或一条命令：pnpm desktop:all
+pnpm desktop:dev       # 先用 pnpm build，再用本地 Electron 启动测试
+```
+
+- 主进程：`electron/main.cjs`。使用 `goujian://app` 本地安全协议加载 `dist/`，不依赖外部服务器；采用 `contextIsolation` / `sandbox`，HTTP(S) 外链交给系统浏览器，单实例运行。
+- 应用图标与便携版说明在 `build/`（`icon.ico`、`icon.png`、`portable-readme.txt`）。
+- `pnpm-workspace.yaml` 的 `allowBuilds` 仅关闭了本方案不使用的 `electron-winstaller` 安装脚本，避免 `pnpm install --frozen-lockfile` 因可选构建脚本报警。
+- 桌面产物输出到 `release/`（已 `.gitignore`）。GitHub Pages 工作流只部署网页；桌面安装包与本仓库 GitHub Release 附件一起手动上传发布。当前不做自动更新与代码签名。
+
 ## 部署、长期使用与更新
 
 - **正式站点**：GitHub Pages，地址 <https://anluoyunxing.github.io/vsepr-diagnosis-lab/>；仓库 <https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab>。
-- **当前版本**：`v1.14.0`。Git 标签、Release、网站页脚与 `package.json` 版本号保持一致；查看 [Release v1.14.0](https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/tag/v1.14.0) 和 [CHANGELOG.md](CHANGELOG.md)。
+- **当前版本**：`v1.15.0`。Git 标签、Release、网站页脚与 `package.json` 版本号保持一致；查看 [Release v1.15.0](https://github.com/ANLUOYUNXING/vsepr-diagnosis-lab/releases/tag/v1.15.0) 和 [CHANGELOG.md](CHANGELOG.md)。
 - **自动部署工作流**：`.github/workflows/deploy.yml`。每次 push 到 `main` 或手动触发 `workflow_dispatch` 时，GitHub Actions 会依次执行 `pnpm install --frozen-lockfile`、`pnpm validate:data`、`pnpm typecheck`、`pnpm build`，然后上传 Pages 构建产物并部署。
+- **桌面版发布**：`v1.15.0` 起 GitHub Release 同时附带 `Goujian-VSEPR-Setup.exe`（NSIS 安装版）与 `Goujian-VSEPR-Portable.zip`（免安装便携版）；首页与顶部的下载按钮使用 `releases/latest/download/...` 固定地址，自动指向最新正式版。
 - **日常更新**：
 
   最省事的方式是双击项目根目录的 `一键保存并发布.cmd`（见 [Git 使用指南](docs/Git使用指南.md)）。等价的命令是：
@@ -187,6 +225,12 @@ pnpm preview
 │  └─ favicon.svg
 ├─ .github/workflows/
 │  └─ deploy.yml                 # GitHub Pages 自动构建和部署
+├─ electron/
+│  └─ main.cjs                   # Electron 主进程：本地协议、窗口、中文菜单、外链拦截
+├─ electron-builder.yml          # Windows NSIS 安装包 / 版本元数据配置
+├─ build/
+│  ├─ icon.ico / icon.png        # 桌面应用与安装包图标
+│  └─ portable-readme.txt        # 便携版 ZIP 内的使用说明
 ├─ src/
 │  ├─ components/
 │  │  ├─ Header.tsx / Footer.tsx
@@ -213,6 +257,7 @@ pnpm preview
 │  ├─ lib/
 │  │  ├─ catalog.ts             # 目录数据整形、章节 / 官能团 / 搜索筛选
 │  │  ├─ appRoutes.ts           # 三个独立界面 + 分子页 + 旧锚点兼容
+│  │  ├─ downloads.ts           # 桌面软件安装版 / 便携版 / Releases 的固定下载地址
 │  │  └─ moleculeRoutes.ts      # 搜索匹配 + 分子专属 hash 路由
 │  ├─ App.tsx
 │  ├─ main.tsx
@@ -224,6 +269,7 @@ pnpm preview
 ├─ .dsh/skills/add-vsepr-molecule/  # “把简单有机化合物录入模型库”的可复用 skill
 ├─ scripts/
 │  ├─ git-publish.ps1           # 一键保存工具的 PowerShell 实现
+│  ├─ package-portable.ps1      # 把 win-unpacked 打成便携版 ZIP（README.txt 随包）
 │  ├─ validate-molecules.mjs    # 分子/有机物种数据校验（pnpm validate:data）
 │  ├─ build-organic-species.py  # 离线 RDKit → 静态坐标生成器（运行时不用 RDKit）
 │  ├─ build-skeletal-formulae.py # 离线 RDKit 2D → 258 条键线式 SVG（--check）
@@ -315,6 +361,7 @@ pnpm preview
 - v1.12.0 3D 诊断台模型检索窗口：`pnpm validate:data`、`pnpm typecheck`、`pnpm build` 通过；Edge 真实浏览器 74 组宽度扫描（含 hub 各宽度 0 canvas）无头部重叠、无横向溢出、0 console/page error；大搜索（回车打开、空态、快捷词、清空）、章节切换（81 条目录可滚动）、元素/主题配色、模型页返回、3D 视图 / 图层 / 拖动、5 题全流程与答题进度保留、手机搜索与返回均通过。
 - v1.13.0 化学方程式（敬请期待）：`pnpm validate:data`、`pnpm typecheck`、`pnpm build` 通过；Edge 真实浏览器验证首页第二入口、桌面与移动导航、页脚均为「化学方程式」；点击后进入 `#/equations` 并显示「敬请期待 / 即将上线」；旧 `#/method` 与 `#method` 自动重定向；返回按钮、3D 诊断台入口与 1440 / 1024 / 768 / 390 / 320 宽度无横向溢出通过。
 - v1.14.0 改名「3D 建模 / 知识题库」：`pnpm validate:data`、`pnpm typecheck`、`pnpm build` 通过；Edge 真实浏览器核对首页、桌面导航、移动导航、页脚、3D 建模检索页、知识题库、结果页、分子页返回按钮、化学方程式链接全部使用新名称且无旧名称残留；5 题全对流程、3D 视图、移动端菜单与核心流程回归通过。
+- v1.15.0 Windows 桌面软件：`pnpm install --frozen-lockfile`、`pnpm validate:data`、`pnpm typecheck`、`pnpm build`、`electron-builder --win --x64` 与便携版 ZIP 脚本通过。打包后的 `win-unpacked`、静默安装后的程序和便携版 ZIP 解压后的程序均通过 Playwright + Electron 真实启动验收：应用版本 1.15.0、`goujian://app` 本地协议、离线状态下打开 3D 建模并显示 canvas、知识题库作答、页面重载正常，0 条 console error / 失败请求；安装后的桌面与开始菜单快捷方式可由卸载程序清除。最终 `Setup.exe` 118,063,179 字节（SHA-256 `cecf167e…`），`Portable.zip` 151,501,896 字节（SHA-256 `449b3652…`）。网页端首页下载区与顶部「下载软件」按钮经 40 组宽度检查无重叠、无横向溢出。
 
 ![手机端（顶部搜索 + 3D 模型）](docs/preview-mobile.png)
 

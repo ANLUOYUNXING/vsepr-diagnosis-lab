@@ -1,0 +1,48 @@
+appId: com.anluoyunxing.vsepr
+productName: 构见 VSEPR 诊断器
+copyright: Copyright © 2026 ANLUOYUNXING
+
+directories:
+  output: release
+  buildResources: build
+
+files:
+  - dist/**/*
+  - electron/**/*
+  - package.json
+  - "!node_modules/**/*"
+
+extraResources:
+  - from: build/icon.ico
+    to: icon.ico
+
+asar: true
+npmRebuild: false
+
+win:
+  icon: build/icon.ico
+  executableName: GoujianVSEPR
+  electronLanguages:
+    - zh-CN
+    - en-US
+  target:
+    - target: nsis
+      arch:
+        - x64
+
+nsis:
+  artifactName: Goujian-VSEPR-Setup.${ext}
+  oneClick: false
+  perMachine: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: 构见 VSEPR 诊断器
+  uninstallDisplayName: 构见 VSEPR 诊断器
+  deleteAppDataOnUninstall: false
+  runAfterFinish: true
+  installerLanguages:
+    - zh_CN
+    - en_US
+  language: 2052
