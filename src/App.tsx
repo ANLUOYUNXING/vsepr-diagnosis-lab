@@ -6,9 +6,9 @@ import { parseAppHash, routeToHash, type AppRoute } from './lib/appRoutes';
 import { LEGACY_SKELETAL_IDS } from './lib/skeletalSupport';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
+import { EquationSection } from './components/EquationSection';
 import { LabHubPage } from './components/LabHubPage';
 import { LabSection } from './components/LabSection';
-import { MethodSection } from './components/MethodSection';
 import { OrganicSpeciesSection } from './components/OrganicSpeciesSection';
 import { PortalPage } from './components/PortalPage';
 import { QuizSection, createQuizProgress, type QuizProgress } from './components/QuizSection';
@@ -27,8 +27,8 @@ function pageTitle(route: AppRoute): string {
       return '构见 · 分子结构 VSEPR 诊断器';
     case 'lab':
       return '3D 诊断台 · 模型检索 · 构见';
-    case 'method':
-      return '三步诊断法 · 构见';
+    case 'equations':
+      return '化学方程式 · 敬请期待 · 构见';
     case 'quiz':
       return '即时诊断 · 构见';
     case 'molecule': {
@@ -55,7 +55,7 @@ export default function App() {
       const next = parseAppHash(window.location.hash);
       const canonicalHash = routeToHash(next);
 
-      // Normalise old inline anchors (#lab, #method, #quiz) and unknown hashes
+      // Normalise old anchors (#lab, #method, #quiz) and unknown hashes
       // without adding an extra history entry during the redirect.
       if (window.location.hash !== canonicalHash) {
         window.history.replaceState(
@@ -114,7 +114,7 @@ export default function App() {
 
         {route.page === 'lab' && <LabHubPage onOpenMolecule={openMoleculePage} />}
 
-        {route.page === 'method' && <MethodSection />}
+        {route.page === 'equations' && <EquationSection />}
 
         {route.page === 'quiz' && (
           <QuizSection

@@ -92,7 +92,7 @@ svg {
 }
 
 .lab-section :focus-visible,
-.method-section :focus-visible,
+.equations-section :focus-visible,
 .site-footer :focus-visible,
 .hero-viewer :focus-visible {
   outline-color: var(--lime);
@@ -118,7 +118,7 @@ svg {
 }
 
 #lab,
-#method,
+#equations,
 #quiz,
 #workbench {
   scroll-margin-top: 88px;

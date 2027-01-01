@@ -5,7 +5,7 @@ import { LogoMark } from './ui';
 const FOOTER_LINKS = [
   { href: PAGE_HASH.home, label: '学习总览' },
   { href: PAGE_HASH.lab, label: '3D 诊断台' },
-  { href: PAGE_HASH.method, label: '三步诊断法' },
+  { href: PAGE_HASH.equations, label: '化学方程式' },
   { href: PAGE_HASH.quiz, label: '即时诊断' },
 ];
 
@@ -73,7 +73,7 @@ export function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <span>© 2026 构见 · 分子结构 VSEPR 诊断器 · v1.12.0</span>
+          <span>© 2026 构见 · 分子结构 VSEPR 诊断器 · v1.13.0</span>
           <span>把分子转起来，让理解发生。</span>
         </div>
       </div>

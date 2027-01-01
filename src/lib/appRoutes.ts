@@ -2,12 +2,12 @@ import type { MoleculeId } from '../data/molecules';
 import { moleculeIdFromHash, moleculePageHash } from './moleculeRoutes';
 
 /** Top-level destinations. Molecule detail pages stay nested under the 3D lab. */
-export type AppPage = 'home' | 'lab' | 'method' | 'quiz' | 'molecule';
+export type AppPage = 'home' | 'lab' | 'equations' | 'quiz' | 'molecule';
 
 export type AppRoute =
   | { page: 'home' }
   | { page: 'lab' }
-  | { page: 'method' }
+  | { page: 'equations' }
   | { page: 'quiz' }
   | { page: 'molecule'; moleculeId: MoleculeId };
 
@@ -15,7 +15,7 @@ export type AppRoute =
 export const PAGE_HASH = {
   home: '#/',
   lab: '#/lab',
-  method: '#/method',
+  equations: '#/equations',
   quiz: '#/quiz',
 } as const;
 
@@ -30,7 +30,8 @@ const LEGACY_ALIASES: Record<string, AppRoute> = {
   '#about': { page: 'home' },
   '#lab': { page: 'lab' },
   '#workbench': { page: 'lab' },
-  '#method': { page: 'method' },
+  '#method': { page: 'equations' },
+  '#/method': { page: 'equations' },
   '#quiz': { page: 'quiz' },
   '#/home': { page: 'home' },
   '#/overview': { page: 'home' },
@@ -45,7 +46,7 @@ export function parseAppHash(rawHash: string): AppRoute {
   if (alias) return alias;
 
   if (normalized === '#/lab') return { page: 'lab' };
-  if (normalized === '#/method') return { page: 'method' };
+  if (normalized === '#/equations') return { page: 'equations' };
   if (normalized === '#/quiz') return { page: 'quiz' };
 
   // Unknown or malformed hashes should never trap the visitor on a blank view.
@@ -58,8 +59,8 @@ export function routeToHash(route: AppRoute): string {
       return PAGE_HASH.home;
     case 'lab':
       return PAGE_HASH.lab;
-    case 'method':
-      return PAGE_HASH.method;
+    case 'equations':
+      return PAGE_HASH.equations;
     case 'quiz':
       return PAGE_HASH.quiz;
     case 'molecule':

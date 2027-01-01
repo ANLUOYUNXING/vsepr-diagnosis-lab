@@ -1,0 +1,420 @@
+/* --------------------------- Chemical equations --------------------------- */
+
+.equations-section {
+  position: relative;
+  overflow: hidden;
+  padding: 40px 0 90px;
+  background:
+    radial-gradient(circle at 86% 12%, rgba(217, 244, 92, 0.13), transparent 29%),
+    radial-gradient(circle at 4% 88%, rgba(76, 114, 232, 0.15), transparent 30%),
+    #11231c;
+  color: #f4f1e6;
+}
+
+.equations-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(to bottom, black, transparent 76%);
+  pointer-events: none;
+}
+
+.equations-section .container {
+  position: relative;
+  z-index: 1;
+}
+
+.equations-section > .container > .page-back {
+  margin-bottom: 46px;
+}
+
+.equations-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 0.85fr);
+  align-items: center;
+  gap: 44px 60px;
+  padding: 14px 0 24px;
+}
+
+.equations-copy .eyebrow {
+  color: #b9cbbf;
+}
+
+.equations-title {
+  margin-top: 18px;
+  font-size: clamp(46px, 5.4vw, 76px);
+  line-height: 1.08;
+  letter-spacing: -0.06em;
+}
+
+.equations-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 25px;
+  padding: 6px 11px 6px 9px;
+  border: 1px solid rgba(217, 244, 92, 0.28);
+  border-radius: 999px;
+  background: rgba(217, 244, 92, 0.08);
+  color: var(--lime);
+  font-size: 11.5px;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+}
+
+.equations-coming {
+  margin: 12px 0 0;
+  color: var(--lime);
+  font-size: clamp(64px, 8vw, 112px);
+  font-weight: 900;
+  line-height: 1.06;
+  letter-spacing: -0.065em;
+  text-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+}
+
+.equations-lede {
+  max-width: 430px;
+  margin: 20px 0 0;
+  color: #a8bcb0;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.equations-next-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 26px;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(217, 244, 92, 0.38);
+  color: #e5efd4;
+  font-size: 13px;
+  font-weight: 650;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.equations-next-link:hover {
+  border-color: var(--lime);
+  color: var(--lime);
+}
+
+.equations-next-link svg {
+  transition: transform 0.2s ease;
+}
+
+.equations-next-link:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.equations-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 390px;
+}
+
+.equations-visual::before {
+  content: '';
+  position: absolute;
+  width: 370px;
+  height: 370px;
+  border: 1px solid rgba(217, 244, 92, 0.16);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 42px rgba(217, 244, 92, 0.025);
+  pointer-events: none;
+}
+
+.equations-board {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 440px);
+  padding: 28px 26px 21px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.045);
+  box-shadow:
+    0 34px 60px -40px rgba(0, 0, 0, 0.82),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transform: rotate(-2deg);
+}
+
+.equations-board-kicker {
+  display: block;
+  color: #7f9c8d;
+  font-family: var(--font-latin);
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.17em;
+}
+
+.equations-board-formula {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 31px 0 27px;
+  color: #f8f5e9;
+  font-family: var(--font-latin);
+  font-size: clamp(25px, 2.75vw, 38px);
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+
+.equations-board-formula > i {
+  color: #819d8f;
+  font-style: normal;
+  font-weight: 500;
+}
+
+.equations-board-arrow {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 46px;
+  color: var(--lime);
+  font-size: 1.05em;
+  line-height: 1;
+}
+
+.equations-board-arrow small {
+  color: #a9c4b6;
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 550;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.equations-board-arrow b {
+  font-weight: 500;
+  line-height: 1;
+}
+
+.equations-board-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: #789587;
+  font-size: 10.5px;
+  font-weight: 550;
+  line-height: 1.4;
+  letter-spacing: 0.05em;
+}
+
+.equations-board-foot > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--lime);
+}
+
+.equations-board-foot i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--lime);
+}
+
+.equations-float {
+  position: absolute;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  padding: 0 13px;
+  border: 1px solid rgba(217, 244, 92, 0.35);
+  border-radius: 999px;
+  background: #1b372b;
+  color: #ecf4d1;
+  font-size: 11.5px;
+  font-weight: 650;
+  line-height: 1;
+  box-shadow: 0 12px 24px -18px #000;
+  white-space: nowrap;
+}
+
+.equations-float--one {
+  top: 34px;
+  right: 12px;
+  transform: rotate(5deg);
+}
+
+.equations-float--two {
+  bottom: 36px;
+  left: 4px;
+  border-color: var(--lime);
+  background: var(--lime);
+  color: var(--ink);
+  font-family: var(--font-latin);
+  transform: rotate(-4deg);
+}
+
+.equations-big-02 {
+  position: absolute;
+  right: -16px;
+  bottom: -76px;
+  color: rgba(255, 255, 255, 0.035);
+  font-family: var(--font-latin);
+  font-size: 200px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.09em;
+  pointer-events: none;
+}
+
+@media (max-width: 1050px) {
+  .equations-layout {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 34px;
+    padding-top: 4px;
+  }
+
+  .equations-copy {
+    max-width: 700px;
+  }
+
+  .equations-visual {
+    justify-self: center;
+    width: min(100%, 560px);
+    min-height: 320px;
+  }
+
+  .equations-visual::before {
+    width: 310px;
+    height: 310px;
+  }
+}
+
+@media (max-width: 680px) {
+  .equations-section {
+    padding: 19px 0 52px;
+  }
+
+  .equations-section > .container > .page-back {
+    margin-bottom: 29px;
+  }
+
+  .equations-layout {
+    gap: 25px;
+    padding: 0 0 6px;
+  }
+
+  .equations-title {
+    margin-top: 13px;
+    font-size: clamp(42px, 12.6vw, 58px);
+  }
+
+  .equations-status {
+    margin-top: 15px;
+    padding: 5px 10px 5px 8px;
+    font-size: 10.5px;
+  }
+
+  .equations-coming {
+    margin-top: 8px;
+    font-size: clamp(59px, 19vw, 88px);
+  }
+
+  .equations-lede {
+    margin-top: 13px;
+    font-size: 13.5px;
+    line-height: 1.8;
+  }
+
+  .equations-next-link {
+    margin-top: 17px;
+    font-size: 12px;
+  }
+
+  .equations-visual {
+    min-height: 245px;
+    margin-top: 1px;
+  }
+
+  .equations-visual::before {
+    width: 238px;
+    height: 238px;
+  }
+
+  .equations-board {
+    width: min(100%, 340px);
+    padding: 18px 14px 15px;
+    border-radius: 20px;
+  }
+
+  .equations-board-kicker {
+    font-size: 8px;
+  }
+
+  .equations-board-formula {
+    gap: 6px;
+    margin: 22px 0 18px;
+    font-size: clamp(22px, 7vw, 30px);
+  }
+
+  .equations-board-arrow {
+    min-width: 29px;
+    gap: 2px;
+  }
+
+  .equations-board-arrow small {
+    font-size: 8.5px;
+  }
+
+  .equations-board-foot {
+    padding-top: 11px;
+    font-size: 8.5px;
+  }
+
+  .equations-float {
+    height: 28px;
+    padding: 0 9px;
+    font-size: 9.5px;
+  }
+
+  .equations-float--one {
+    top: 0;
+    right: 0;
+  }
+
+  .equations-float--two {
+    bottom: 0;
+    left: 0;
+  }
+
+  .equations-big-02 {
+    display: none;
+  }
+}
+
+@media (max-width: 340px) {
+  .equations-coming {
+    font-size: 57px;
+  }
+
+  .equations-board-formula {
+    gap: 4px;
+    font-size: 20px;
+  }
+
+  .equations-board-arrow {
+    min-width: 22px;
+  }
+}

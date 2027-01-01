@@ -80,31 +80,26 @@ function LabPreview() {
   );
 }
 
-function MethodPreview() {
+function EquationPreview() {
   return (
-    <div className="portal-method-art" aria-hidden="true">
-      <div className="portal-method-flow">
-        <span className="portal-method-node">
-          <b>01</b>
-          数域
-        </span>
-        <i>→</i>
-        <span className="portal-method-node">
-          <b>02</b>
-          定型
-        </span>
-        <i>→</i>
-        <span className="portal-method-node">
-          <b>03</b>
-          看外形
-        </span>
-      </div>
-      <div className="portal-method-angles">
-        <span>109°28′</span>
-        <i>›</i>
-        <span>107°18′</span>
-        <i>›</i>
-        <strong>104°30′</strong>
+    <div className="portal-equation-art" aria-hidden="true">
+      <div className="portal-equation-board">
+        <span className="portal-equation-tag">REACTION PREVIEW / 02</span>
+        <div className="portal-equation-formula">
+          <span>2H₂ + O₂</span>
+          <span className="portal-equation-arrow">
+            <small>点燃</small>
+            <i>→</i>
+          </span>
+          <span>2H₂O</span>
+        </div>
+        <div className="portal-equation-foot">
+          <span>
+            <i />
+            配平 · 2 : 1 : 2
+          </span>
+          <span className="is-soon">即将上线</span>
+        </div>
       </div>
     </div>
   );
@@ -193,28 +188,28 @@ export function PortalPage() {
             </div>
           </a>
 
-          <a className="portal-entry portal-entry--method" href={PAGE_HASH.method}>
+          <a className="portal-entry portal-entry--method" href={PAGE_HASH.equations}>
             <div className="portal-entry-head">
               <span className="portal-entry-index">02</span>
-              <span className="portal-entry-mode">推理 · REASON</span>
+              <span className="portal-entry-mode">反应 · REACTION</span>
               <span className="portal-entry-arrow" aria-hidden="true">
                 ↗
               </span>
             </div>
             <div className="portal-entry-art">
-              <MethodPreview />
+              <EquationPreview />
             </div>
             <div className="portal-entry-body">
-              <h2>三步诊断法</h2>
-              <p>不背形状，只问三个问题：数电子域、定电子对构型、去掉孤对看外形。</p>
+              <h2>化学方程式</h2>
+              <p>配平、反应条件与方程式书写——新的化学方程式学习板块正在准备中。</p>
             </div>
             <div className="portal-entry-foot">
               <ul className="portal-entry-tags" aria-label="内容特点">
-                <li>3 个步骤</li>
-                <li>一句口诀</li>
+                <li>即将上线</li>
+                <li>敬请期待</li>
               </ul>
               <span className="portal-entry-go">
-                查看诊断法
+                查看方程式
                 <ArrowRight size={15} strokeWidth={2.3} aria-hidden="true" />
               </span>
             </div>
@@ -258,7 +253,7 @@ export function PortalPage() {
               →
             </li>
             <li>
-              <a href={PAGE_HASH.method}>学方法</a>
+              <a href={PAGE_HASH.equations}>看方程式</a>
             </li>
             <li className="portal-path-sep" aria-hidden="true">
               →
