@@ -179,15 +179,15 @@ export function PortalPage() {
             </div>
             <div className="portal-entry-body">
               <h2>3D 诊断台</h2>
-              <p>把分子转起来。{MODEL_COUNT} 个教材模型，拖动旋转、切换视图，看清电子域、键角与极性。</p>
+              <p>先搜再选。{MODEL_COUNT} 个教材模型，按名称、分子式或官能团找到它，再去 3D 里看清结构。</p>
             </div>
             <div className="portal-entry-foot">
               <ul className="portal-entry-tags" aria-label="内容特点">
                 <li>{MODEL_COUNT} 个模型</li>
-                <li>球棍 · 键线式</li>
+                <li>搜索 · 目录</li>
               </ul>
               <span className="portal-entry-go">
-                打开诊断台
+                进入分子检索
                 <ArrowRight size={15} strokeWidth={2.3} aria-hidden="true" />
               </span>
             </div>

@@ -12,6 +12,7 @@ import {
 import { MOLECULE_BY_ID, type MoleculeId } from '../data/molecules';
 import { QUIZ_QUESTIONS } from '../data/quiz';
 import { PAGE_HASH } from '../lib/appRoutes';
+import { BackLink } from './BackLink';
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
 
@@ -92,6 +93,7 @@ export function QuizSection({ onOpenMolecule, progress, onProgressChange }: Quiz
     <section className="quiz-section" id="quiz" aria-labelledby="quiz-heading">
       <div className="container quiz-layout">
         <div className="quiz-intro">
+          <BackLink href={PAGE_HASH.home}>返回学习总览</BackLink>
           <span className="eyebrow">
             <span className="eyebrow-number">03</span>
             即时诊断

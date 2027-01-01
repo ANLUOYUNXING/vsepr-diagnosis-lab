@@ -6,6 +6,7 @@ import { parseAppHash, routeToHash, type AppRoute } from './lib/appRoutes';
 import { LEGACY_SKELETAL_IDS } from './lib/skeletalSupport';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
+import { LabHubPage } from './components/LabHubPage';
 import { LabSection } from './components/LabSection';
 import { MethodSection } from './components/MethodSection';
 import { OrganicSpeciesSection } from './components/OrganicSpeciesSection';
@@ -25,7 +26,7 @@ function pageTitle(route: AppRoute): string {
     case 'home':
       return '构见 · 分子结构 VSEPR 诊断器';
     case 'lab':
-      return '3D 诊断台 · 构见';
+      return '3D 诊断台 · 模型检索 · 构见';
     case 'method':
       return '三步诊断法 · 构见';
     case 'quiz':
@@ -41,9 +42,6 @@ function pageTitle(route: AppRoute): string {
 
 export default function App() {
   const [route, setRoute] = useState<AppRoute>(() => parseAppHash(window.location.hash));
-  const [selectedId, setSelectedId] = useState<MoleculeId>(() =>
-    route.page === 'molecule' ? route.moleculeId : 'h2o',
-  );
   const [viewMode, setViewMode] = useState<ViewMode>(() =>
     route.page === 'molecule' ? preferredViewFor(route.moleculeId) : 'ball-stick',
   );
@@ -69,15 +67,10 @@ export default function App() {
 
       setRoute(next);
       if (next.page === 'molecule') {
-        setSelectedId(next.moleculeId);
         setViewMode(preferredViewFor(next.moleculeId));
         setShowAngles(true);
         setShowLonePairs(true);
         setShowDipole(false);
-      } else {
-        // Leaving a dedicated organic page should not leave its skeletal view
-        // attached to the legacy lab workbench or the learning overview.
-        setSelectedId((current) => (ORGANIC_SPECIES_BY_ID[current] ? 'h2o' : current));
       }
 
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
@@ -92,20 +85,10 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (route.page === 'molecule') return;
-    // Returning from an organic page can leave the shared view state on
-    // 'skeletal' while the lab is showing a non-organic model.
-    if (viewMode === 'skeletal' && !LEGACY_SKELETAL_IDS.has(selectedId)) {
-      setViewMode('ball-stick');
-    }
-  }, [route.page, selectedId, viewMode]);
-
-  useEffect(() => {
     document.title = pageTitle(route);
   }, [route]);
 
   const openMoleculePage = (id: MoleculeId) => {
-    setSelectedId(id);
     setViewMode(preferredViewFor(id));
     setShowAngles(true);
     setShowLonePairs(true);
@@ -119,24 +102,9 @@ export default function App() {
     }
   };
 
-  const handleLabCatalogSelect = (id: MoleculeId) => {
-    if (ORGANIC_SPECIES_BY_ID[id]) {
-      openMoleculePage(id);
-    } else {
-      setSelectedId(id);
-      setViewMode(preferredViewFor(id));
-    }
-  };
-
-  const labSelectedId = ORGANIC_SPECIES_BY_ID[selectedId] ? 'h2o' : selectedId;
   const activeMoleculeId = route.page === 'molecule' ? route.moleculeId : null;
   const organicSpecies = activeMoleculeId ? ORGANIC_SPECIES_BY_ID[activeMoleculeId] : undefined;
-  const routeKey =
-    route.page === 'molecule'
-      ? `molecule:${route.moleculeId}`
-      : route.page === 'lab'
-        ? `lab:${labSelectedId}`
-        : route.page;
+  const routeKey = route.page === 'molecule' ? `molecule:${route.moleculeId}` : route.page;
 
   return (
     <div className={`app app--${route.page}`}>
@@ -144,20 +112,7 @@ export default function App() {
       <main>
         {route.page === 'home' && <PortalPage />}
 
-        {route.page === 'lab' && (
-          <LabSection
-            selectedId={labSelectedId}
-            onSelect={handleLabCatalogSelect}
-            viewMode={viewMode}
-            onViewModeChange={setViewMode}
-            showAngles={showAngles}
-            onShowAnglesChange={setShowAngles}
-            showLonePairs={showLonePairs}
-            onShowLonePairsChange={setShowLonePairs}
-            showDipole={showDipole}
-            onShowDipoleChange={setShowDipole}
-          />
-        )}
+        {route.page === 'lab' && <LabHubPage onOpenMolecule={openMoleculePage} />}
 
         {route.page === 'method' && <MethodSection />}
 

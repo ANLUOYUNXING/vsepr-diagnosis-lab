@@ -4,6 +4,7 @@ import { SPECIES_KIND_LABEL, type OrganicSpeciesData } from '../data/organicSpec
 import { VIEW_MODE_LABEL, type ViewMode } from '../data/molecules';
 import { PAGE_HASH } from '../lib/appRoutes';
 import { ElementLegend, ModeSwitch } from './ui';
+import { BackLink } from './BackLink';
 import { MoleculeStage } from './MoleculeStage';
 import { SpeciesOverviewCard } from './SpeciesOverviewCard';
 
@@ -62,9 +63,7 @@ export function OrganicSpeciesSection({ species }: { species: OrganicSpeciesData
     >
       <div className="container">
         <div className="molecule-page-topline">
-          <a className="molecule-back-link" href={PAGE_HASH.lab}>
-            ← 返回 3D 诊断台
-          </a>
+          <BackLink href={PAGE_HASH.lab}>返回 3D 诊断台</BackLink>
           <span className="molecule-page-crumb">教材模型 · 第 {species.chapter} 章</span>
         </div>
 

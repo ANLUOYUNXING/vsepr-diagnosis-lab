@@ -3179,20 +3179,6 @@ svg {
   margin-bottom: 24px;
 }
 
-.molecule-back-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--ink-2);
-  font-size: 12.5px;
-  font-weight: 650;
-  transition: color 0.2s ease;
-}
-
-.molecule-back-link:hover {
-  color: var(--ink);
-}
-
 .molecule-page-crumb {
   color: var(--muted);
   font-family: var(--font-latin);
@@ -4903,6 +4889,76 @@ svg {
   margin-top: 16px;
   padding-top: 14px;
   border-top: 1px solid var(--line);
+}
+
+/* ------------------------------ Back buttons ------------------------------ */
+
+.page-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 33px;
+  padding: 5px 12px 5px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(252, 251, 246, 0.72);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.4;
+  white-space: nowrap;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.page-back:hover {
+  border-color: var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  transform: translateX(-2px);
+}
+
+.page-back--light {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: #dce9df;
+}
+
+.page-back--light:hover {
+  border-color: rgba(217, 244, 92, 0.45);
+  background: rgba(255, 255, 255, 0.1);
+  color: #f8f5ea;
+}
+
+.method-section .page-back {
+  margin-bottom: 26px;
+}
+
+.quiz-intro .page-back {
+  margin-bottom: 22px;
+}
+
+.molecule-page-topline .page-back {
+  flex: none;
+}
+
+@media (max-width: 680px) {
+  .page-back {
+    min-height: 31px;
+    padding: 4px 10px 4px 8px;
+    font-size: 11.5px;
+  }
+
+  .method-section .page-back {
+    margin-bottom: 22px;
+  }
+
+  .quiz-intro .page-back {
+    margin-bottom: 19px;
+  }
 }
 
 /* ------------------------ Split-route navigation ------------------------ */

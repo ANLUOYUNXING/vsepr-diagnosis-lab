@@ -1,5 +1,6 @@
 import { ArrowUpRight } from 'lucide-react';
 import { PAGE_HASH } from '../lib/appRoutes';
+import { BackLink } from './BackLink';
 
 const ELECTRON_GEOMETRIES = [
   { count: '2', shape: '直线形' },
@@ -13,6 +14,9 @@ export function MethodSection() {
   return (
     <section className="method-section" id="method" aria-labelledby="method-heading">
       <div className="container">
+        <BackLink href={PAGE_HASH.home} tone="light">
+          返回学习总览
+        </BackLink>
         <div className="method-intro">
           <div>
             <span className="eyebrow eyebrow--light">
